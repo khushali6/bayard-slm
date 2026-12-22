@@ -1,0 +1,42 @@
+{
+ "device": "cpu",
+ "dtype": "torch.float32",
+ "model": "s120m",
+ "params": 100682496,
+ "rows": [
+  {
+   "tokens": 16,
+   "blocks": 1,
+   "recompute_s": 0.0314782739999373,
+   "rom_read_cold_s": 0.0014448140000240528,
+   "rom_read_warm_s": 0.0008115020000332152,
+   "bytes": 393216
+  },
+  {
+   "tokens": 64,
+   "blocks": 4,
+   "recompute_s": 0.05773759199996675,
+   "rom_read_cold_s": 0.00532416199985164,
+   "rom_read_warm_s": 0.003402654999945298,
+   "bytes": 1572864
+  },
+  {
+   "tokens": 256,
+   "blocks": 16,
+   "recompute_s": 0.15924706200007677,
+   "rom_read_cold_s": 0.019965732999935426,
+   "rom_read_warm_s": 0.012844330000007176,
+   "bytes": 6291456
+  },
+  {
+   "tokens": 1024,
+   "blocks": 64,
+   "recompute_s": 1.0480385550001756,
+   "rom_read_cold_s": 0.07897213799992642,
+   "rom_read_warm_s": 0.052913447000037195,
+   "bytes": 25165824
+  }
+ ],
+ "crossover_tokens_cold": 16,
+ "crossover_tokens_warm": 16
+}

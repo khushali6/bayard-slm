@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data/raw/
+data/clean/
+data/tokens/
+runs/
+artifacts/*
+!artifacts/.gitkeep
+rom_cache/
+*.kv
+.env
+*.token

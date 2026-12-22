@@ -1,0 +1,12 @@
+[project]
+name = "bayard-slm"
+version = "0.1.0"
+description = "A 1B language model trained from scratch, served by our own engine with a KV cache that swaps between fast memory, RAM and ROM."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120

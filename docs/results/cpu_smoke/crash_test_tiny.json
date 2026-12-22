@@ -1,0 +1,11 @@
+{
+ "messages": 1333,
+ "done_before_kill": 666,
+ "done_after_restart": 667,
+ "identical_replies": 1333,
+ "identical_after_restart": 667,
+ "token_mismatch_rate": 0.0,
+ "recovered_blocks_from_rom": 4110,
+ "rom_to_fast_after_restart": 5083,
+ "recomputed_blocks_after_restart": 0
+}

@@ -1,0 +1,10 @@
+# runtime (inference, engine, tests): CPU is enough
+torch>=2.4
+tokenizers>=0.20,<0.23
+numpy>=1.26
+matplotlib>=3.8
+pytest>=8
+# data preparation / training only
+datasets>=2.19
+huggingface_hub>=0.23
+tiktoken>=0.7   # only for the GPT-2 tokenizer comparison

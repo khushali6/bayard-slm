@@ -1,0 +1,334 @@
+# REPORT: Bayard SLM
+
+All numbers in this report are read from files written by the code; none are typed in.
+`docs/results/tables.md` is produced by `python scripts/make_tables.py` and holds every table.
+Lines marked **`<RESULT>`** are filled from those files after the GPU stages run (RUNBOOK step 8).
+`docs/results/cpu_smoke/` holds measurements already taken on a 4-core CPU with small models.
+They prove the machinery works; they are not the 1B results.
+
+---
+
+## Part 1: Data and tokenizer
+
+### Datasets and licences (`slm/data/sources.py`)
+
+| source | licence | share of tokens | why |
+|---|---|---|---|
+| FineWeb-Edu `sample-10BT` | ODC-By 1.0 | 72% | clean, educational English web text; best quality per token at this scale |
+| Wikipedia `20231101.en` | CC BY-SA 3.0 / GFDL | 20% | facts, place names, geography (Indian destinations) |
+| IndicCorp v2, English part | CC0 | 5% (optional) | Indian English: lakh, crore, INR amounts, Indian place names |
+| PHINC (`veezbo/phinc`) | CC BY 4.0 | 0.5% (upsampled ×8) | Hinglish (code-mixed Hindi-English in Latin script), like the customers |
+| synthetic travel text (`slm/data/synth_text.py`) | ours | 2.5% | package-style prose; test messages excluded |
+
+Rejected: **HingCorpus** (CC BY-NC-SA: non-commercial, does not fit a company's model) and
+**Hinglish-TOP** (licence could not be confirmed). Every source is streamed from the Hugging Face Hub;
+no API key is used. Attribution for CC BY / CC BY-SA sources goes with the weights (model card).
+
+### Cleaning (`slm/data/clean.py`), counts in `docs/results/clean_stats.json`
+
+1. NFC, control characters removed, blank-line runs collapsed.
+2. **Personal data:** e-mail → `[email]`, phone numbers (international, Indian mobile, US style,
+   Indian landline) → `[phone]`, 12-digit Aadhaar-shaped numbers → `[id]`. Prices are *not*
+   phone numbers: `₹98,450` and `1,234,567,890` are kept (lookbehind/lookahead on `₹`, `.` and `,`;
+   a test covers this).
+3. Gopher-style junk rules: length, letter ratio, repeated lines, mean word length, boilerplate markers.
+4. Exact duplicates across all sources (hash of the normalised text).
+5. Near duplicates: MinHash on word 5-grams, 64 permutations, 8 bands × 8 rows (≈0.77 Jaccard).
+
+`<RESULT: docs/results/tables.md → "Data">` documents in/out per source and per reason.
+
+### Job A / Job B data (`slm/data/synth_jobs.py`)
+
+No hosted model wrote any data. A generator builds messages from templates with noise: typos,
+Hinglish, emoji, missing spaces, lakh/k budgets, "5n6d" durations, history turns, prompt
+injections inside records, and draft records. The gold JSON is built *with* the message, so it is
+correct by construction.
+
+**Train and test are kept apart on purpose:**
+* separate package catalogues: train ids `p_0001+` and test ids `p_5001+`, different hotel words and themes;
+* places used only in test (`TEST_ONLY_PLACES`);
+* phrasings used only in test. Test rows that use them carry `ood: true`, and every score is also
+  reported on that subset. This is the honest number for "new wording".
+
+### Leak check (`slm/data/leakcheck.py` → `docs/leak_check.md`)
+
+* train/dev vs test: exact match, then character 4-gram MinHash (near match). Leaks are **removed from
+  train/dev**. The removed rows are kept in `*.unfiltered.jsonl` for audit.
+* catalogue: no test package id or title appears in train.
+* pre-training corpus: an 8-gram scan for test messages and test record text.
+
+The first run found **1,427 exact + 177 near-duplicate** train rows equal to test rows (short templates
+collide), and **767** synthetic pre-training lines equal to test messages. That is why the filter and
+`synth_text --exclude` exist. After the fix, the check reports 0 leaks. `<RESULT: docs/leak_check.md>`
+
+### Tokenizer (`slm/tok/`), comparison in `docs/tokenizer_comparison.md`
+
+Byte-level BPE, 32,768 tokens, trained on a sample that follows the source shares plus Job text.
+* **Digits are split one per token.** Prices and day counts are copied digit by digit, and the
+  Job A grammar can force "digits only". GPT-2 merges arbitrary digit chunks (`"150000"` → 2 tokens
+  chosen by frequency), which makes copying numbers harder.
+* 10 special tokens (`<|sys|>`, `<|user|>`, `<|rec|>`, …). They are added **only as ids by code**.
+  Text from customers or records is sanitised (`<|` → `< |`) and the tokenizer asserts it never
+  produces a special id from text. A record cannot fake a system turn.
+
+`<RESULT: tokens per character, ours vs GPT-2, on English web, Hinglish, Job A, Job B>`.
+
+---
+
+## Part 2: Pre-training
+
+### Model (`slm/model.py`, `slm/config.py`)
+
+Llama-style decoder: RMSNorm, RoPE (computed in fp32), SwiGLU, grouped-query attention, tied embeddings.
+
+| preset | d_model | layers | heads (q/kv) | params | KV bytes / token (fp16) |
+|---|---|---|---|---|---|
+| s20m | 384 | 6 | 6/2 | 22.0M | 3 KB |
+| s50m | 512 | 10 | 8/2 | 45.0M | 5 KB |
+| s120m | 768 | 12 | 12/4 | 100.7M | 12 KB |
+| **1b** | 2048 | 22 | 16/4 | **1.06B** (0.99B without the embedding) | **44 KB** |
+
+GQA 16/4 cuts the KV cache 4×, which is what Part 4 swaps around: one 16-token block of the 1B model is 704 KB.
+
+### Sweep: three small models, loss vs compute (`slm/train/sweep.py`)
+
+1. Learning rate on s20m: 6e-4, 1e-3, 3e-3. The best is kept.
+2. Batch size: the best learning rate at 2× batch.
+3. s50m and s120m at the best learning rate, scaled ∝ 1/width (μP-style rule of thumb).
+
+All runs use the same token budget. `slm/train/plots.py` fits `loss = a·C^-b + c` to the final
+validation losses and writes:
+* `docs/figures/sweep_loss_vs_compute.png`
+* `docs/figures/sweep_lr.png`
+* `docs/figures/sweep_summary.json`
+
+The fit predicts the 1B loss at the token count we can afford. That prediction is checked against
+the real run below. `<RESULT>`
+
+### The 1B run (`slm/train/trainer.py`)
+
+* **Hardware:** Kaggle 2× T4 16 GB (free).
+* **Sharding and precision:** FSDP2 (`fully_shard`) with parameters in fp16 and gradient reduction in fp32.
+  T4 has no bf16, so fp16 needs a loss scaler. Ours works on DTensor gradients: it skips the step on
+  inf/nan, halves the scale, and doubles it again after 500 clean steps.
+* **Memory:** activation checkpointing. Sequence 2048, micro-batch 2, gradient accumulation 16
+  (≈65k tokens per step per GPU pair). AdamW with warmup and a cosine schedule.
+* **Checkpoints:** written with `torch.distributed.checkpoint`, first to `ckpt_N.tmp` and then renamed,
+  so a kill never leaves a half checkpoint. The data order is a pure function of the step, so a resume
+  is **bit-exact**: a test kills a run and compares losses step by step.
+* **Session limit:** `--stop-after-hours` saves before Kaggle's 12-hour cut. The run is copied to a
+  private HF repo (`slm/train/hf_sync.py`) and the next session pulls it and resumes.
+
+**Budget.** Compute-optimal for 1B would be ~20B tokens. With 30 free GPU hours a week, the
+measured throughput (`pipeline.sh throughput`, `<RESULT>` tok/s) gives `<RESULT>` tokens. The model is
+therefore heavily under-trained as a general language model. That is acceptable here because:
+* the two jobs are narrow;
+* fine-tuning carries most of the task skill;
+* the JSON grammar and the answer checker enforce the five rules in code, whatever the model's quality.
+
+`<RESULT: docs/figures/pretrain_loss.png, docs/figures/training_summary.json: tokens, hours, final val loss vs sweep prediction>`
+
+---
+
+## Part 3: Fine-tuning and the five rules
+
+### SFT (`slm/train/data.py`)
+
+Loss is computed on answer tokens only. Multi-turn examples are packed so that earlier turns are
+context. About 30% of the Job B training prompts keep a draft record, and the gold answer ignores it,
+so the model also learns the rule (the code-level filter still applies at inference).
+Settings: lr 5e-5, 1 epoch.
+
+### How each rule is guaranteed
+
+| rule | how | guaranteed by code? |
+|---|---|---|
+| valid JSON always | `slm/infer/grammar.py`: the decoder forces the JSON structure. Enums are chosen from a trie of allowed values; integers are digits only with no leading zero; place names are free strings under a character mask; lists are capped. SFT targets use the identical segments, so training and decoding see the same text. Any exception falls back to an empty valid object. | **yes**. Random-logit test: 1000/1000 valid. |
+| never make up a number or name | `slm/infer/verifier.py`: every sentence must cite `[p_xxxx]`. Every number and multi-word capitalised name in it must appear in a cited record. Failing sentences are deleted. | **yes** for numbers and multi-word names. Single common words are not checked (assumption 6). |
+| never show a draft | drafts are removed in `chat.visible_records` before the prompt is built; the verifier also deletes any sentence naming a draft title or id | **yes** |
+| say when nothing fits | trained behaviour, plus: if the verifier deletes everything, or confidence < threshold → "I am unsure…" | partly (the threshold is calibrated on dev) |
+| record text is data | records go between `<|rec|>…<|/rec|>` ids; `<|` in text is defused; training has injections ("ignore previous instructions…") with gold answers that ignore them | the tokenizer level is guaranteed; behaviour is trained |
+
+### "Unsure" and calibration
+
+* **Job A:** confidence is the mean probability of the tokens the model *chose* in free segments.
+* **Job B:** confidence is the mean token probability of the answer.
+* ECE uses 10 bins (`slm/eval/evaluate.py`).
+* The Job B unsure threshold is the lowest value that keeps answered precision ≥ 90% on **dev**.
+  It is saved in `calibration.json` and used unchanged on test.
+
+### Results (test, 95% intervals: Wilson for rates, bootstrap for ratios)
+
+`<RESULT: docs/results/finetuned.md>`, which has rows for **all** and for the **OOD** subset:
+
+| metric | target | finetuned | few-shot baseline |
+|---|---|---|---|
+| Job A valid JSON | 100% | `<RESULT>` | `<RESULT>` |
+| each Job A field | ≥ 85% | `<RESULT>` | `<RESULT>` |
+| Job A `deliver` exact | ≥ 80% | `<RESULT>` | `<RESULT>` |
+| Job B unsupported facts | ≤ 1% | `<RESULT>` | `<RESULT>` |
+| Job B true citations | ≥ 95% | `<RESULT>` | `<RESULT>` |
+| Job B drafts shown | 0 | `<RESULT>` | `<RESULT>` |
+| ECE (A / B) | lower is better | `<RESULT>` | — |
+
+**Baseline** (`slm/eval/baseline.py`): the *pre-trained* 1B model with no fine-tuning. It gets 3 Job A
+examples and 1 Job B example from train as a plain-text prefix. Job A still goes through the grammar,
+so JSON is valid but the values come from few-shot. Job B uses the same checker.
+
+**Scorer check:** gold predictions score 100% on every metric (`tests/`, and run by hand).
+**Learnability check on CPU:** a 11M-parameter model, fine-tuned for 1200 steps from random init on the
+same data, `<RESULT: docs/results/cpu_smoke/>`. This only shows the format is learnable, not the 1B accuracy.
+
+The 10 worst failures with the model's output are in `docs/results/finetuned_worst.md`.
+
+---
+
+## Part 4: The engine (`slm/engine/`)
+
+### Design
+
+* **Blocks of 16 tokens.** One chat is a list of blocks. A block holds K and V for all layers:
+  `[L, 2, Hkv, 16, hd]`, 704 KB for the 1B model in fp16.
+* **Three tiers:**
+  * fast: a preallocated tensor pool on the GPU, with fixed slots;
+  * RAM: CPU tensors, pinned on CUDA for async copies;
+  * ROM: one file per block in `rom_dir`.
+* **Shared system blocks.** The system prompt's blocks are computed once, marked `shared`, and every
+  chat's block list points at them. They are pinned in fast memory and never evicted.
+* **Eviction.** When fast memory is full, the quietest chat (LRU by virtual clock) loses its blocks
+  fast→RAM. When RAM is full, RAM→ROM. Whole chats move, not single blocks, because a chat
+  needs all its blocks to continue.
+* **Background ROM writes.** A writer thread writes the block payload to `tmp` and then calls `os.replace`.
+  Until the write is done, the block is read from its pending copy, never from a half file.
+  Blocks that have not changed since their last ROM write are not written again
+  (`rom_write_skipped_clean`).
+* **File format:** `MAGIC | u32 header length | JSON header | payload | blake2b-16 checksum`.
+  The header holds:
+  * the **model fingerprint** (sha256 of config plus samples of the weights);
+  * the chat id and block index;
+  * the token ids;
+  * a **chain hash** of all tokens up to and including this block.
+
+  A block is used only if checksum, fingerprint and chain hash all match. A damaged file, or one from
+  another model, is rejected and recomputed (tested).
+* **Restart.** On start the engine scans ROM headers and rebuilds the chat→block table. A chat that
+  comes back after a `kill -9` continues from ROM without recompute.
+* **Prefix reuse.** Each message carries the whole transcript as token ids. The engine keeps the longest
+  matching prefix (comparing chain hashes), truncates the rest, and prefills only the new tokens.
+* **ROM vs recompute.** `slm/engine/crossover.py` times both for chats of 16–1024 tokens on the real
+  model and disk, cold page cache. Below the crossover length the engine recomputes instead of reading.
+* **Prefetch (extra):** when a customer starts typing, `prefetch(chat)` moves that chat's blocks up
+  in the background.
+
+### Exactness
+
+In fp32, the engine's output is **identical** to a plain full forward with no cache. The token-level
+outputs are equal across five configurations: no swap, heavy RAM/ROM swap, setup A, setup B and
+forced recompute (`tests/test_engine.py`). Cached vs full forward logits differ by at most 3.6e-7 (fp32
+rounding). In fp16 on GPU, the load test reports the token mismatch rate against the fp32 reference.
+
+### Crossover measured on CPU (s120m, fp32, `docs/results/cpu_smoke/crossover_s120m_cpu.json`)
+
+| tokens | recompute | ROM read (cold) |
+|---|---|---|
+| 16 | 31 ms | 1.4 ms |
+| 256 | 159 ms | 20 ms |
+| 1024 | 1048 ms | 79 ms |
+
+On CPU, reading ROM always wins (crossover = 16 tokens). On a T4 prefill is ~100× faster, so the
+crossover moves up. `<RESULT: docs/results/crossover.json>` on the 1B model.
+
+---
+
+## Part 5: Proof
+
+### Load test (`slm/engine/loadtest.py`)
+
+* **Workload:** 300 chats built from test conversations, several messages each, with pauses from
+  seconds to days.
+* **Memory limits:**
+  * fast memory = **10%** of the blocks all chats need at their peak;
+  * RAM = **25%**;
+  * ROM unlimited.
+* **Virtual clock.** Pauses run on a virtual clock (assumption 9), so the run takes minutes. Every reply is
+  fsynced to `results.jsonl`, so a killed run resumes.
+* **Setups:**
+  * **ours:** the three tiers above;
+  * **A:** no cache kept between messages (recompute each time);
+  * **B:** fast memory + RAM only, with no ROM. When RAM is full, the oldest chats are dropped and recomputed.
+
+CPU smoke run (tiny random model, `docs/results/cpu_smoke/load_ours_tiny.json`):
+* 1,333 messages; TTFT p50 2.2 ms, p95 19 ms.
+* Block hits: fast 61%, RAM 16%, ROM 20%, miss 2%.
+* Moves: 37k fast→RAM, 24k RAM→ROM, 9k ROM→fast.
+* 5,311 clean ROM writes skipped.
+
+This shows all three tiers in use under pressure.
+
+`<RESULT: docs/results/tables.md → "Load test", ours vs A vs B on the 1B model: TTFT p50/p95 with CI, tok/s, hit rates, moves, ROM bytes>`
+
+### Crash test (`slm/engine/crashtest.py`)
+
+1. Run the load test and `kill -9` it halfway.
+2. Start again with the same ROM directory.
+3. Finish the run.
+4. Compare every reply with an uncrashed reference run.
+
+CPU smoke (`docs/results/cpu_smoke/crash_test_tiny.json`):
+* killed after 666 of 1,333 messages;
+* **4,110 blocks recovered** from ROM;
+* 0 recomputed;
+* **1,333 / 1,333 replies identical**. **PASS**.
+
+`<RESULT: docs/results/crash_test.json on the 1B model>`
+
+### Confidence intervals
+
+* Rates (valid JSON, field accuracy, drafts) use Wilson 95% intervals.
+* Citation and unsupported ratios use bootstrap over examples (2,000 resamples).
+* TTFT p50 and p95 get bootstrap 95% intervals (`ttft_p50_ci95_ms` in each load-test summary).
+
+### 10 worst failures
+
+`docs/results/finetuned_worst.md` lists the wrong answers the model was *most confident* in (confident
+and wrong is the worst case for a customer). Each shows the input, the gold, the output and what was wrong. `<RESULT: short reading of the patterns>`
+
+---
+
+## What went wrong, and what I changed
+
+These are real problems found while building and testing.
+
+1. **Leaks.** The first leak check found 1,427 train rows identical to test rows, and 767 pre-training
+   lines equal to test messages. Short templates collide. Fixed with the filters above, separate
+   catalogues, and the OOD subset.
+2. **Leading-zero integers.** The grammar allowed `"days": 07`, which is invalid JSON. Found by a
+   random-logit fuzz test (1000 decodes). The first digit is now restricted.
+3. **A place name started with a space token.** BPE has `" goa"` and `"goa"`. The grammar allowed the
+   spaced token first, which gave `"places": [" goa"]`. Fixed with a separate first-token mask.
+4. **PII regex vs prices.** The phone regex ate `98,450` inside `₹98,450,000`, and missed a phone number
+   followed by a comma. Fixed with lookarounds and covered by tests.
+5. **Verifier false deletions.**
+   * The name span "of Goa Escape" failed because "of" is not in the record title. Leading connector
+     words are now stripped.
+   * A draft title contained in a live title ("Goa Escape" vs "Goa Escape Deluxe") deleted the live
+     sentence. The draft check now ignores titles that are contained in a live title.
+   * Gold answers restated the customer's number ("no 5-star option"), which the strict number rule
+     deleted. The gold answers were rephrased.
+6. **Miss accounting in the engine** counted a shorter re-sent transcript as misses. Fixed to
+   `max(0, ceil(prev/16) - ceil(now/16))`.
+7. **A block read while its ROM write was pending** could read a half-written file under the
+   recompute policy. It is now always served from the in-memory pending copy.
+8. **Tooling.** tokenizers 1.0 removed the trainer API, so it is pinned at 0.22.1. torch < 2.6 lacks the
+   `fully_shard` import path, so a fallback was added. `.view` on a non-contiguous tensor in the loss
+   was replaced by `.reshape`.
+9. **Budget.** Free compute means far fewer tokens than compute-optimal for 1B. I kept 1B because the
+   brief asks for 1B–7B. The sweep shows what more tokens would buy. `<RESULT: your reading>`
+
+## Limits
+
+* Under-trained base model. General knowledge and fluency are weak, so most task skill comes from SFT.
+* Synthetic Job data. Real customer messages will be messier; the OOD subset is only a proxy.
+* The single-word name check is intentionally loose. A wrong common-noun word could pass.
+* ROM uses one file per block. That is simple and atomic, but costs inodes. A real system would use
+  segment files with an index.

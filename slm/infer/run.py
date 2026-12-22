@@ -1,0 +1,91 @@
+"""python -m slm run --input hidden.jsonl --out preds.jsonl
+
+Runs fully offline with our own engine. Every Job A line gets valid JSON
+(grammar-constrained); every Job B answer passes the record check (or is "unsure").
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+from ..chat import system_ids
+from ..engine.engine import Engine, EngineConfig
+from ..io import load_calibration, load_model, pick_device
+from ..tok.tokenizer import Tok
+from .decode import EMPTY_JSON, Answerer
+from .verifier import UNSURE
+
+DEFAULT_MODEL_DIR = os.environ.get("SLM_MODEL_DIR", "artifacts/final")
+
+
+def build(model_dir: str, device: str = "auto", rom_dir: str | None = None, fast_blocks: int = 4096,
+          ram_blocks: int = 8192, keep_cache: bool = False):
+    dev, dtype = pick_device(device)
+    model = load_model(model_dir, dev, dtype)
+    tok = Tok(Path(model_dir) / "tokenizer.json")
+    tmp = rom_dir or tempfile.mkdtemp(prefix="slm_rom_")
+    cfg = EngineConfig(fast_blocks=fast_blocks, ram_blocks=ram_blocks, rom_blocks=1 << 20, rom_dir=tmp, device=dev,
+                       dtype={"torch.float32": "float32", "torch.float16": "float16", "torch.bfloat16": "bfloat16"}[str(dtype)],
+                       keep_cache=keep_cache)
+    eng = Engine(model, cfg, system_ids(tok))
+    return eng, tok, Answerer(eng, tok, load_calibration(model_dir)), tmp
+
+
+def predict_line(ans: Answerer, ex: dict, with_debug: bool = False) -> dict:
+    eid = ex.get("id")
+    try:
+        if ex.get("job") == "A":
+            obj, conf = ans.job_a(f"run-{eid}", ex.get("history") or [], ex.get("message", ""))
+            out = {"id": eid, "json": obj}
+        else:
+            answer, conf, raw = ans.job_b(f"run-{eid}", ex.get("question", ""), ex.get("records") or [])
+            out = {"id": eid, "answer": answer}
+            if with_debug:
+                out["raw"] = raw
+        if with_debug:
+            out["conf"] = conf
+    except Exception as e:  # never lose a line: fall back to a valid, honest output
+        print(f"[run] {eid}: {type(e).__name__}: {e}", file=sys.stderr)
+        out = {"id": eid, "json": dict(EMPTY_JSON)} if ex.get("job") == "A" else {"id": eid, "answer": UNSURE}
+        if with_debug:
+            out["conf"] = 0.0
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="python -m slm run")
+    ap.add_argument("--input", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--model-dir", default=DEFAULT_MODEL_DIR)
+    ap.add_argument("--device", default="auto")
+    ap.add_argument("--debug", action="store_true", help="also write confidences and raw Job B text")
+    ap.add_argument("--limit", type=int, default=None)
+    a = ap.parse_args(argv)
+    eng, tok, ans, tmp = build(a.model_dir, a.device)
+    t0 = time.time()
+    n = 0
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    with open(a.input, encoding="utf-8") as fin, open(a.out, "w", encoding="utf-8") as fout:
+        for line in fin:
+            if not line.strip():
+                continue
+            ex = json.loads(line)
+            fout.write(json.dumps(predict_line(ans, ex, a.debug), ensure_ascii=False) + "\n")
+            n += 1
+            if n % 50 == 0:
+                print(f"[run] {n} lines, {time.time() - t0:.0f}s", file=sys.stderr)
+            if a.limit and n >= a.limit:
+                break
+    eng.shutdown()
+    shutil.rmtree(tmp, ignore_errors=True)
+    print(f"[run] wrote {n} predictions to {a.out} in {time.time() - t0:.0f}s", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
