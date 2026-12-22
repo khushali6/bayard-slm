@@ -18,7 +18,7 @@ with the model's id, and survive a `kill -9`.
 ## Setup and run (5 commands)
 
 ```bash
-git clone <this repo> && cd bayard-slm
+git clone https://github.com/khushali6/bayard-slm && cd bayard-slm
 pip install -r requirements.txt
 python scripts/download_model.py                     # weights + tokenizer -> artifacts/final (needs internet once)
 python -m slm run --input hidden.jsonl --out preds.jsonl   # offline from here on
