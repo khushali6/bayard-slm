@@ -153,6 +153,8 @@ def score(preds: dict, gold: list[dict], subset=None) -> dict:
 
 def fmt(t) -> str:
     if isinstance(t, (list, tuple)) and len(t) == 3:
+        if t[0] != t[0]:  # nan: nothing to measure (e.g. no citations in any answer)
+            return "n/a (none to measure)"
         return f"{100 * t[0]:.1f}% [{100 * t[1]:.1f}, {100 * t[2]:.1f}]"
     return str(t)
 
@@ -216,20 +218,33 @@ def worst_failures(preds: dict, gold: list[dict], n: int = 10) -> str:
     return "\n".join(out) + "\n"
 
 
-def calibrate(preds: dict, gold: list[dict], target_precision: float = 0.9) -> dict:
-    """Pick the Job B confidence below which we answer "unsure" (on the dev set)."""
+def calibrate(preds: dict, gold: list[dict], target_precision: float = 0.9, min_coverage: float = 0.2) -> dict:
+    """Pick the Job B confidence below which we answer "unsure" (on the dev set).
+
+    The lowest threshold whose answered precision reaches the target. If no threshold reaches it, the
+    model must not go silent on every question (citations could then not even be measured): take the
+    threshold with the best precision that still answers at least `min_coverage` of the questions, and
+    say so in the file (`target_reached: false`)."""
     Bx = [g for g in gold if g["job"] == "B"]
-    pts = sorted(((preds[g["id"]].get("conf", 0.0), b_correct(preds[g["id"]].get("answer", ""), g)) for g in Bx if g["id"] in preds))
-    best = 0.0
-    for i in range(len(pts)):
+    pts = sorted(((preds[g["id"]].get("conf", 0.0), b_correct(preds[g["id"]].get("answer", ""), g))
+                  for g in Bx if g["id"] in preds))
+    n = len(pts)
+    cands = []  # (threshold, precision of answered, coverage)
+    for i in range(n):
+        if i and pts[i][0] == pts[i - 1][0]:
+            continue
         above = pts[i:]
-        prec = sum(c for _, c in above) / len(above)
-        if prec >= target_precision:
-            best = pts[i][0]
-            break
+        cands.append((pts[i][0], sum(c for _, c in above) / len(above), len(above) / n))
+    hit = [c for c in cands if c[1] >= target_precision]
+    if hit:
+        thr, prec, cov = hit[0]
+        reached = True
     else:
-        best = 1.01
-    return {"job_b_unsure_below": best, "target_precision": target_precision, "n_dev_B": len(Bx)}
+        ok = [c for c in cands if c[2] >= min_coverage] or cands[:1]
+        thr, prec, cov = max(ok, key=lambda c: (c[1], c[2])) if ok else (0.0, float("nan"), 0.0)
+        reached = False
+    return {"job_b_unsure_below": thr, "target_precision": target_precision, "target_reached": reached,
+            "dev_precision_answered": prec, "dev_coverage": cov, "min_coverage": min_coverage, "n_dev_B": len(Bx)}
 
 
 def main(argv=None):

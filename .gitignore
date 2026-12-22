@@ -10,3 +10,4 @@ rom_cache/
 *.kv
 .env
 *.token
+data/jobs/

@@ -17,6 +17,7 @@ import json
 import re
 import shutil
 import zlib
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -110,27 +111,44 @@ def main(argv=None):
     report += ["## Package records", "", f"- test package ids also in the training catalogue: {len(ids)}",
                f"- test package titles also in the training catalogue: {len(titles)}", ""]
     # pre-training corpus
-    ngr = set()
+    ngr: set[str] = set()  # exact strings, not 32-bit hashes: a crc32 set gives false matches at corpus scale
     for e in test:
         for t in ([e["message"]] if e["job"] == "A" else [e["question"], e["gold_answer"]]):
             w = norm(t).split()
-            for i in range(len(w) - 7):
-                ngr.add(zlib.crc32(" ".join(w[i:i + 8]).encode()))
-    hits, line_hits, scanned = 0, 0, 0
+            ngr.update(" ".join(w[i:i + 8]) for i in range(len(w) - 7))
+    hits, line_hits, scanned, dropped = Counter(), 0, 0, 0
+    seen_grams: Counter = Counter()
     cd = Path(a.clean)
     for f in sorted(cd.glob("*.jsonl")) if cd.exists() else []:
+        ours = f.stem == "synthetic-travel"  # our own text: overlapping documents are removed, not just counted
+        keep_lines = []
         with open(f, encoding="utf-8") as fh:
             for line in fh:
                 t = json.loads(line)["text"]
                 scanned += 1
                 w = norm(t).split()
-                if any(zlib.crc32(" ".join(w[i:i + 8]).encode()) in ngr for i in range(len(w) - 7)):
-                    hits += 1
-                if f.stem == "synthetic-travel":
+                found = {g for i in range(len(w) - 7) if (g := " ".join(w[i:i + 8])) in ngr}
+                if found:
+                    hits[f.stem] += 1
+                    seen_grams.update(found)
+                if ours:
                     line_hits += sum(1 for ln in t.split("\n") if norm(ln) in t_exact)
+                    if found:
+                        dropped += 1
+                    else:
+                        keep_lines.append(line)
+        if ours and dropped and not a.no_filter:
+            f.write_text("".join(keep_lines), encoding="utf-8")
     report += ["## Pre-training corpus", "", f"- documents scanned: {scanned:,}",
-               f"- documents containing an 8-word sequence from a test example: {hits}",
-               f"- synthetic pre-training lines equal to a test message: {line_hits}", ""]
+               f"- documents containing an 8-word sequence from a test example: {sum(hits.values())}"
+               + (" (" + ", ".join(f"{k}: {v}" for k, v in hits.most_common()) + ")" if hits else ""),
+               f"- synthetic pre-training lines equal to a test message: {line_hits}",
+               f"- synthetic-travel documents sharing an 8-word sequence with test: {dropped} -> "
+               + ("**removed** before tokenizer training and packing" if not a.no_filter else "not removed (--no-filter)")]
+    if seen_grams:
+        report += ["- most frequent shared 8-word sequences (template phrases, not test answers, if they are generic):"]
+        report += [f"  - `{g}` ({n} docs)" for g, n in seen_grams.most_common(8)]
+    report.append("")
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text("\n".join(report) + "\n", encoding="utf-8")
     print("\n".join(report))

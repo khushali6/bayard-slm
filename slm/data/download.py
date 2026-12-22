@@ -34,11 +34,28 @@ def stream_source(src: dict, char_budget: float, out_path: Path) -> dict:
     ds = load_dataset(src["hf"], src.get("config"), **kw) if src.get("config") else load_dataset(src["hf"], **kw)
     n_docs = n_chars = 0
     t0 = time.time()
-    with open(out_path, "w", encoding="utf-8") as f:
+    # sentence-per-line corpora (IndicCorp v2 is shuffled sentences): join `group` non-empty lines per document,
+    # so the short-document filter does not throw most of it away
+    group = src.get("group_lines", 0)
+
+    def docs():
+        buf: list[str] = []
         for row in ds:
             t = text_of(row, src.get("field"))
-            if not t.strip():
+            if not group:
+                if t.strip():
+                    yield t
                 continue
+            if t.strip():
+                buf.append(t.strip())
+            if len(buf) >= group:
+                yield "\n".join(buf)
+                buf = []
+        if buf:
+            yield "\n".join(buf)
+
+    with open(out_path, "w", encoding="utf-8") as f:
+        for t in docs():
             f.write(json.dumps({"text": t, "src": src["name"]}, ensure_ascii=False) + "\n")
             n_docs += 1
             n_chars += len(t)

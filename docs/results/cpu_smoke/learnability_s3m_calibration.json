@@ -1,0 +1,9 @@
+{
+ "job_b_unsure_below": 3.542825131967473e-06,
+ "target_precision": 0.9,
+ "target_reached": false,
+ "dev_precision_answered": 0.0,
+ "dev_coverage": 1.0,
+ "min_coverage": 0.2,
+ "n_dev_B": 114
+}

@@ -55,7 +55,9 @@ correct by construction.
 * train/dev vs test: exact match, then character 4-gram MinHash (near match). Leaks are **removed from
   train/dev**. The removed rows are kept in `*.unfiltered.jsonl` for audit.
 * catalogue: no test package id or title appears in train.
-* pre-training corpus: an 8-gram scan for test messages and test record text.
+* pre-training corpus: every document is scanned for any 8-word sequence from a test message, question or
+  gold answer (exact strings). Our own synthetic text that shares one is **removed** before tokenizer
+  training and packing. Matches in public sources are reported with the shared phrase.
 
 The first run found **1,427 exact + 177 near-duplicate** train rows equal to test rows (short templates
 collide), and **767** synthetic pre-training lines equal to test messages. That is why the filter and
@@ -176,8 +178,22 @@ examples and 1 Job B example from train as a plain-text prefix. Job A still goes
 so JSON is valid but the values come from few-shot. Job B uses the same checker.
 
 **Scorer check:** gold predictions score 100% on every metric (`tests/`, and run by hand).
-**Learnability check on CPU:** a 11M-parameter model, fine-tuned for 1200 steps from random init on the
-same data, `<RESULT: docs/results/cpu_smoke/>`. This only shows the format is learnable, not the 1B accuracy.
+**Learnability check on CPU** (`docs/results/cpu_smoke/learnability_s3m.md`). A 3M-parameter model with
+*no* pre-training and a 2k vocabulary was fine-tuned for 1,200 steps (0.6M tokens, 1 hour on 4 CPU cores),
+then scored on 400 test examples:
+
+* **Job A valid JSON: 100%** [98.5, 100], even from this weak model, because of the grammar. The field
+  scores are low (places 22%, days 63%, budget 74%). The held-out-phrasing subset is clearly lower, which
+  is the over-fitting signal the OOD split is meant to show.
+* **Job B:** the model learned the answer *format* (citations, ₹ prices, star options), but it makes up
+  facts. The verifier deleted every unsupported sentence: **0.0% unsupported facts** and **0 drafts
+  shown**. Most answers became "unsure".
+* The dev calibration could not reach 90% precision. This led to the fallback rule in
+  `slm/eval/evaluate.py:calibrate`: never answer "unsure" to more than 80% of questions just to protect
+  precision.
+
+The pipeline works end to end, and the code-level guarantees hold even for a bad model. Accuracy has to
+come from the 1B model and its pre-training.
 
 The 10 worst failures with the model's output are in `docs/results/finetuned_worst.md`.
 
@@ -322,7 +338,23 @@ These are real problems found while building and testing.
 8. **Tooling.** tokenizers 1.0 removed the trainer API, so it is pinned at 0.22.1. torch < 2.6 lacks the
    `fully_shard` import path, so a fallback was added. `.view` on a non-contiguous tensor in the loss
    was replaced by `.reshape`.
-9. **Budget.** Free compute means far fewer tokens than compute-optimal for 1B. I kept 1B because the
+9. **First run on real data** (a small sample of every source, in this container) found four problems that
+   the synthetic test fixtures could not:
+   * The 8-gram scan used 32-bit CRC hashes. At corpus scale that gives false matches: a typo'd test message
+     was "found" in FineWeb. It now compares exact strings.
+   * Our synthetic travel text shared customer-style phrasings with test ("how much does it cost me wife
+     and 1 kid"). Those documents are now removed (135 in the sample).
+   * The landline regex read `p_0235 200000` (package id + budget) as a phone number, because `_` was not
+     in the lookbehind. It now excludes word characters before a number, and a test covers it.
+   * IndicCorp v2 is shuffled single sentences, so the "too short" filter dropped 57% of it. Download now
+     joins 12 sentences per document, and 100% is kept.
+10. **Unreachable calibration target.** On the small model, no confidence threshold reached 90% precision,
+    so the first version answered "unsure" to every Job B question. Citation accuracy could then not even
+    be measured. Fixed with a minimum-coverage fallback, recorded in `calibration.json` as `target_reached`.
+11. **CPU thread over-subscription.** Two PyTorch processes, each using all 4 cores, ran about 100× slower
+    than one alone (300 Job B answers: >10 min vs <1 min). The end-to-end test now pins its subprocess to
+    one thread.
+12. **Budget.** Free compute means far fewer tokens than compute-optimal for 1B. I kept 1B because the
    brief asks for 1B–7B. The sweep shows what more tokens would buy. `<RESULT: your reading>`
 
 ## Limits

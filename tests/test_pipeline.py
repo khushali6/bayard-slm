@@ -1,5 +1,6 @@
 """Data cleaning, leak check, training resume and the official run command (tiny, CPU, offline)."""
 import json
+import os
 import subprocess
 import sys
 from collections import Counter
@@ -19,11 +20,14 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_pii_is_scrubbed_but_prices_survive():
     c = Counter()
     t = ("Call +91 98450 12345 or 9845012345, mail a.b@example.co.in, US (415) 555-0100, "
-         "aadhaar 1234 5678 9012. The trip costs ₹38,500 and ₹1,20,000 in 2024.")
+         "aadhaar 1234 5678 9012, office 080-12345678. The trip costs ₹38,500 and ₹1,20,000 in 2024; "
+         "open p_0235 200000 wala.")
     out = scrub_pii(t, c)
     assert "98450" not in out and "example.co.in" not in out and "555-0100" not in out and "5678" not in out
     assert "₹38,500" in out and "₹1,20,000" in out and "2024" in out
-    assert c["pii_email"] == 1 and c["pii_phone"] >= 3
+    assert "12345678" not in out
+    assert "p_0235 200000" in out  # a package id followed by a budget is not a landline number
+    assert c["pii_email"] == 1 and c["pii_phone"] >= 4
 
 
 def test_junk_filter_and_near_duplicates():
@@ -96,7 +100,8 @@ def test_run_command_end_to_end(tok, jobs, tmp_path):
                                                                             "question", "records")}) for r in rows))
     out = tmp_path / "preds.jsonl"
     subprocess.run([sys.executable, "-m", "slm", "run", "--input", str(inp), "--out", str(out),
-                    "--model-dir", str(md), "--device", "cpu"], check=True, cwd=ROOT)
+                    "--model-dir", str(md), "--device", "cpu"], check=True, cwd=ROOT,
+                   env={**os.environ, "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}, timeout=240)
     preds = [json.loads(line) for line in open(out, encoding="utf-8")]
     assert len(preds) == len(rows)
     from slm.eval.evaluate import valid_json

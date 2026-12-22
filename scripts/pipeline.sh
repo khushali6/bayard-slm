@@ -45,7 +45,7 @@ need_data() {  # GPU sessions: use the Kaggle input if attached, else pull what 
 
 case $STAGE in
 data)
-  python -m slm.data.synth_jobs --out data/jobs --train-a 40000 --train-b 26000
+  python -m slm.data.synth_jobs --out data/jobs --train-a "${N_A:-40000}" --train-b "${N_B:-26000}"
   python -m slm.data.download --out "$SCRATCH/raw" --total-tokens "$TOKENS_TOTAL"
   python -m slm.data.synth_text --out "$SCRATCH/raw/synthetic-travel.jsonl" --exclude data/jobs/test.jsonl
   python -m slm.data.clean --raw "$SCRATCH/raw" --out "$SCRATCH/clean" --workers "$(nproc)"

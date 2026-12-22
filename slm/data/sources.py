@@ -24,6 +24,7 @@ SOURCES = [
         "name": "indiccorp-v2-en",
         "hf": "ai4bharat/IndicCorpV2", "config": None, "split": "train", "field": "text",
         "data_files": "data/en*.txt", "optional": True,
+        "group_lines": 12,  # shuffled single sentences upstream: 12 per document
         "url": "https://github.com/AI4Bharat/IndicBERT#indiccorp-v2",
         "licence": "CC0 1.0 (as stated by AI4Bharat for IndicCorp v2)",
         "share": 0.05,
