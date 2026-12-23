@@ -34,7 +34,7 @@ pytest                                               # 22 tests, CPU, offline, ~
 
 | what | hardware | hours | source |
 |---|---|---|---|
-| data download, cleaning, tokenizer, packing | Kaggle CPU notebook (4 vCPU, 30 GB RAM) | `<FILL>` | notebook log |
+| data download, cleaning, tokenizer, packing | Kaggle CPU notebook (4 vCPU, 30 GB RAM) | 1.0 (760.8M tokens packed) | notebook log |
 | 3 small models (sweep) | Kaggle 2× T4 16 GB | `<FILL>` | `runs/sweep/*/log.jsonl` |
 | 1B pre-training | Kaggle 2× T4 16 GB, FSDP, fp16 | `<FILL>` (tokens: `<FILL>`) | `docs/figures/training_summary.json` |
 | fine-tuning | Kaggle 2× T4 | `<FILL>` | same |

@@ -35,7 +35,19 @@ no API key is used. Attribution for CC BY / CC BY-SA sources goes with the weigh
 4. Exact duplicates across all sources (hash of the normalised text).
 5. Near duplicates: MinHash on word 5-grams, 64 permutations, 8 bands × 8 rows (≈0.77 Jaccard).
 
-`<RESULT: docs/results/tables.md → "Data">` documents in/out per source and per reason.
+Kaggle CPU run, 834,802 documents in (full counts in `docs/results/clean_stats.json`):
+
+| source | docs in | docs kept | e-mails / phones / ID numbers masked | main drops |
+|---|---|---|---|---|
+| FineWeb-Edu | 509,046 | 501,238 | 14,754 / 19,934 / 376 | 7,151 near-dup, 621 exact dup |
+| Wikipedia | 149,424 | 142,031 | 40 / 172 / 124 | 3,939 near-dup, 2,821 too short, 493 repeated lines |
+| IndicCorp v2 (en) | 59,689 | 58,841 | 207 / 481 / 1 | 848 near-dup |
+| PHINC | 13,738 | 13,737 | 2 / 9 / 0 | 1 exact dup |
+| synthetic travel | 120,000 | 118,955 | 0 / 0 / 0 | 1,027 exact dup, then 135 removed by the leak check |
+
+**Packed for training (`pack_stats.json`): 760.8M tokens.** That is 537.6M FineWeb-Edu, 160.0M Wikipedia,
+39.2M IndicCorp, 4.0M PHINC (×8) and 20.0M synthetic, plus a 0.5% validation split.
+That is more than the pre-training budget, so no document is seen twice except PHINC.
 
 ### Job A / Job B data (`slm/data/synth_jobs.py`)
 
@@ -61,7 +73,15 @@ correct by construction.
 
 The first run found **1,427 exact + 177 near-duplicate** train rows equal to test rows (short templates
 collide), and **767** synthetic pre-training lines equal to test messages. That is why the filter and
-`synth_text --exclude` exist. After the fix, the check reports 0 leaks. `<RESULT: docs/leak_check.md>`
+`synth_text --exclude` exist. 
+
+The Kaggle run (`docs/leak_check.md`):
+* **train:** 9,464 exact and 1,052 near matches removed; 55,484 of 66,000 kept. Short messages such as
+  "is breakfast included?" are unavoidable duplicates.
+* **dev:** 150 + 17 removed; 833 kept.
+* **catalogue:** 0 shared ids or titles.
+* **pre-training:** 135 synthetic documents shared an 8-word phrasing with test and were removed.
+  **0** FineWeb, Wikipedia, IndicCorp or PHINC documents contain an 8-word sequence from test.
 
 ### Tokenizer (`slm/tok/`), comparison in `docs/tokenizer_comparison.md`
 
@@ -73,7 +93,22 @@ Byte-level BPE, 32,768 tokens, trained on a sample that follows the source share
   Text from customers or records is sanitised (`<|` → `< |`) and the tokenizer asserts it never
   produces a special id from text. A record cannot fake a system turn.
 
-`<RESULT: tokens per character, ours vs GPT-2, on English web, Hinglish, Job A, Job B>`.
+Tokens per 100 characters, lower is better (`docs/tokenizer_comparison.md`):
+
+| text | ours (32k) | GPT-2 (50k) | ours / GPT-2 |
+|---|---|---|---|
+| Job A customer messages | 31.9 | 34.1 | **0.94** |
+| Job B records | 37.6 | 36.0 | 1.04 |
+| PHINC (Hinglish) | 33.9 | 34.3 | 0.99 |
+| FineWeb-Edu | 22.7 | 21.7 | 1.05 |
+| Wikipedia | 24.0 | 22.4 | 1.07 |
+| IndicCorp | 23.7 | 22.3 | 1.06 |
+
+With a vocabulary 35% smaller, ours is shorter on the customer messages that matter. It keeps Hinglish words
+whole ("sabse sasta wala package chahiye bhai": 6 tokens vs 13) and Indian place names whole ("Chikmagalur":
+1 vs 5). It is 4–7% longer on general English and on records. That is the price of one token per digit:
+"₹1,20,000" is 9 tokens instead of 6, but every digit can be copied exactly, and the grammar can restrict
+digits.
 
 ---
 
@@ -348,6 +383,10 @@ These are real problems found while building and testing.
      in the lookbehind. It now excludes word characters before a number, and a test covers it.
    * IndicCorp v2 is shuffled single sentences, so the "too short" filter dropped 57% of it. Download now
      joins 12 sentences per document, and 100% is kept.
+   * After the full Kaggle data run: the 12-digit ID pattern also matched runs of years ("1990 1991 1992") in
+     Wikipedia and FineWeb tables. It is now limited to real Aadhaar shapes (first digit 2–9, not three
+     years), and a test covers this. This affected at most 500 of 834,802 documents, which lost a few years
+     to `[id]`, so the data was not rebuilt.
 10. **Unreachable calibration target.** On the small model, no confidence threshold reached 90% precision,
     so the first version answered "unsure" to every Job B question. Citation accuracy could then not even
     be measured. Fixed with a minimum-coverage fallback, recorded in `calibration.json` as `target_reached`.

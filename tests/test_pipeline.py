@@ -20,13 +20,16 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_pii_is_scrubbed_but_prices_survive():
     c = Counter()
     t = ("Call +91 98450 12345 or 9845012345, mail a.b@example.co.in, US (415) 555-0100, "
-         "aadhaar 1234 5678 9012, office 080-12345678. The trip costs ₹38,500 and ₹1,20,000 in 2024; "
+         "aadhaar 2345 6789 0123, office 080-12345678. The trip costs ₹38,500 and ₹1,20,000 in 2024; "
          "open p_0235 200000 wala.")
     out = scrub_pii(t, c)
-    assert "98450" not in out and "example.co.in" not in out and "555-0100" not in out and "5678" not in out
+    assert "98450" not in out and "example.co.in" not in out and "555-0100" not in out and "6789" not in out
     assert "₹38,500" in out and "₹1,20,000" in out and "2024" in out
     assert "12345678" not in out
     assert "p_0235 200000" in out  # a package id followed by a budget is not a landline number
+    c2 = Counter()
+    years = scrub_pii("Seasons 1990 1991 1992 and 2004 2005 2006 were dry.", c2)
+    assert "1990 1991 1992" in years and "2004 2005 2006" in years and c2["pii_id_number"] == 0
     assert c["pii_email"] == 1 and c["pii_phone"] >= 4
 
 

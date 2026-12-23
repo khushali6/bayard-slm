@@ -34,7 +34,13 @@ PHONES = [
     re.compile(r"(?<![\w₹.])(?<!\d,)\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d|,\d)"),  # (415) 555-0100
     re.compile(r"(?<![\w₹.])(?<!\d,)0\d{2,4}[\s-]\d{6,8}(?!\d|,\d)"),  # 080-12345678
 ]
-AADHAAR = re.compile(r"(?<!\d)\d{4}\s\d{4}\s\d{4}(?!\d)")
+AADHAAR = re.compile(r"(?<![\d.])(?<!\d,)[2-9]\d{3}\s\d{4}\s\d{4}(?!\d|[.,]\d)")  # Aadhaar never starts with 0/1
+YEAR = re.compile(r"(1[89]|20)\d\d")
+
+
+def _id_sub(m: re.Match) -> str:
+    # "1990 1991 1992" (years in tables and lists) is not an ID number
+    return m.group(0) if all(YEAR.fullmatch(g) for g in m.group(0).split()) else "[id]"
 CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 BAD_MARKERS = ["lorem ipsum", "{{", "}}", "function(", "javascript", "cookie policy", "</div>", "&nbsp;"]
 NEAR_DUP_SOURCES = {"fineweb-edu", "wikipedia-en", "indiccorp-v2-en"}
@@ -60,8 +66,10 @@ def scrub_pii(t: str, c: Counter) -> str:
     for rx in PHONES:
         t, n = rx.subn("[phone]", t)
         c["pii_phone"] += n
-    t, n = AADHAAR.subn("[id]", t)
-    c["pii_id_number"] += n
+    ids = sum(1 for m in AADHAAR.finditer(t) if _id_sub(m) == "[id]")
+    if ids:
+        t = AADHAAR.sub(_id_sub, t)
+    c["pii_id_number"] += ids
     return t
 
 
