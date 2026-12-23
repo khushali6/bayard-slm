@@ -4,7 +4,7 @@
 """
 import argparse
 
-REPO = "FILL-ME/bayard-slm-1b"  # set this after `python scripts/upload_model.py`
+REPO = "khushali678/bayard-slm-1b"  # set this after `python scripts/upload_model.py`
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--repo", default=REPO)

@@ -14,8 +14,8 @@ editor before each session.
    no GPU in notebooks.
 3. **Hugging Face:** sign up, then create a **write** token (Settings → Access Tokens).
 4. **Two HF model repos**, both created automatically by the scripts:
-   * `YOU/bayard-slm-work`: **private**. Carries data, checkpoints and results between Kaggle sessions.
-   * `YOU/bayard-slm-1b`: the final weights the reviewers download (public at submission).
+   * `khushali678/bayard-slm-work`: **private**. Carries data, checkpoints and results between Kaggle sessions.
+   * `khushali678/bayard-slm-1b`: the final weights the reviewers download (public at submission).
 5. **Kaggle secrets** (notebook editor → Add-ons → Secrets), ticked for each notebook:
    * `HF_TOKEN`: the write token.
    * `GITHUB_TOKEN`: only if the GitHub repo is private. Use a fine-grained token, read-only "Contents",
@@ -113,14 +113,14 @@ Run `STAGE = 'report'` in a CPU session. It makes the plots plus `docs/results/t
 
 1. Download `docs/` and `preds/` from `HF_REPO`:
    ```bash
-   python -m slm.train.hf_sync pull --repo YOU/bayard-slm-work --remote docs --local docs
+   python -m slm.train.hf_sync pull --repo khushali678/bayard-slm-work --remote docs --local docs
    ```
    ```bash
-   python -m slm.train.hf_sync pull --repo YOU/bayard-slm-work --remote preds --local preds
+   python -m slm.train.hf_sync pull --repo khushali678/bayard-slm-work --remote preds --local preds
    ```
 2. Publish the weights:
    ```bash
-   python scripts/upload_model.py --repo YOU/bayard-slm-1b --dir /kaggle/working/artifacts/final
+   python scripts/upload_model.py --repo khushali678/bayard-slm-1b --dir /kaggle/working/artifacts/final
    ```
    Set `REPO` in `scripts/download_model.py`, and make the HF repo public at submission.
 3. Fill every `<FILL>` in README.md and every `<RESULT>` in REPORT.md from `docs/results/tables.md`.
@@ -135,7 +135,7 @@ Run `STAGE = 'report'` in a CPU session. It makes the plots plus `docs/results/t
 * Google Colab (free T4, single GPU, a few hours a day) can run `eval`, `engine` and `sft` with `GPUS=1`.
   Clone the repo, set `HF_TOKEN` in Colab secrets, then:
   ```bash
-  HF_REPO=YOU/bayard-slm-work bash scripts/pipeline.sh eval
+  HF_REPO=khushali678/bayard-slm-work bash scripts/pipeline.sh eval
   ```
 * The Kaggle quota resets weekly. A run that crosses the reset gets a second 30 hours.
 * Cutting pre-training to 1 session (10 h) still gives a working model. The grammar and the checker
