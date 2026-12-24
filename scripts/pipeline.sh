@@ -129,7 +129,7 @@ sft)
   torchrun --nproc_per_node "$GPUS" -m slm.train.trainer --task sft --init "$WORK/artifacts/base" --fsdp --dtype fp16 \
     ${SFT_FLAGS-} --tokenizer "$DATA_IN/artifacts/tokenizer.json" --sft-train "$DATA_IN/data/jobs/train.jsonl" \
     --sft-val "$DATA_IN/data/jobs/dev.jsonl" --out "$RUNS/sft_1b" --seq-len 2048 --micro-batch "${MB:-1}" --grad-accum "${GA:-16}" \
-    --lr 5e-5 --min-lr-frac 0.1 --warmup 100 --epochs 1 --eval-every 200 --save-every-min 40 \
+    --lr 5e-5 --min-lr-frac 0.1 --warmup 50 --epochs "${EPOCHS:-1}" --eval-every 200 --save-every-min 40 \
     --stop-after-hours "${HOURS:-11.2}" "${HF_ARG[@]}"
   python -m slm.train.export --run "$RUNS/sft_1b" --tokenizer "$DATA_IN/artifacts/tokenizer.json" --out "$WORK/artifacts/final"
   push "$WORK/artifacts/final" artifacts/final
