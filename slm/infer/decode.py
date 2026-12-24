@@ -8,6 +8,7 @@ import torch
 from ..chat import job_a_prompt, job_b_prompt
 from ..engine.engine import Engine
 from .grammar import JobADecoder, safe_conf
+from .places import candidates as place_candidates
 from .verifier import UNSURE, enforce
 
 EMPTY_JSON = {"deliver": ["question"], "places": [], "not_places": [], "days": None, "party": None,
@@ -15,8 +16,10 @@ EMPTY_JSON = {"deliver": ["question"], "places": [], "not_places": [], "days": N
 
 
 class Answerer:
-    def __init__(self, engine: Engine, tok, calibration: dict | None = None, max_new_b: int = 160):
+    def __init__(self, engine: Engine, tok, calibration: dict | None = None, max_new_b: int = 160,
+                 copy_places: bool = True):
         self.engine, self.tok = engine, tok
+        self.copy_places = copy_places  # Job A places only from the message (slm.infer.places)
         self.dec = JobADecoder(tok)
         self.cal = calibration or {}
         self.max_new_b = max_new_b
@@ -28,7 +31,8 @@ class Answerer:
         with self.engine.open(chat_id, prompt) as s:
             logits = s.prefill()
             s.mark_first_token()
-            obj, conf, _ = self.dec.decode(s.feed, logits)
+            cands = place_candidates(message, history) if self.copy_places else None
+            obj, conf, _ = self.dec.decode(s.feed, logits, cands)
         return obj, safe_conf(conf)
 
     # ------------------------------------------------------------------ Job B

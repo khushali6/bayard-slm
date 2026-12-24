@@ -65,7 +65,11 @@ class JobADecoder:
 
     def choose(self, feed: Feed, logits: torch.Tensor, options: list[str]) -> tuple[int, torch.Tensor, float]:
         """Pick one option string, token by token, among valid continuations only."""
-        seqs = [self.enc(o) for o in options]
+        return self.choose_seqs(feed, logits, [self.enc(o) for o in options])
+
+    def choose_seqs(self, feed: Feed, logits: torch.Tensor, seqs: list[list[int]]) -> tuple[int, torch.Tensor, float]:
+        """Like ``choose``, for token sequences. No sequence may be a strict prefix of another."""
+        options = seqs
         alive = list(range(len(options)))
         depth, conf = 0, 1.0
         while True:
@@ -102,6 +106,13 @@ class JobADecoder:
         logits = feed(quote)
         return self.tok.decode(out), logits, conf
 
+    def place_from(self, feed: Feed, logits: torch.Tensor, cands: list[str]) -> tuple[str, torch.Tensor, float]:
+        """Place name restricted to ``cands`` (see ``slm.infer.places``), then the closing quote.
+        Each option is tokenized as in training: enc(name) + enc('"')."""
+        quote = self.enc('"')
+        k, logits, conf = self.choose_seqs(feed, logits, [self.enc(c) + quote for c in cands])
+        return cands[k], logits, conf
+
     def integer(self, feed: Feed, logits: torch.Tensor, next_seg: str, allow_null: bool) -> tuple[int | None, torch.Tensor, float]:
         """Digits only, ended by the first token of the next structure segment (then forced)."""
         nxt = self.enc(next_seg)
@@ -129,8 +140,9 @@ class JobADecoder:
         return int("".join(digits)), feed(nxt), conf
 
     # ------------------------------------------------------------------ the whole object
-    def decode(self, feed: Feed, logits: torch.Tensor) -> tuple[dict, float, list[int]]:
+    def decode(self, feed: Feed, logits: torch.Tensor, place_cands: list[str] | None = None) -> tuple[dict, float, list[int]]:
         """``logits`` are the next-token logits after the prompt (ending in <|asst|>).
+        ``place_cands``: if given, every place must be one of them (copy constraint, ``slm.infer.places``).
         Returns (json object, confidence, emitted token ids)."""
         emitted: list[int] = []
 
@@ -156,16 +168,26 @@ class JobADecoder:
             if k == 1:
                 break
         out["deliver"] = dl
+        used: set[str] = set()  # a place is either wanted or excluded, not both
         for key, closer in (("places", '], "not_places": ['), ("not_places", '], "days": ')):
             vals: list[str] = []
-            k, logits, c = self.choose(f, logits, ['"', closer])
-            conf *= c
+            left = None if place_cands is None else [c for c in place_cands if c not in used]
+            if left is not None and not left:
+                k, logits = 1, f(self.enc(closer))
+            else:
+                k, logits, c = self.choose(f, logits, ['"', closer])
+                conf *= c
             while k == 0:
-                s, logits, c = self.free_string(f, logits)
+                if left is None:
+                    s, logits, c = self.free_string(f, logits)
+                else:
+                    s, logits, c = self.place_from(f, logits, left)
+                    left = [x for x in left if x != s]
                 conf *= c
                 if s.strip() and s.strip() not in vals:
                     vals.append(s.strip())
-                if len(vals) >= MAX_PLACES:
+                    used.add(s.strip())
+                if len(vals) >= MAX_PLACES or (left is not None and not left):
                     logits = f(self.enc(closer))
                     break
                 k, logits, c = self.choose(f, logits, [", ", closer])

@@ -105,3 +105,14 @@ def test_calibration_threshold_and_fallback(monkeypatch):
     preds = {f"b{i}": {"conf": i / 10, "answer": "bad" if i % 2 else "ok"} for i in range(10)}  # best answered precision 0.6
     c = ev.calibrate(preds, gold, target_precision=0.9)
     assert not c["target_reached"] and c["dev_coverage"] >= 0.2 and c["job_b_unsure_below"] <= 1.0
+
+
+def test_place_candidates_copy_or_close_known_name():
+    from slm.infer.places import candidates, damerau
+
+    assert damerau("switzerland", "switezrland", 2) == 1  # transposition counts once
+    c = candidates("under 30k - trip to ladakh - switezrland nahi", ["7 din ka plan"])
+    assert "switzerland" in c and "ladakh" in c  # known names, one with a typo
+    assert "nahi" in c  # exact words of the message are allowed (unknown places)
+    assert "munnar" not in c and "goa" not in c  # nothing that is not in the customer's words
+    assert not any(ch.isdigit() for s in c for ch in s)
