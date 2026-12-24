@@ -108,14 +108,33 @@ class SFTData:
     def __len__(self):
         return len(self.items)
 
+    def _order(self, epoch: int, group: int) -> np.ndarray:
+        """Example order for one epoch: shuffled, then sorted by length inside chunks of 2048, so that the
+        `group` examples of one micro-step (all ranks) have similar lengths (little padding, balanced ranks).
+        The micro-step groups are shuffled again inside each chunk, so short and long ones are mixed in time.
+        A pure function of (seed, epoch, group): resuming gives the same order."""
+        key = (epoch, group)
+        if getattr(self, "_order_key", None) != key:
+            rng = np.random.default_rng(self.seed + epoch)
+            perm = rng.permutation(len(self.items))
+            lens = np.array([len(self.items[k][0]) for k in perm])
+            out = []
+            for s0 in range(0, len(perm), 2048):
+                c = perm[s0:s0 + 2048][np.argsort(lens[s0:s0 + 2048], kind="stable")]
+                blocks = [c[i:i + group] for i in range(0, len(c), group)]
+                for bi in rng.permutation(len(blocks)):
+                    out.extend(blocks[bi])
+            self._order_arr, self._order_key = np.array(out), key
+        return self._order_arr
+
     def batch(self, step: int, micro: int, n_micro: int, rank: int, world: int, mb: int):
         base = ((step * n_micro + micro) * world + rank) * mb
         rows = []
         for i in range(mb):
             g = base + i
             epoch, j = divmod(g, len(self.items))
-            perm = np.random.default_rng(self.seed + epoch).permutation(len(self.items))
-            rows.append(self.items[int(perm[j])])
+            order = self._order(epoch, mb * world)
+            rows.append(self.items[int(order[j])])
         L = max(len(r[0]) for r in rows) - 1
         x = torch.full((mb, L), self.pad, dtype=torch.long)
         y = torch.full((mb, L), -100, dtype=torch.long)

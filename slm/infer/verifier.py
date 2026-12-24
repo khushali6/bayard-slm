@@ -40,7 +40,7 @@ def norm_num(s: str) -> str:
             return str(int(f)) if f.is_integer() else str(f)
         except ValueError:
             return s
-    return str(int(s)) if s.isdigit() else s
+    return str(int(s)) if s.isascii() and s.isdigit() else s
 
 
 def record_numbers(rec: dict) -> set[str]:

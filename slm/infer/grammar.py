@@ -41,7 +41,7 @@ class JobADecoder:
         # a place name never starts with a space
         self.first_ids = torch.tensor(
             [i for i, s in enumerate(strs) if s and s[0] != " " and all(c in PLACE_CHARS for c in s)], dtype=torch.long)
-        self.digit_ids = {s: i for i, s in enumerate(strs) if len(s) == 1 and s.isdigit()}
+        self.digit_ids = {s: i for i, s in enumerate(strs) if len(s) == 1 and s in "0123456789"}  # not "²" (isdigit)
         assert len(self.digit_ids) == 10, "tokenizer must have one token per digit"
         self.digit_tensor = torch.tensor(sorted(self.digit_ids.values()), dtype=torch.long)
 
