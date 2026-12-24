@@ -17,3 +17,9 @@ The real loss (3.87) is close to the prediction (3.74), 3.5% above it: a rough f
 of compute, extrapolated 17×, and the 1B run is far from compute-optimal (that would be ~20 tokens per parameter; this run used 0.075).
 
 Outputs: `hf://khushali678/bayard-slm-work/runs/pretrain_1b` (checkpoint), `artifacts/base` (exported model).
+
+Checked after the session (2026-12-24): the HF repo holds `runs/pretrain_1b/ckpt_0001220` (13.0 GB) and
+`artifacts/base` (model.pt 2.12 GB). The exported model loads on CPU (1059.2M params). Greedy continuations are
+English but repetitive, as expected after 80M tokens: "Kerala is a state in southern India. Tourists visit its
+backwaters and" → " rivers. References External links Kerala …". Loss on an unseen Wikipedia-style sentence: 3.97.
+Training log: `docs/results/pretrain/log.jsonl`; curve: `docs/figures/pretrain_loss.png`.

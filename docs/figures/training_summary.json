@@ -1,52 +1,11 @@
 {
- "sweep": {
-  "runs": {
-   "lr1e-3_bs32": {
-    "flops": 4246082766766080.0,
-    "loss": 4.2526,
-    "params": 22000000,
-    "lr": 0.001,
-    "tokens_per_step": 32768
-   },
-   "lr3e-3_bs32": {
-    "flops": 4246082766766080.0,
-    "loss": 4.141,
-    "params": 22000000,
-    "lr": 0.003,
-    "tokens_per_step": 32768
-   },
-   "lr6e-4_bs32": {
-    "flops": 4246082766766080.0,
-    "loss": 4.4352,
-    "params": 22000000,
-    "lr": 0.0006,
-    "tokens_per_step": 32768
-   },
-   "lrbest_bs64": {
-    "flops": 4222880128696320.0,
-    "loss": 4.2284,
-    "params": 22000000,
-    "lr": 0.003,
-    "tokens_per_step": 65536
-   },
-   "s120m": {
-    "flops": 3.056577212841984e+16,
-    "loss": 4.0292,
-    "params": 100700000,
-    "lr": 0.0015,
-    "tokens_per_step": 32768
-   },
-   "s50m": {
-    "flops": 1.202934742253568e+16,
-    "loss": 4.0764,
-    "params": 45000000,
-    "lr": 0.0022500000000000003,
-    "tokens_per_step": 32768
-   }
-  },
-  "fit": {
-   "a": 10.208814796918526,
-   "b": 0.02459488645526085
-  }
+ "pretrain": {
+  "final_train_loss": 3.7951749999999995,
+  "final_val_loss": 3.8729,
+  "final_val_ppl": 48.08,
+  "tokens": 79953920,
+  "hours": 7.1423,
+  "device": "Tesla T4",
+  "world": 2
  }
 }
