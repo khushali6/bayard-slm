@@ -110,13 +110,13 @@ pretrain)
   pull runs/pretrain_1b "$RUNS/pretrain_1b"
   # lr: the sweep's best 3e-3 at width 384, scaled to width 2048 (x384/2048 = 5.6e-4; see REPORT.md)
   # the fastest throughput setting: MB / GA / EXTRA (e.g. EXTRA=--compile, or no --grad-ckpt) from the throughput stage
-  PRE_FLAGS=${PRE_FLAGS:---grad-ckpt}  # e.g. PRE_FLAGS="--grad-ckpt --compile", or "" for no checkpointing
+  PRE_FLAGS=${PRE_FLAGS-}  # throughput on 2x T4: no checkpointing, micro-batch 1 = 2.6k tok/s (fits in 15 GB)
   # --stop-after-hours keeps us inside Kaggle's 12 h
   # shellcheck disable=SC2086
   torchrun --nproc_per_node "$GPUS" -m slm.train.trainer --model 1b --fsdp --dtype fp16 $PRE_FLAGS \
-    --data "$DATA_IN/tokens" --out "$RUNS/pretrain_1b" --seq-len 2048 --micro-batch "${MB:-2}" --grad-accum "${GA:-16}" \
-    --lr "${LR:-5.6e-4}" --warmup 300 --tokens "$PRETRAIN_TOKENS" --eval-every 200 --eval-windows 128 \
-    --save-every-min 40 --stop-after-hours "${HOURS:-11.2}" "${HF_ARG[@]}"
+    --data "$DATA_IN/tokens" --out "$RUNS/pretrain_1b" --seq-len 2048 --micro-batch "${MB:-1}" --grad-accum "${GA:-16}" \
+    --lr "${LR:-5.6e-4}" --warmup 200 --tokens "$PRETRAIN_TOKENS" --eval-every 200 --eval-windows 128 \
+    --save-every-min 60 --hf-every-min 180 --stop-after-hours "${HOURS:-11.2}" "${HF_ARG[@]}"
   if python -m slm.train.export --run "$RUNS/pretrain_1b" --tokenizer "$DATA_IN/artifacts/tokenizer.json" --out "$WORK/artifacts/base"; then
     push "$WORK/artifacts/base" artifacts/base
   fi
@@ -125,9 +125,10 @@ sft)
   need_data
   [ -f "$WORK/artifacts/base/model.pt" ] || pull artifacts/base "$WORK/artifacts/base"
   pull runs/sft_1b "$RUNS/sft_1b"
+  # shellcheck disable=SC2086
   torchrun --nproc_per_node "$GPUS" -m slm.train.trainer --task sft --init "$WORK/artifacts/base" --fsdp --dtype fp16 \
-    --grad-ckpt --tokenizer "$DATA_IN/artifacts/tokenizer.json" --sft-train "$DATA_IN/data/jobs/train.jsonl" \
-    --sft-val "$DATA_IN/data/jobs/dev.jsonl" --out "$RUNS/sft_1b" --seq-len 2048 --micro-batch "${MB:-2}" --grad-accum 8 \
+    ${SFT_FLAGS-} --tokenizer "$DATA_IN/artifacts/tokenizer.json" --sft-train "$DATA_IN/data/jobs/train.jsonl" \
+    --sft-val "$DATA_IN/data/jobs/dev.jsonl" --out "$RUNS/sft_1b" --seq-len 2048 --micro-batch "${MB:-1}" --grad-accum "${GA:-16}" \
     --lr 5e-5 --min-lr-frac 0.1 --warmup 100 --epochs 1 --eval-every 200 --save-every-min 40 \
     --stop-after-hours "${HOURS:-11.2}" "${HF_ARG[@]}"
   python -m slm.train.export --run "$RUNS/sft_1b" --tokenizer "$DATA_IN/artifacts/tokenizer.json" --out "$WORK/artifacts/final"

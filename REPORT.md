@@ -170,8 +170,11 @@ the real run below. `<RESULT>`
 * **Sharding and precision:** FSDP2 (`fully_shard`) with parameters in fp16 and gradient reduction in fp32.
   T4 has no bf16, so fp16 needs a loss scaler. Ours works on DTensor gradients: it skips the step on
   inf/nan, halves the scale, and doubles it again after 500 clean steps.
-* **Memory:** activation checkpointing. Sequence 2048, micro-batch 2, gradient accumulation 16
-  (≈65k tokens per step per GPU pair). AdamW with warmup and a cosine schedule.
+* **Memory:** no activation checkpointing. Sequence 2048, micro-batch 1, gradient accumulation 16
+  (65k tokens per step over the two GPUs). AdamW with warmup and a cosine schedule. The throughput test
+  (`pipeline.sh throughput`) measured **2,630 tok/s** for this setting on 2× T4 (`docs/results/throughput.md`).
+  Checkpointing with micro-batch 2 first failed (item 13 below); with recompute it costs ~⅓ more compute
+  per token, so it pays only when memory, not speed, is the limit.
 * **Checkpoints:** written with `torch.distributed.checkpoint`, first to `ckpt_N.tmp` and then renamed,
   so a kill never leaves a half checkpoint. The data order is a pure function of the step, so a resume
   is **bit-exact**: a test kills a run and compares losses step by step.
@@ -179,7 +182,8 @@ the real run below. `<RESULT>`
   private HF repo (`slm/train/hf_sync.py`) and the next session pulls it and resumes.
 
 **Budget.** Compute-optimal for 1B would be ~20B tokens. With 30 free GPU hours a week, the
-measured throughput (`pipeline.sh throughput`, `<RESULT>` tok/s) gives `<RESULT>` tokens. The model is
+measured throughput (2,630 tok/s, about 9.5M tokens per GPU hour) gives **80M tokens** in the
+~8.5 GPU hours left this week after the sweep, the throughput test and the lost hours (item 12). The model is
 therefore heavily under-trained as a general language model. That is acceptable here because:
 * the two jobs are narrow;
 * fine-tuning carries most of the task skill;
@@ -421,7 +425,13 @@ These are real problems found while building and testing.
     writer to close it. Since then the stage is started by `scripts/kaggle_stage.py`: it waits for
     the stage itself, gives the reader 15 s, then kills the process group. Output is also live now.
     The lost hours are the reason pre-training had to shrink (item 13).
-13. **Budget.** Free compute means far fewer tokens than compute-optimal for 1B. I kept 1B because the
+13. **Activation checkpointing under FSDP2.** The first 1B step failed with `CheckpointError: recomputed
+    values have different metadata` (fp16 in the forward, fp32 in the recompute). FSDP casts each layer's
+    inputs, including the fp32 RoPE tables, to fp16 in the forward, but not in the recompute, which runs
+    during backward. Fix: `MixedPrecisionPolicy(cast_forward_inputs=False)`. The activations are fp16
+    anyway, because they come out of fp16 parameters. CPU tests could not show the bug (torch 2.16 there,
+    2.11 on Kaggle), so the main run uses the measured setting without checkpointing.
+14. **Budget.** Free compute means far fewer tokens than compute-optimal for 1B. I kept 1B because the
    brief asks for 1B–7B. The sweep shows what more tokens would buy. `<RESULT: your reading>`
 
 ## Limits

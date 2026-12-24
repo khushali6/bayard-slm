@@ -70,17 +70,20 @@ def parse(argv=None):
 
 # ----------------------------------------------------------------------------- distributed helpers
 def dist_setup():
+    local = int(os.environ.get("LOCAL_RANK", 0))
+    dev = torch.device("cuda", local) if torch.cuda.is_available() else torch.device("cpu")
+    if dev.type == "cuda":
+        torch.cuda.set_device(local)
     if "RANK" in os.environ and not dist.is_initialized():
-        backend = "nccl" if torch.cuda.is_available() else "gloo"
-        dist.init_process_group(backend)
+        import datetime
+
+        # 60 min: rank 0 may spend minutes pushing a 13 GB checkpoint to HF while the other rank waits at a barrier
+        kw = {"timeout": datetime.timedelta(minutes=60)}
+        if dev.type == "cuda":
+            kw["device_id"] = dev
+        dist.init_process_group("nccl" if dev.type == "cuda" else "gloo", **kw)
     rank = dist.get_rank() if dist.is_initialized() else 0
     world = dist.get_world_size() if dist.is_initialized() else 1
-    local = int(os.environ.get("LOCAL_RANK", 0))
-    if torch.cuda.is_available():
-        torch.cuda.set_device(local)
-        dev = torch.device("cuda", local)
-    else:
-        dev = torch.device("cpu")
     return rank, world, dev
 
 
@@ -245,7 +248,11 @@ def main(argv=None):
         except ImportError:  # torch < 2.6
             from torch.distributed._composable.fsdp import MixedPrecisionPolicy, fully_shard
 
-        mp = MixedPrecisionPolicy(param_dtype=half, reduce_dtype=torch.float32)
+        # cast_forward_inputs=False: FSDP would cast each layer's inputs (also the fp32 RoPE tables) to fp16 in the
+        # forward but not in the checkpoint recompute (which runs during backward), and torch then refuses the
+        # recompute (dtype mismatch, seen on Kaggle with torch 2.11). Activations are fp16 anyway: they come out of
+        # fp16 parameters.
+        mp = MixedPrecisionPolicy(param_dtype=half, reduce_dtype=torch.float32, cast_forward_inputs=False)
         model = model.to(dev)
         for layer in model.layers:
             fully_shard(layer, mp_policy=mp)
