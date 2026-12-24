@@ -139,6 +139,28 @@ validation losses and writes:
 * `docs/figures/sweep_lr.png`
 * `docs/figures/sweep_summary.json`
 
+**Result (Kaggle 2× T4, 60M tokens per run, 1.5 GPU hours in total).** Log:
+`docs/results/sweep/sweep_kaggle.log`; the plots are redrawn from it by `scripts/sweep_from_log.py`.
+
+| run | params | peak LR | tokens/step | final val loss | tok/s (2× T4) |
+|---|---|---|---|---|---|
+| lr6e-4_bs32 | 22.0M | 6e-4 | 32k | 4.435 | 84.6k |
+| lr1e-3_bs32 | 22.0M | 1e-3 | 32k | 4.253 | 85.0k |
+| **lr3e-3_bs32** | 22.0M | **3e-3** | 32k | **4.141** | 85.2k |
+| lrbest_bs64 | 22.0M | 3e-3 | 64k | 4.228 | 88.2k |
+| s50m | 45.0M | 2.25e-3 | 32k | 4.076 | 48.8k |
+| s120m | 100.7M | 1.5e-3 | 32k | 4.029 | 26.3k |
+
+* **Learning rate:** 3e-3 wins clearly, and the loss still falls as the LR rises, so the best LR may be
+  slightly higher. For the 1B model (width 2048) the 1/width rule gives 3e-3 × 384/2048 = **5.6e-4**.
+* **Batch size:** at a fixed token budget, 32k tokens per step beats 64k (4.14 vs 4.23): with so few
+  tokens, more optimizer steps matter more than a larger batch. The 1B run still uses ~65k per step,
+  because a smaller batch on two GPUs would leave them underused.
+* **Size:** at the same tokens, bigger is better (4.14 → 4.08 → 4.03). The fit through the final points is
+  `L = 10.21 · C^-0.0246` (C in FLOPs). It covers less than one decade of compute, so it is rough.
+
+![sweep](docs/figures/sweep_loss_vs_compute.png)
+
 The fit predicts the 1B loss at the token count we can afford. That prediction is checked against
 the real run below. `<RESULT>`
 
@@ -393,7 +415,13 @@ These are real problems found while building and testing.
 11. **CPU thread over-subscription.** Two PyTorch processes, each using all 4 cores, ran about 100× slower
     than one alone (300 Job B answers: >10 min vs <1 min). The end-to-end test now pins its subprocess to
     one thread.
-12. **Budget.** Free compute means far fewer tokens than compute-optimal for 1B. I kept 1B because the
+12. **A notebook cell that never ended.** The sweep finished in 1.5 h and saved its results, but the
+    Kaggle `%%bash` cell kept running for another ~9.5 h, so the session burned GPU quota doing nothing.
+    A background process left by the stage still held the cell's output pipe, and `tee` waits for every
+    writer to close it. Since then the stage is started by `scripts/kaggle_stage.py`: it waits for
+    the stage itself, gives the reader 15 s, then kills the process group. Output is also live now.
+    The lost hours are the reason pre-training had to shrink (item 13).
+13. **Budget.** Free compute means far fewer tokens than compute-optimal for 1B. I kept 1B because the
    brief asks for 1B–7B. The sweep shows what more tokens would buy. `<RESULT: your reading>`
 
 ## Limits

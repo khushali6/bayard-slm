@@ -42,7 +42,7 @@ def sweep_plots(sweep: Path, out: Path, budget_flops: float | None) -> dict:
             continue
         f = np.array([x["flops"] for x in tr])
         lo = smooth([x["loss"] for x in tr])
-        label = f"{r.name} ({meta.get('n_params', 0) / 1e6:.0f}M, lr={meta.get('args', {}).get('lr')})"
+        label = f"{r.name} ({meta.get('n_params', 0) / 1e6:.0f}M, lr={meta.get('args', {}).get('lr', 0):.2g})"
         ax[0].plot(f, lo, color=COLORS[i % len(COLORS)], label=label, lw=1.4)
         finals[r.name] = {"flops": float(f[-1]), "loss": float(va[-1]["val_loss"] if va else lo[-1]),
                           "params": meta.get("n_params"), "lr": meta.get("args", {}).get("lr"),

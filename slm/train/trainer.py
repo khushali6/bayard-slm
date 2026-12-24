@@ -60,6 +60,7 @@ def parse(argv=None):
     ap.add_argument("--eval-windows", type=int, default=64)
     ap.add_argument("--save-every-min", type=float, default=30.0)
     ap.add_argument("--stop-after-hours", type=float, default=None)
+    ap.add_argument("--no-save", action="store_true", help="never write a checkpoint (throughput tests)")
     ap.add_argument("--seed", type=int, default=1234)
     ap.add_argument("--log-every", type=int, default=10)
     ap.add_argument("--hf-repo", default=None, help="optional: push checkpoints to this private HF repo")
@@ -388,7 +389,7 @@ def main(argv=None):
                 log.flush()
                 print(json.dumps(rec), flush=True)
         stop_now = a.stop_after_hours and (time.time() - t_session) / 3600 >= a.stop_after_hours
-        if step == max_steps or stop_now or (time.time() - t_last_save) / 60 >= a.save_every_min:
+        if not a.no_save and (step == max_steps or stop_now or (time.time() - t_last_save) / 60 >= a.save_every_min):
             checkpoint("end" if step == max_steps else ("time limit" if stop_now else "periodic"))
             t_last_save = time.time()
         if stop_now:

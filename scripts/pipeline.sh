@@ -3,7 +3,7 @@
 #
 #   bash scripts/pipeline.sh data        # CPU (Kaggle CPU notebook, ~2-3 h, no GPU quota used)
 #   bash scripts/pipeline.sh sweep       # GPU, ~1.5 h on 2x T4
-#   bash scripts/pipeline.sh throughput  # GPU, 10 min: measures 1B tokens/s to size the main run
+#   bash scripts/pipeline.sh throughput  # GPU, ~30 min: 1B tokens/s in 3 settings, to size the main run
 #   bash scripts/pipeline.sh pretrain    # GPU, run again in each new session until it finishes
 #   bash scripts/pipeline.sh sft         # GPU, ~2 h
 #   bash scripts/pipeline.sh eval        # GPU, ~1.5 h (dev calibration, test, baseline)
@@ -69,19 +69,53 @@ sweep)
   push "$RUNS/sweep" runs/sweep
   ;;
 throughput)
+  # 8 steps of the real 1B run in three memory/speed settings; the fastest that fits sizes the main run.
   need_data
-  torchrun --nproc_per_node "$GPUS" -m slm.train.trainer --model 1b --fsdp --dtype fp16 --grad-ckpt \
-    --data "$DATA_IN/tokens" --out "$SCRATCH/throughput" --seq-len 2048 --micro-batch "${MB:-2}" --grad-accum "${GA:-16}" \
-    --max-steps 12 --log-every 1 --eval-every 100000 --save-every-min 100000
-  echo "set PRETRAIN_TOKENS = (tok_s above) x (GPU hours you can spend) x 3600"
+  mkdir -p "$WORK/throughput"
+  for spec in "ckpt_mb2:2:16:--grad-ckpt" "nockpt_mb1:1:32:" "ckpt_mb2_compile:2:16:--grad-ckpt --compile"; do
+    IFS=: read -r name mb ga extra <<< "$spec"
+    echo "[throughput] $name: micro-batch $mb, grad-accum $ga ${extra:-}"
+    rm -rf "$SCRATCH/throughput_$name"
+    # shellcheck disable=SC2086
+    if timeout 25m torchrun --nproc_per_node "$GPUS" -m slm.train.trainer --model 1b --fsdp --dtype fp16 $extra \
+        --data "$DATA_IN/tokens" --out "$SCRATCH/throughput_$name" --seq-len 2048 --micro-batch "$mb" --grad-accum "$ga" \
+        --max-steps 8 --log-every 1 --eval-every 100000 --no-save; then
+      cp "$SCRATCH/throughput_$name/log.jsonl" "$WORK/throughput/$name.jsonl"
+    else
+      echo "[throughput] $name failed (out of memory or too slow); skipped"
+    fi
+  done
+  python - "$WORK/throughput" <<'PY'
+import json, statistics, sys
+from pathlib import Path
+d = Path(sys.argv[1]); res = {}
+for f in sorted(d.glob("*.jsonl")):
+    rows = [json.loads(l) for l in open(f) if '"tok_s"' in l]
+    later = [r["tok_s"] for r in rows if r["step"] >= 3] or [r["tok_s"] for r in rows]
+    res[f.stem] = {"tok_s": statistics.median(later), "skipped_steps": sum(r["skipped"] for r in rows)}
+best = max(res, key=lambda k: res[k]["tok_s"]) if res else None
+out = {"configs": res, "best": best}
+if best:
+    t = res[best]["tok_s"]
+    out["tokens_per_hour"] = t * 3600
+    for h in (9, 10, 18, 20):
+        out[f"tokens_in_{h}h"] = t * 3600 * h
+(d / "summary.json").write_text(json.dumps(out, indent=1))
+print("[throughput] RESULT " + json.dumps(out))
+PY
+  push "$WORK/throughput" results/throughput
   ;;
 pretrain)
   need_data
   pull runs/pretrain_1b "$RUNS/pretrain_1b"
-  # lr from the sweep's choice, scaled to width (see REPORT.md); --stop-after-hours keeps us inside Kaggle's 12 h
-  torchrun --nproc_per_node "$GPUS" -m slm.train.trainer --model 1b --fsdp --dtype fp16 --grad-ckpt \
+  # lr: the sweep's best 3e-3 at width 384, scaled to width 2048 (x384/2048 = 5.6e-4; see REPORT.md)
+  # the fastest throughput setting: MB / GA / EXTRA (e.g. EXTRA=--compile, or no --grad-ckpt) from the throughput stage
+  PRE_FLAGS=${PRE_FLAGS:---grad-ckpt}  # e.g. PRE_FLAGS="--grad-ckpt --compile", or "" for no checkpointing
+  # --stop-after-hours keeps us inside Kaggle's 12 h
+  # shellcheck disable=SC2086
+  torchrun --nproc_per_node "$GPUS" -m slm.train.trainer --model 1b --fsdp --dtype fp16 $PRE_FLAGS \
     --data "$DATA_IN/tokens" --out "$RUNS/pretrain_1b" --seq-len 2048 --micro-batch "${MB:-2}" --grad-accum "${GA:-16}" \
-    --lr "${LR:-3e-4}" --warmup 300 --tokens "$PRETRAIN_TOKENS" --eval-every 200 --eval-windows 128 \
+    --lr "${LR:-5.6e-4}" --warmup 300 --tokens "$PRETRAIN_TOKENS" --eval-every 200 --eval-windows 128 \
     --save-every-min 40 --stop-after-hours "${HOURS:-11.2}" "${HF_ARG[@]}"
   if python -m slm.train.export --run "$RUNS/pretrain_1b" --tokenizer "$DATA_IN/artifacts/tokenizer.json" --out "$WORK/artifacts/base"; then
     push "$WORK/artifacts/base" artifacts/base

@@ -59,9 +59,16 @@ Outputs:
 * `sweep_lr.png`
 * `sweep_summary.json`, which includes the best learning rate.
 
-The throughput stage prints tokens/s for the 1B model. Compute
-`PRETRAIN_TOKENS = tok_s × 20 × 3600` (20 GPU hours of pre-training) and write it in the notebook.
-If the sweep's best learning rate for s120m, scaled by 768/2048, differs a lot from 3e-4, set `LR`.
+The throughput stage runs 8 steps of the 1B model in three settings (checkpointing with micro-batch 2,
+no checkpointing with micro-batch 1, checkpointing with `--compile`) and prints a line starting
+`[throughput] RESULT`. Use the fastest setting (`MB`, `GA`, `PRE_FLAGS`) and set
+`PRETRAIN_TOKENS = tok_s × (pre-training hours you can afford) × 3600`.
+The learning rate comes from the sweep: 3e-3 at width 384, scaled to width 2048 → 5.6e-4 (the default).
+
+**Stopping a session.** The stage cell runs `scripts/kaggle_stage.py`, which prints
+`[kaggle_stage] <stage>: finished OK` when done. In an interactive session, press ⏻ right then: an open
+session uses quota even when idle. For long stages prefer **Save Version → Save & Run All**, which ends
+by itself.
 
 ## 3. Pre-training (GPU, 2 sessions × 10 h, days 2–4)
 
