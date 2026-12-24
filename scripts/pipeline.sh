@@ -157,16 +157,35 @@ EOF
   push preds preds
   ;;
 engine)
+  # GPU: crossover, load tests (ours / A: everything in fast memory / B: no cache), kill -9 crash test,
+  # and the run command's speed on one GPU (for the "< 60 min" check). CHATS=300 is the full test; fewer saves quota.
   need_data
   [ -f "$WORK/artifacts/final/model.pt" ] || pull artifacts/final "$WORK/artifacts/final"
   M=$WORK/artifacts/final
   T=$DATA_IN/data/jobs/test.jsonl
+  CH=${CHATS:-300}
+  head -n "${TIME_LINES:-200}" "$T" > "$SCRATCH/time_input.jsonl"
+  python - "$M" "$SCRATCH/time_input.jsonl" <<'PY'
+import json, subprocess, sys, time
+t = time.time()
+subprocess.run([sys.executable, "-m", "slm", "run", "--model-dir", sys.argv[1], "--input", sys.argv[2],
+                "--out", "/tmp/time_preds.jsonl"], check=True, env={**__import__("os").environ, "CUDA_VISIBLE_DEVICES": "0"})
+s = time.time() - t
+n = sum(1 for _ in open(sys.argv[2]))
+import torch
+r = {"lines": n, "seconds": round(s, 1), "seconds_per_line": round(s / n, 3), "gpu": torch.cuda.get_device_name(0),
+     "projected_minutes_for_1000_lines": round(s / n * 1000 / 60, 1)}
+open("docs/results/run_timing.json", "w").write(json.dumps(r, indent=1))
+print("[engine] run timing", r, flush=True)
+PY
   python -m slm crossover --model-dir "$M" --out docs/results/crossover.json
   for S in ours A B; do
-    python -m slm loadtest --model-dir "$M" --test "$T" --setup $S --out "$SCRATCH/load/$S" --crossover docs/results/crossover.json
+    python -m slm loadtest --model-dir "$M" --test "$T" --setup $S --chats "$CH" --out "$SCRATCH/load/$S" --crossover docs/results/crossover.json
     cp "$SCRATCH/load/$S/summary.json" "docs/results/load_$S.json"
+    push docs docs
   done
-  python -m slm.engine.crashtest --out "$SCRATCH/crash" --skip-reference --reference "$SCRATCH/load/ours" --model-dir "$M" --test "$T" --crossover docs/results/crossover.json
+  python -m slm.engine.crashtest --out "$SCRATCH/crash" --skip-reference --reference "$SCRATCH/load/ours" --model-dir "$M" --test "$T" \
+    --chats "$CH" --crossover docs/results/crossover.json
   cp "$SCRATCH/crash/crash_test.json" docs/results/
   push docs docs
   ;;
