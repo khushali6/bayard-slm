@@ -169,3 +169,42 @@ def test_grammar_ends_even_if_the_model_repeats_itself(tok):
         obj, _, emitted = dec.decode(feed, stuck.clone())
         json.loads(json.dumps(obj))
         assert emitted == fed and len(emitted) <= JOB_A_MAX_REPLY
+
+
+def test_job_b_copies_names_from_the_records(tok):
+    """A model that prefers a made-up word after "option of" still writes a record's title."""
+    import torch
+
+    from slm.infer.decode import Answerer
+
+    recs = [{"id": "p_5001", "title": "Kovalam Rendezvous", "status": "published", "days": 4, "tiers": {"3": 9000},
+             "hotels": {"3": "Cedar Camp Kovalam"}},
+            {"id": "p_5002", "title": "Kovalam Rendezvous 11N 12D", "status": "published", "days": 12, "tiers": {"3": 9000}},
+            {"id": "p_5003", "title": "Secret Deal", "status": "draft", "days": 4, "tiers": {"3": 1}}]
+
+    class FakeEngine:
+        pass
+
+    ans = Answerer(FakeEngine(), tok)
+    names = ans.name_seqs(recs)
+    assert tok.encode_text(" Secret Deal") not in names["title"]  # drafts are never offered
+    prefix = tok.encode_text("The 3-star option of")
+    fed = list(prefix)
+
+    class S:
+        def mark_first_token(self):
+            pass
+
+        def feed(self, ids):
+            fed.extend(ids)
+            lg = torch.zeros(tok.vocab_size)
+            lg[tok.encode_text(" Magic")[0]] = 5.0  # the model "wants" an invented word
+            if len(fed) > len(prefix) + 12:
+                lg[tok.end] = 10.0
+            return lg
+
+    out = list(prefix)
+    s = S()
+    logits, _ = ans.copy_name(s, s.feed([]), ans._name_options(out, 0, names), out)
+    text = tok.decode(out[len(prefix):])
+    assert text.strip() in {"Kovalam Rendezvous", "Kovalam Rendezvous 11N 12D"}, text
