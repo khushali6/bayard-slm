@@ -448,7 +448,13 @@ CPU smoke (`docs/results/cpu_smoke/crash_test_tiny.json`):
 * 0 recomputed;
 * **1,333 / 1,333 replies identical**. **PASS**.
 
-`<RESULT: docs/results/crash_test.json on the 1B model>`
+**On the 1B model** (`docs/results/crash_test.json`; fp32, 4 CPU cores, 100 chats, 432 messages, chats up to
+2,048 tokens, `--corrupt-one`):
+* `kill -9` after **216** of 432 messages, with 386 block files on disk;
+* one byte flipped by hand in `c061/000010.kv`, a block of a chat that speaks again later;
+* restart: **386 blocks of 22 chats recovered** from ROM; 778 ROM→fast reads in the second half;
+* the damaged block was **rejected (checksum mismatch) and recomputed**, the only block recomputed;
+* **432 / 432 replies identical** to the uncrashed reference run (token mismatch rate 0.0). **PASS**.
 
 **An unplanned crash on the real model.** The machine restarted during the first 300-chat run, after 881 of
 1,329 messages (`docs/results/unplanned_restart.json`). `--resume` recovered **5,082 blocks of 211 chats from

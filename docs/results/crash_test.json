@@ -1,0 +1,16 @@
+{
+ "messages": 432,
+ "done_before_kill": 216,
+ "done_after_restart": 216,
+ "identical_replies": 432,
+ "identical_after_restart": 216,
+ "token_mismatch_rate": 0.0,
+ "recovered_blocks_from_rom": 386,
+ "rom_to_fast_after_restart": 778,
+ "recomputed_blocks_after_restart": 1,
+ "damaged_block": "rom/blocks/c061/000010.kv",
+ "rom_rejected_after_restart": {
+  "recovery_rejected_files": 0,
+  "rom_rejected: checksum mismatch": 1
+ }
+}
