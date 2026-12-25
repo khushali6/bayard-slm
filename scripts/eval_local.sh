@@ -25,6 +25,11 @@ if [ "$n" -lt "$BASE_LIMIT" ]; then
     --device cpu --limit "$BASE_LIMIT"
 fi
 python -m slm eval --preds preds/baseline_test.jsonl --gold "$J/test.jsonl" --name baseline_fewshot --only-predicted
-head -n "$BASE_LIMIT" preds/test_debug.jsonl > preds/test_debug_first$BASE_LIMIT.jsonl
+python - "$J/test.jsonl" "$BASE_LIMIT" <<'PY'   # the fine-tuned predictions for the baseline's lines (by id)
+import json, sys
+ids = [json.loads(l)["id"] for l in open(sys.argv[1])][: int(sys.argv[2])]
+p = {json.loads(l)["id"]: l for l in open("preds/test_debug.jsonl")}
+open(f"preds/test_debug_first{sys.argv[2]}.jsonl", "w").writelines(p[i] for i in ids if i in p)
+PY
 python -m slm eval --preds preds/test_debug_first$BASE_LIMIT.jsonl --gold "$J/test.jsonl" --name finetuned_first$BASE_LIMIT --only-predicted
 echo "[eval_local] done"

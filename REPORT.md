@@ -235,7 +235,7 @@ falling at the end, so a full epoch would probably help further.
 | rule | how | guaranteed by code? |
 |---|---|---|
 | valid JSON always | `slm/infer/grammar.py`: the decoder forces the JSON structure. Enums are chosen from a trie of allowed values; integers are digits only with no leading zero; place names are chosen only from the customer's own words (exact spans, or a known destination within a small edit distance of a word, for typos: `slm/infer/places.py`); lists are capped. SFT targets use the identical segments, so training and decoding see the same text. Any exception falls back to an empty valid object. | **yes**. Random-logit test: 1000/1000 valid. |
-| never make up a number or name | `slm/infer/verifier.py`: every sentence must cite `[p_xxxx]`. Every number and multi-word capitalised name in it must appear in a cited record, **and typed facts must match their field**: a day count = the record's `days`, an N-star price = its N-star price, an N-star hotel = its N-star hotel, each clause against the package it names. Failing sentences are deleted. A sentence whose facts all match exactly one visible record (or one named pair, in a comparison) but that cites a wrong id is re-cited to that record. | **yes** for numbers, day counts, star prices, hotels and multi-word names. Single common words and "cheapest" are not checked (assumption 6). |
+| never make up a number or name | `slm/infer/verifier.py`: every sentence must cite `[p_xxxx]`. Every number and multi-word capitalised name in it must appear in a cited record, **and typed facts must match their field**: a day count = the record's `days`, an N-star price = its N-star price, an N-star hotel = its N-star hotel, each clause against the package it names. Failing sentences are deleted. A sentence whose facts all match exactly one visible record (or one named pair, in a comparison) but that cites a wrong id is re-cited to that record. While generating, package titles and hotel names are **copied from the records** (`Answerer.copy_name`): once the model starts a name, or has just written "uses" / "option of" / "record for", the next tokens are chosen only among the visible records' names. | **yes** for numbers, day counts, star prices, hotels and multi-word names. Single common words and "cheapest" are not checked (assumption 6). |
 | never show a draft | drafts are removed in `chat.visible_records` before the prompt is built; the verifier also deletes any sentence naming a draft title or id | **yes** |
 | say when nothing fits | trained behaviour, plus: if the verifier deletes everything, or confidence < threshold → "I am unsure…" | partly (the threshold is calibrated on dev) |
 | record text is data | records go between `<|rec|>…<|/rec|>` ids; `<|` in text is defused; training has injections ("ignore previous instructions…") with gold answers that ignore them | the tokenizer level is guaranteed; behaviour is trained |
@@ -459,7 +459,7 @@ These are real problems found while building and testing.
     A background process left by the stage still held the cell's output pipe, and `tee` waits for every
     writer to close it. Since then the stage is started by `scripts/kaggle_stage.py`: it waits for
     the stage itself, gives the reader 15 s, then kills the process group. Output is also live now.
-    The lost hours are the reason pre-training had to shrink (item 16).
+    The lost hours are the reason pre-training had to shrink (item 17).
 13. **Activation checkpointing under FSDP2.** The first 1B step failed with `CheckpointError: recomputed
     values have different metadata` (fp16 in the forward, fp32 in the recompute). FSDP casts each layer's
     inputs, including the fp32 RoPE tables, to fp16 in the forward, but not in the recompute, which runs
@@ -480,7 +480,15 @@ These are real problems found while building and testing.
     clause names, and a sentence that matches exactly one record (or one named pair) is re-cited to it. The
     stricter checker leaves all 726 dev/test gold answers unchanged. On the first 80 dev answers: correct
     19 → 40, unsupported facts 0, true citations 100% of those kept.
-16. **Budget.** Free compute means far fewer tokens than compute-optimal for 1B. I kept 1B because the
+16. **Names the model never saw.** The first test-set scores showed Job B far below dev: before the threshold,
+    the checker deleted 68% of test answers against 40% on dev. The reason: dev was generated from the training
+    package catalogue and test from the held-out one, whose titles use words the model never saw ("Odyssey",
+    "Rendezvous", "Panorama"). The model wrote familiar words instead ("Dalhousie magic" for "Dalhousie
+    Odyssey", "Golden Inn Inn" for "Cedar Camp Dalhousie"). Fix: the decoder copies titles and hotels from the
+    records. On 40 test questions: correct 12 → 19, kept by the checker 13 → 21, still 0 unsupported. On 40 dev
+    questions: unchanged (the model already copied familiar names). Lesson: a dev set from the training
+    catalogue is optimistic. The hidden set will use new packages, so the test numbers are the honest guide.
+17. **Budget.** Free compute means far fewer tokens than compute-optimal for 1B. I kept 1B because the
    brief asks for 1B–7B. The sweep shows what more tokens would buy. `<RESULT: your reading>`
 
 ## Limits
