@@ -74,6 +74,7 @@ def main(argv=None):
                 with eng.open(e["id"], q) as s:
                     obj, conf, _ = dec.decode(s.feed, s.prefill())
                 f.write(json.dumps({"id": e["id"], "json": obj, "conf": safe_conf(conf)}, ensure_ascii=False) + "\n")
+                f.flush()
             else:
                 recs = "\n".join(render_record(r) for r in e["records"] if "draft" not in str(r.get("status", "")))
                 q = prefix + tok.encode_text(f"Records:\n{recs}\nQuestion: {e['question']}\nAnswer:")
@@ -93,6 +94,7 @@ def main(argv=None):
                 ans = raw if a.no_verifier else enforce(raw, e["records"])[0]
                 conf = float(torch.tensor(lp / max(1, len(out))).exp())
                 f.write(json.dumps({"id": e["id"], "answer": ans, "raw": raw, "conf": conf}, ensure_ascii=False) + "\n")
+                f.flush()
     eng.shutdown()
     print(f"[baseline] wrote {a.out}")
 

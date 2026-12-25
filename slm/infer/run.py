@@ -66,20 +66,35 @@ def main(argv=None):
     ap.add_argument("--device", default="auto")
     ap.add_argument("--debug", action="store_true", help="also write confidences and raw Job B text")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--resume", action="store_true", help="keep the lines already in --out and add the missing ones")
     a = ap.parse_args(argv)
     eng, tok, ans, tmp = build(a.model_dir, a.device)
     t0 = time.time()
     n = 0
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    with open(a.input, encoding="utf-8") as fin, open(a.out, "w", encoding="utf-8") as fout:
+    done: set = set()
+    if a.resume and Path(a.out).exists():
+        with open(a.out, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    done.add(json.loads(line)["id"])
+                except (ValueError, KeyError):
+                    break  # a half-written last line (killed mid-write): rewritten below
+        good = [ln for ln in open(a.out, encoding="utf-8") if ln.endswith("\n")]
+        with open(a.out, "w", encoding="utf-8") as f:
+            f.writelines(ln for ln in good if json.loads(ln).get("id") in done)
+    with open(a.input, encoding="utf-8") as fin, open(a.out, "a" if a.resume else "w", encoding="utf-8") as fout:
         for line in fin:
             if not line.strip():
                 continue
             ex = json.loads(line)
+            if ex.get("id") in done:
+                continue
             fout.write(json.dumps(predict_line(ans, ex, a.debug), ensure_ascii=False) + "\n")
+            fout.flush()  # every line is on disk at once: a killed run resumes with --resume
             n += 1
             if n % 50 == 0:
-                print(f"[run] {n} lines, {time.time() - t0:.0f}s", file=sys.stderr)
+                print(f"[run] {n} lines, {time.time() - t0:.0f}s", file=sys.stderr, flush=True)
             if a.limit and n >= a.limit:
                 break
     eng.shutdown()

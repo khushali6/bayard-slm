@@ -254,9 +254,13 @@ def main(argv=None):
     ap.add_argument("--name", default="model")
     ap.add_argument("--out", default="docs/results")
     ap.add_argument("--calibrate", default=None, help="model dir: write calibration.json from these (dev) predictions")
+    ap.add_argument("--only-predicted", action="store_true",
+                    help="score only the gold lines that have a prediction (a run on part of the test set)")
     a = ap.parse_args(argv)
     preds = {p["id"]: p for p in map(json.loads, open(a.preds, encoding="utf-8"))}
     gold = [json.loads(line) for line in open(a.gold, encoding="utf-8")]
+    if a.only_predicted:
+        gold = [g for g in gold if g["id"] in preds]
     if a.calibrate:
         cal = calibrate(preds, gold)
         Path(a.calibrate, "calibration.json").write_text(json.dumps(cal, indent=1))

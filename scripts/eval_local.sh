@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# The `pipeline.sh eval` stage without a GPU (used for the reported results: 4 CPU cores, ~7 h).
+# The `pipeline.sh eval` stage without a GPU (used for the reported results: 4 CPU cores).
 #   M=artifacts/final B=artifacts/base J=data/jobs bash scripts/eval_local.sh
-# The baseline (few-shot, base model) runs on the first BASE_LIMIT test lines only: it is slow on CPU.
+# Safe to run again after a crash or restart: every prediction file is resumed, not restarted.
+# Calibration needs only the dev Job B lines. The few-shot baseline (base model) runs on the first
+# BASE_LIMIT test lines, and the fine-tuned model is also scored on those same lines for a fair comparison.
 set -euo pipefail
 M=${M:?final model dir}; B=${B:?base model dir}; J=${J:?jobs dir}; BASE_LIMIT=${BASE_LIMIT:-300}
 mkdir -p preds docs/results
-t0=$(date +%s)
-python -m slm run --model-dir "$M" --input "$J/dev.jsonl" --out preds/dev.jsonl --debug --device cpu
-python -m slm eval --preds preds/dev.jsonl --gold "$J/dev.jsonl" --calibrate "$M" --name dev
-t1=$(date +%s)
-python -m slm run --model-dir "$M" --input "$J/test.jsonl" --out preds/test_debug.jsonl --debug --device cpu
-t2=$(date +%s)
+grep '"job": "B"' "$J/dev.jsonl" > preds/dev_B_input.jsonl
+python -m slm run --model-dir "$M" --input preds/dev_B_input.jsonl --out preds/dev.jsonl --debug --device cpu --resume
+python -m slm eval --preds preds/dev.jsonl --gold "$J/dev.jsonl" --calibrate "$M" --only-predicted
+python -m slm run --model-dir "$M" --input "$J/test.jsonl" --out preds/test_debug.jsonl --debug --device cpu --resume
 python - <<'PY'
 import json
 with open("preds/test.jsonl", "w") as f:  # the official file: only id + json/answer
@@ -19,9 +19,12 @@ with open("preds/test.jsonl", "w") as f:  # the official file: only id + json/an
         f.write(json.dumps({k: v for k, v in p.items() if k in ("id", "json", "answer")}, ensure_ascii=False) + "\n")
 PY
 python -m slm eval --preds preds/test_debug.jsonl --gold "$J/test.jsonl" --name finetuned
-python -m slm.eval.baseline --model-dir "$B" --train "$J/train.jsonl" --test "$J/test.jsonl" --out preds/baseline_test.jsonl \
-  --device cpu --limit "$BASE_LIMIT"
-python -m slm eval --preds preds/baseline_test.jsonl --gold "$J/test.jsonl" --name baseline_fewshot
-t3=$(date +%s)
-echo "{\"dev_s\": $((t1-t0)), \"test_s\": $((t2-t1)), \"baseline_s\": $((t3-t2)), \"device\": \"cpu x$(nproc)\"}" > docs/results/eval_timing.json
+n=$(wc -l < preds/baseline_test.jsonl 2>/dev/null || echo 0)
+if [ "$n" -lt "$BASE_LIMIT" ]; then
+  python -m slm.eval.baseline --model-dir "$B" --train "$J/train.jsonl" --test "$J/test.jsonl" --out preds/baseline_test.jsonl \
+    --device cpu --limit "$BASE_LIMIT"
+fi
+python -m slm eval --preds preds/baseline_test.jsonl --gold "$J/test.jsonl" --name baseline_fewshot --only-predicted
+head -n "$BASE_LIMIT" preds/test_debug.jsonl > preds/test_debug_first$BASE_LIMIT.jsonl
+python -m slm eval --preds preds/test_debug_first$BASE_LIMIT.jsonl --gold "$J/test.jsonl" --name finetuned_first$BASE_LIMIT --only-predicted
 echo "[eval_local] done"
