@@ -1,0 +1,74 @@
+{
+ "device": "cpu",
+ "dtype": "torch.float32",
+ "model": "1b",
+ "params": 1059153920,
+ "rows": [
+  {
+   "tokens": 16,
+   "blocks": 1,
+   "recompute_s": 0.37574805799522437,
+   "rom_read_cold_s": 0.005434874001366552,
+   "rom_read_warm_s": 0.004059835999214556,
+   "bytes": 1441792
+  },
+  {
+   "tokens": 32,
+   "blocks": 2,
+   "recompute_s": 0.6218302640045295,
+   "rom_read_cold_s": 0.010004537994973361,
+   "rom_read_warm_s": 0.006257398003072012,
+   "bytes": 2883584
+  },
+  {
+   "tokens": 64,
+   "blocks": 4,
+   "recompute_s": 0.8546291099992231,
+   "rom_read_cold_s": 0.01858466400153702,
+   "rom_read_warm_s": 0.012043908995110542,
+   "bytes": 5767168
+  },
+  {
+   "tokens": 128,
+   "blocks": 8,
+   "recompute_s": 1.1693415769987041,
+   "rom_read_cold_s": 0.0360009700016235,
+   "rom_read_warm_s": 0.024797135003609583,
+   "bytes": 11534336
+  },
+  {
+   "tokens": 256,
+   "blocks": 16,
+   "recompute_s": 1.931943063995277,
+   "rom_read_cold_s": 0.07562127600249369,
+   "rom_read_warm_s": 0.0506545619937242,
+   "bytes": 23068672
+  },
+  {
+   "tokens": 512,
+   "blocks": 32,
+   "recompute_s": 3.6506957699966733,
+   "rom_read_cold_s": 0.14645052700507222,
+   "rom_read_warm_s": 0.10407585400389507,
+   "bytes": 46137344
+  },
+  {
+   "tokens": 1024,
+   "blocks": 64,
+   "recompute_s": 7.911528926000756,
+   "rom_read_cold_s": 0.3154755590003333,
+   "rom_read_warm_s": 0.1983774570035166,
+   "bytes": 92274688
+  },
+  {
+   "tokens": 2048,
+   "blocks": 128,
+   "recompute_s": 20.964561640001193,
+   "rom_read_cold_s": 0.6096895400041831,
+   "rom_read_warm_s": 0.38444683700072346,
+   "bytes": 184549376
+  }
+ ],
+ "crossover_tokens_cold": 16,
+ "crossover_tokens_warm": 16
+}

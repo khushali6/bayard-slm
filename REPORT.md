@@ -349,8 +349,19 @@ rounding). In fp16 on GPU, the load test reports the token mismatch rate against
 | 256 | 159 ms | 20 ms |
 | 1024 | 1048 ms | 79 ms |
 
-On CPU, reading ROM always wins (crossover = 16 tokens). On a T4 prefill is ~100× faster, so the
-crossover moves up. `<RESULT: docs/results/crossover.json>` on the 1B model.
+**On the 1B model** (fp32, 4 CPU cores, `docs/results/crossover.json`; a 16-token block is 1.44 MB):
+
+| tokens | recompute | ROM read (cold) | ROM read (warm) |
+|---|---|---|---|
+| 16 | 376 ms | 5.4 ms | 4.1 ms |
+| 256 | 1,932 ms | 76 ms | 51 ms |
+| 1024 | 7,912 ms | 316 ms | 198 ms |
+| 2048 | 20,965 ms | 610 ms | 384 ms |
+
+On CPU, reading ROM always wins: it is 25–70× faster than recomputing at every length, so the crossover is
+the smallest size, 16 tokens (one block). On a T4, prefill is roughly 100× faster while the disk is not, so
+recomputing short chats would win there and the crossover moves up; the engine reads the measured value from
+this file. I could not measure it on a GPU (no free hours left).
 
 ---
 
