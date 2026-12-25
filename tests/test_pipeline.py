@@ -117,3 +117,31 @@ def test_run_command_end_to_end(tok, jobs, tmp_path):
         else:
             a = audit(p["answer"], by[p["id"]]["records"])
             assert not a["unsupported"] and not a["draft_shown"]
+
+
+def test_fewshot_baseline_runs_and_resumes(tok, jobs, tmp_path):
+    """The Part 3 baseline: valid JSON with places from the message; --resume adds only the missing lines."""
+    torch.manual_seed(0)
+    md = tmp_path / "base"
+    save_model(SLM(get_config("tiny", vocab_size=tok.vocab_size)), md, dtype=torch.float32)
+    import shutil
+
+    shutil.copy(tok.path, md / "tokenizer.json")
+    out = tmp_path / "base.jsonl"
+    cmd = [sys.executable, "-m", "slm.eval.baseline", "--model-dir", str(md), "--train", str(jobs / "train.jsonl"),
+           "--test", str(jobs / "test.jsonl"), "--out", str(out), "--device", "cpu", "--max-new", "8"]
+    env = {**os.environ, "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
+    subprocess.run(cmd + ["--limit", "4"], check=True, cwd=ROOT, env=env, timeout=240)
+    subprocess.run(cmd + ["--limit", "8", "--resume", "--only-job", "A"], check=True, cwd=ROOT, env=env, timeout=240)
+    preds = [json.loads(line) for line in open(out, encoding="utf-8")]
+    rows = {json.loads(line)["id"]: json.loads(line) for line in open(jobs / "test.jsonl", encoding="utf-8")}
+    ids = [p["id"] for p in preds]
+    assert len(ids) == len(set(ids))
+    from slm.eval.evaluate import valid_json
+    from slm.infer.places import candidates
+
+    for p in preds:
+        if "json" in p:
+            assert valid_json(p["json"])
+            ok = set(candidates(rows[p["id"]]["message"], rows[p["id"]].get("history") or []))
+            assert set(p["json"]["places"]) <= ok and set(p["json"]["not_places"]) <= ok

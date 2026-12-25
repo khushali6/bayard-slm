@@ -23,6 +23,7 @@ import torch
 from ..data.catalog import render_record
 from ..engine.engine import Engine, EngineConfig
 from ..infer.grammar import JobADecoder, safe_conf, segments_text
+from ..infer.places import candidates as place_candidates
 from ..infer.verifier import enforce
 from ..io import load_model, pick_device
 from ..tok.tokenizer import Tok
@@ -50,6 +51,10 @@ def main(argv=None):
     ap.add_argument("--max-new", type=int, default=120)
     ap.add_argument("--no-verifier", action="store_true")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--no-copy-places", action="store_true",
+                    help="free place strings in Job A (default: places from the message, as the fine-tuned model)")
+    ap.add_argument("--only-job", choices=["A", "B"], default=None)
+    ap.add_argument("--resume", action="store_true", help="keep the lines already in --out")
     a = ap.parse_args(argv)
     dev, dtype = pick_device(a.device)
     model = load_model(a.model_dir, dev, dtype)
@@ -57,22 +62,28 @@ def main(argv=None):
     train = [json.loads(line) for line in open(a.train, encoding="utf-8")]
     prefix = [tok.bos] + tok.encode_text(shots(train))
     tmp = tempfile.mkdtemp()
-    eng = Engine(model, EngineConfig(fast_blocks=4096, ram_blocks=8192, rom_dir=tmp, device=dev, keep_cache=False,
+    eng = Engine(model, EngineConfig(fast_blocks=4096 if str(dev).startswith("cuda") else 512, ram_blocks=8192, rom_dir=tmp, device=dev, keep_cache=False,
                                      dtype={torch.float32: "float32", torch.float16: "float16", torch.bfloat16: "bfloat16"}[dtype]),
                  prefix)
     dec = JobADecoder(tok)
     nl = {i for i, s in enumerate(tok.token_strings()) if "\n" in s}
     banned = torch.tensor(sorted(tok.special_ids), dtype=torch.long)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    with open(a.out, "w", encoding="utf-8") as f:
+    done = set()
+    if a.resume and Path(a.out).exists():
+        done = {json.loads(x)["id"] for x in open(a.out, encoding="utf-8") if x.endswith("\n")}
+    with open(a.out, "a" if a.resume else "w", encoding="utf-8") as f:
         for n, line in enumerate(open(a.test, encoding="utf-8")):
             if a.limit and n >= a.limit:
                 break
             e = json.loads(line)
+            if e["id"] in done or (a.only_job and e["job"] != a.only_job):
+                continue
             if e["job"] == "A":
                 q = prefix + tok.encode_text(f"Message: {e['message']}\nJSON:") + tok.encode_text(" ")
                 with eng.open(e["id"], q) as s:
-                    obj, conf, _ = dec.decode(s.feed, s.prefill())
+                    cands = None if a.no_copy_places else place_candidates(e["message"], e.get("history") or [])
+                    obj, conf, _ = dec.decode(s.feed, s.prefill(), cands)
                 f.write(json.dumps({"id": e["id"], "json": obj, "conf": safe_conf(conf)}, ensure_ascii=False) + "\n")
                 f.flush()
             else:
