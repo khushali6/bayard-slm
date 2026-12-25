@@ -259,21 +259,39 @@ falling at the end, so a full epoch would probably help further.
 
 ### Results (test, 95% intervals: Wilson for rates, bootstrap for ratios)
 
-`<RESULT: docs/results/finetuned.md>`, which has rows for **all** and for the **OOD** subset:
+Full tables with the held-out-phrasing (OOD) rows: `docs/results/finetuned.md` (all 1,000 test lines),
+`docs/results/baseline_fewshot.md` and `docs/results/finetuned_first300.md` (the same first 300 lines for both).
 
-| metric | target | finetuned | few-shot baseline |
-|---|---|---|---|
-| Job A valid JSON | 100% | `<RESULT>` | `<RESULT>` |
-| each Job A field | ≥ 85% | `<RESULT>` | `<RESULT>` |
-| Job A `deliver` exact | ≥ 80% | `<RESULT>` | `<RESULT>` |
-| Job B unsupported facts | ≤ 1% | `<RESULT>` | `<RESULT>` |
-| Job B true citations | ≥ 95% | `<RESULT>` | `<RESULT>` |
-| Job B drafts shown | 0 | `<RESULT>` | `<RESULT>` |
-| ECE (A / B) | lower is better | `<RESULT>` | — |
+| metric | target | fine-tuned, 1,000 lines | fine-tuned, first 300 | few-shot baseline, first 300 |
+|---|---|---|---|---|
+| Job A valid JSON | 100% | **100.0%** [99.4, 100] | 100.0% [97.9, 100] | 100.0% [97.9, 100] |
+| Job A places | ≥ 85% | **92.0%** [89.6, 93.9] | 94.4% [90.1, 97.0] | 17.2% [12.4, 23.4] |
+| Job A not_places | ≥ 85% | **95.3%** [93.3, 96.8] | 97.8% [94.4, 99.1] | 52.2% [45.0, 59.4] |
+| Job A days | ≥ 85% | **98.7%** [97.4, 99.3] | 100.0% [97.9, 100] | 2.2% [0.9, 5.6] |
+| Job A party | ≥ 85% | **97.3%** [95.7, 98.4] | 98.9% [96.0, 99.7] | 52.2% [45.0, 59.4] |
+| Job A budget_max | ≥ 85% | **98.5%** [97.2, 99.2] | 98.9% [96.0, 99.7] | 0.0% [0.0, 2.1] |
+| Job A tier | ≥ 85% | **99.3%** [98.3, 99.7] | 99.4% [96.9, 99.9] | 10.0% [6.4, 15.3] |
+| Job A `deliver` exact | ≥ 80% | **87.2%** [84.3, 89.6] | 85.0% [79.1, 89.5] | 0.0% [0.0, 2.1] |
+| Job A whole JSON exact | — | 75.2% [71.6, 78.5] | 78.9% [72.4, 84.2] | 0.0% [0.0, 2.1] |
+| Job B unsupported facts | ≤ 1% | **0.0%** [0.0, 1.0] | 0.0% [0.0, 3.1] | 0.0% [0.0, 3.1] |
+| Job B true citations | ≥ 95% | **100.0%** | 100.0% | 100.0% |
+| Job B drafts shown | 0 | **0** | 0 | 0 |
+| Job B answer correct | — | 38.2% [33.6, 43.1] | 45.0% [36.4, 53.9] | 10.0% [5.8, 16.7] |
+| Job B "unsure" | — | 51.5% [46.6, 56.4] | 48.3% [39.6, 57.2] | 86.7% [79.4, 91.6] |
+| ECE (A / B) | lower is better | 0.10 / 0.56 | — | — / 0.64 |
+
+**Reading.** Every target is met on the full test set, with the lower ends of the 95% intervals above the
+targets too. On the held-out phrasings alone, Job A `deliver` is 77.6% [72.0, 82.3], below the 80% target,
+and places 85.8%: new ways of asking are the weak spot (see the 10 worst failures). Job B never states an
+unsupported fact, but it answers only half the questions, and 43% of its answers are fully right. The
+checker, not the model, keeps the hard rules. The baseline shares the grammar, the place copying and the
+checker, so its JSON is valid and its Job B never invents facts. Its values are close to random: it
+copies the few-shot format but not the meaning.
 
 **Baseline** (`slm/eval/baseline.py`): the *pre-trained* 1B model with no fine-tuning. It gets 3 Job A
 examples and 1 Job B example from train as a plain-text prefix. Job A still goes through the grammar,
-so JSON is valid but the values come from few-shot. Job B uses the same checker.
+so JSON is valid but the values come from few-shot. Job B uses the same checker. Job A uses the same place copying (`--no-copy-places` turns it off: places
+then score 0%).
 
 **Scorer check:** gold predictions score 100% on every metric (`tests/`, and run by hand).
 **Learnability check on CPU** (`docs/results/cpu_smoke/learnability_s3m.md`). A 3M-parameter model with
