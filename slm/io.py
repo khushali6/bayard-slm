@@ -10,9 +10,16 @@ from .config import ModelConfig
 from .model import SLM
 
 
-def pick_device(device: str = "auto") -> tuple[str, torch.dtype]:
+DTYPES = {"float32": torch.float32, "float16": torch.float16, "bfloat16": torch.bfloat16}
+
+
+def pick_device(device: str = "auto", dtype: str | None = None) -> tuple[str, torch.dtype]:
+    """GPU: bf16 where supported, else fp16. CPU: fp32 unless ``dtype`` says otherwise (bf16 halves the memory
+    and is fast on CPUs with AMX / AVX-512 BF16)."""
     if device == "auto":
         device = "cuda" if torch.cuda.is_available() else "cpu"
+    if dtype and dtype != "auto":
+        return device, DTYPES[dtype]
     if device.startswith("cuda"):
         major = torch.cuda.get_device_capability()[0]
         return device, torch.bfloat16 if major >= 8 else torch.float16

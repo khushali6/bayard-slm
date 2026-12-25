@@ -80,7 +80,7 @@ def build_workload(test_path: str, tok: Tok, n_chats: int, seed: int, max_tokens
 
 
 def make_model(a):
-    dev, dtype = pick_device(a.device)
+    dev, dtype = pick_device(a.device, a.dtype)
     if a.model_dir:
         model = load_model(a.model_dir, dev, dtype)
         tok = Tok(Path(a.model_dir) / "tokenizer.json")
@@ -126,6 +126,8 @@ def main(argv=None):
                     help="every reply is --max-new greedy tokens, Job A included (no JSON grammar): the engine's "
                          "work per message is then prefill + a few tokens; used for the 300-chat runs on CPU")
     ap.add_argument("--device", default="auto")
+    ap.add_argument("--dtype", default="auto", choices=["auto", "float32", "bfloat16", "float16"],
+                    help="auto: fp32 on CPU, bf16/fp16 on GPU. bf16 on CPU halves memory (used for the 300-chat run)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="runs/load/ours")
     ap.add_argument("--resume", action="store_true", help="continue after a crash (keeps ROM and results)")
