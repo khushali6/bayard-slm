@@ -1,6 +1,7 @@
 """Demo: damage one ROM block by hand, then show the engine catches it and recomputes.
 
     python scripts/corrupt_block.py --rom runs/load/ours/rom            # flips one byte in a random block
+(or all in one: python -m slm.engine.crashtest ... --corrupt-one)
 Then restart a load test / chat that uses that block: the engine logs
 "block <chat>/<n> rejected (checksum mismatch) -> recompute" and the answer is unchanged.
 """

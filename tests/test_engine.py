@@ -1,4 +1,5 @@
 """Part 4: answers never change with swapping, restart survival, checksum and model-id checks."""
+import json
 import random
 from pathlib import Path
 
@@ -149,3 +150,17 @@ def test_rom_store_rejects_wrong_model_and_bad_bytes(tmp_path):
     s.close()
     s2.close()
     assert Path(p).exists()
+
+
+def test_crash_test_kill9_restart_and_damaged_block(tok, jobs, tmp_path):
+    """Part 5 step 4 + demo step 6, as one run: kill -9 halfway, damage one ROM block by hand, restart."""
+    from slm.engine.crashtest import main as crashtest
+
+    out = tmp_path / "crash"
+    crashtest(["--out", str(out), "--corrupt-one", "--random", "tiny", "--tokenizer", tok.path,
+               "--test", str(jobs / "test.jsonl"), "--chats", "40", "--device", "cpu", "--print-every", "100000"])
+    r = json.loads((out / "crash_test.json").read_text())
+    assert 0 < r["done_before_kill"] < r["messages"]
+    assert r["identical_replies"] == r["messages"] and r["token_mismatch_rate"] == 0
+    assert r["recovered_blocks_from_rom"] > 0
+    assert r["damaged_block"] and r["rom_rejected_after_restart"].get("rom_rejected: checksum mismatch") == 1

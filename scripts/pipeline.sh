@@ -184,7 +184,7 @@ PY
     cp "$SCRATCH/load/$S/summary.json" "docs/results/load_$S.json"
     push docs docs
   done
-  python -m slm.engine.crashtest --out "$SCRATCH/crash" --skip-reference --reference "$SCRATCH/load/ours" --model-dir "$M" --test "$T" \
+  python -m slm.engine.crashtest --out "$SCRATCH/crash" --skip-reference --reference "$SCRATCH/load/ours" --corrupt-one --model-dir "$M" --test "$T" \
     --chats "$CH" --crossover docs/results/crossover.json
   cp "$SCRATCH/crash/crash_test.json" docs/results/
   push docs docs

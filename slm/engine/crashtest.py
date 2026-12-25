@@ -34,6 +34,9 @@ def main(argv=None):
     ap.add_argument("--kill-at", type=float, default=0.5)
     ap.add_argument("--skip-reference", action="store_true")
     ap.add_argument("--reference", default=None, help="dir of an existing clean 'ours' load test run")
+    ap.add_argument("--corrupt-one", action="store_true",
+                    help="after the kill, flip one byte in one ROM block (of the chat with the most blocks): "
+                         "the restarted engine must reject it by checksum and recompute it")
     a, rest = ap.parse_known_args(argv)
     out = Path(a.out)
     base = [sys.executable, "-m", "slm", "loadtest", "--setup", "ours"] + rest
@@ -53,6 +56,20 @@ def main(argv=None):
     p.wait()
     print(f"== KILLED (SIGKILL, pid {p.pid}) with {n_before} messages done; ROM files on disk: "
           f"{sum(1 for _ in (crash / 'rom' / 'blocks').rglob('*.kv'))}", flush=True)
+    damaged = None
+    if a.corrupt_one:
+        later = {r["chat"] for i, r in ref_rows.items() if i >= n_before}  # chats that will speak again
+        by_chat: dict = {}
+        for f in sorted((crash / "rom" / "blocks").rglob("*.kv")):
+            if f.parent.name in later:
+                by_chat.setdefault(f.parent.name, []).append(f)
+        if by_chat:
+            f = max(by_chat.values(), key=len)[0]  # a full block of the longest such chat: it must be read back
+            data = bytearray(f.read_bytes())
+            data[len(data) - 100] ^= 0xFF  # inside the tensor payload: the header is still valid
+            f.write_bytes(bytes(data))
+            damaged = str(f.relative_to(crash))
+            print(f"== DAMAGED one ROM block by hand: flipped one byte of {damaged}", flush=True)
     print("== 3. restart with --resume", flush=True)
     subprocess.run(base + ["--out", str(crash), "--resume"], check=True)
     rows = {}
@@ -74,7 +91,9 @@ def main(argv=None):
            "token_mismatch_rate": tok_diff / max(1, tok_tot),
            "recovered_blocks_from_rom": s["events"].get("recovered_blocks"),
            "rom_to_fast_after_restart": s["moves"].get("rom->fast", 0),
-           "recomputed_blocks_after_restart": s["moves"].get("recomputed", 0)}
+           "recomputed_blocks_after_restart": s["moves"].get("recomputed", 0),
+           "damaged_block": damaged,
+           "rom_rejected_after_restart": {k: v for k, v in s["events"].items() if "rejected" in k}}
     (out / "crash_test.json").write_text(json.dumps(res, indent=1))
     print("== 4. result\n" + json.dumps(res, indent=1))
     print("PASS: all answers identical" if same == total and len(rows) == total else "DIFFERENCES FOUND (see above)")
