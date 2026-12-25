@@ -3,7 +3,9 @@
 Rule 2 ("no name is made up") for Job A: every place the decoder may emit is either
   * a known destination (the training gazetteer) that matches words of the message or history, allowing
     small typos ("switezrland" -> "switzerland", "bodh gaa" -> "bodh gaya"), or
-  * an exact span of 1-3 words of the message or history (for places the gazetteer does not know).
+  * an exact span of 1-4 words of the message or history (for places the gazetteer does not know), except
+    spans that are chat words ("kam", "pls"), that begin or end with one ("kaza or", "rome chhod"), that run
+    on past a known place ("thekkady skip", "mauritius puri"), or that are a typo of a matched known place.
 The model still decides which candidates are places, whether they are wanted or excluded, and their order.
 The gazetteer holds only the places seen in training: the places held out for the test split
 (``TEST_ONLY_PLACES``) are not in it, so test-only places can be reached only by exact copying.
@@ -15,7 +17,7 @@ from functools import lru_cache
 
 from .grammar import PLACE_CHARS
 
-MAX_SPAN_WORDS = 3
+MAX_SPAN_WORDS = 4
 
 
 @lru_cache(maxsize=1)
@@ -25,6 +27,36 @@ def gazetteer() -> tuple[str, ...]:
 
     names = list(PLACE_NAMES) + [p for p in EXTRA_PLACES if p not in TEST_ONLY_PLACES]
     return tuple(dict.fromkeys(n.lower() for n in names))
+
+
+# Words of chat that are never a place on their own nor at the edge of one: the training generator's template
+# words (never its test-only phrases) and a short hand list of English / Hinglish words.
+HAND_CHAT_WORDS = """exclude excluding except skip without nahi nai mat chhod chhodke chhodkar chod jana jaana ghumna ghoomna
+dekhna chahiye kam se ke ki ko mein aur max min under within upto below andar din dino day days night nights raat
+star stars family friends couple wife husband kid going thinking compare cheap cheaper cost rs lakh only also too
+from of at on by if other than then pe par hum mai main mera meri tour tours holidays vacation weekend honeymoon
+stay hotels and or vs to the in with for near not no but hai pls please trip trips package packages pkg""".split()
+
+
+@lru_cache(maxsize=1)
+def chat_words() -> frozenset[str]:
+    import re as _re
+
+    from ..data import synth_jobs as sj
+
+    def flat(x):
+        if isinstance(x, dict):
+            x = list(x.keys()) + list(x.values())
+        if isinstance(x, str):
+            return words(_re.sub(r"\{[^}]*\}", " ", x))
+        if isinstance(x, (list, tuple, set, frozenset)):
+            return [w for e in x for w in flat(e)]
+        return []
+
+    tmpl = {w for n in ("INTENT_PHRASES", "FILLERS", "GREETINGS", "HINGLISH_NUM", "DISPLAY", "ABBREV")
+            for w in flat(getattr(sj, n, []))}
+    place_words = {w for g in gazetteer() for w in g.split()}
+    return frozenset((tmpl - place_words) | set(HAND_CHAT_WORDS))
 
 
 def words(text: str) -> list[str]:
@@ -67,8 +99,15 @@ def candidates(message: str, history: list[str] | None = None) -> list[str]:
         if g in grams or (lim and any(damerau(g, s, lim) <= lim for s in grams)):
             out.append(g)
     known = set(out)
-    # exact spans: unknown places. Skip spans that are just a typo'd form of a matched known place.
+    chat = chat_words()
+    # exact spans: unknown places
     for s in sorted(spans):
-        if s not in known:
-            out.append(s)
+        w = s.split()
+        if s in known or w[0] in chat or w[-1] in chat:
+            continue
+        if len(w) > 1 and any(s.startswith(k + " ") for k in known):  # runs on past a known place
+            continue
+        if any(damerau(k, s, typo_limit(k)) <= typo_limit(k) for k in known if typo_limit(k)):  # typo of a match
+            continue
+        out.append(s)
     return out

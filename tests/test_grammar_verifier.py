@@ -113,7 +113,12 @@ def test_place_candidates_copy_or_close_known_name():
     assert damerau("switzerland", "switezrland", 2) == 1  # transposition counts once
     c = candidates("under 30k - trip to ladakh - switezrland nahi", ["7 din ka plan"])
     assert "switzerland" in c and "ladakh" in c  # known names, one with a typo
-    assert "nahi" in c  # exact words of the message are allowed (unknown places)
+    assert "nahi" not in c  # chat words are never places
+    assert "zanzibar" in candidates("zanzibar side kuch hai?")  # exact words are allowed (unknown places)
+    assert candidates("compare havelock and chopta 3 adults pls") == ["havelock", "chopta"]  # not "havelock and"
+    assert "thekkady skip" not in candidates("Kasol, Thekkady skip shillong")  # no run-on past a known place
+    assert candidates("dallhousie pkg 60k max hai") == ["dalhousie"]  # a typo of a known place is not a new place
+    assert "ho chi minh city" in candidates("ho chi minh city side pls")  # up to 4 words
     assert "munnar" not in c and "goa" not in c  # nothing that is not in the customer's words
     assert not any(ch.isdigit() for s in c for ch in s)
 
