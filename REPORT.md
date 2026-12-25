@@ -304,9 +304,8 @@ then scored on 400 test examples:
 * **Job B:** the model learned the answer *format* (citations, ₹ prices, star options), but it makes up
   facts. The verifier deleted every unsupported sentence: **0.0% unsupported facts** and **0 drafts
   shown**. Most answers became "unsure".
-* The dev calibration could not reach 90% precision. This led to the fallback rule in
-  `slm/eval/evaluate.py:calibrate`: never answer "unsure" to more than 80% of questions just to protect
-  precision.
+* The dev calibration could not reach 90% precision. This was the first sign that a fixed precision target
+  was the wrong rule; the 1B model showed the same, which led to the "more likely right than wrong" rule above.
 
 The pipeline works end to end, and the code-level guarantees hold even for a bad model. Accuracy has to
 come from the 1B model and its pre-training.
