@@ -19,14 +19,16 @@ git clone https://github.com/khushali6/bayard-slm && cd bayard-slm
 pip install -r requirements.txt
 python scripts/download_model.py                     # weights + tokenizer -> artifacts/final (needs internet once)
 python -m slm run --input hidden.jsonl --out preds.jsonl   # offline from here on
-pytest                                               # 24 tests, CPU, offline, under 1 min
+pytest                                               # 28 tests, CPU, offline, about 1 min
 ```
 
 * **Model weights and tokenizer:** https://huggingface.co/khushali678/bayard-slm-1b (public; `base/` holds the
   pre-trained model before fine-tuning). `scripts/download_model.py` fetches the fine-tuned one.
 * **Demo video:** `<FILL: link>`
 * `python -m slm run` uses a GPU if there is one (fp16/bf16), otherwise the CPU (fp32). The 1,000-line
-  hidden set needs roughly `<FILL from your eval run>` minutes on one T4.
+  hidden set took **2.2 h on 4 CPU cores** (measured: 7,828 s for 867 lines, 9.0 s a line, fp32). On one T4 it
+  should take roughly 20–30 min (estimate, not measured: the free GPU hours went to training). Prefill is
+  well under 0.1 s on a GPU and each line generates about 40–80 tokens, so time is the per-token Python loop.
 
 ## Hardware and hours
 
