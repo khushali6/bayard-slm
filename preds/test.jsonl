@@ -1,0 +1,1000 @@
+{"id": "t000241", "json": {"deliver": ["open_trip"], "places": ["sonmarg"], "not_places": [], "days": 7, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000521", "json": {"deliver": ["list_trips"], "places": ["paro", "pattaya"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000026", "json": {"deliver": ["price"], "places": ["kasol", "thekkady"], "not_places": ["shillong", "thekkady skip"], "days": 8, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000202", "json": {"deliver": ["compare"], "places": ["manali", "barcelona"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000166", "json": {"deliver": ["list_trips"], "places": ["jodhpur"], "not_places": ["jodhpur ghumna hai"], "days": null, "party": null, "budget_max": null, "tier": 3}}
+{"id": "t000434", "json": {"deliver": ["list_trips"], "places": ["bodh gaya"], "not_places": [], "days": null, "party": {"adults": 5, "children": 1}, "budget_max": 250000, "tier": 4}}
+{"id": "t000390", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000339", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000024", "json": {"deliver": ["list_trips", "cheapest"], "places": ["baku"], "not_places": ["nainital"], "days": null, "party": null, "budget_max": 25000, "tier": null}}
+{"id": "t000299", "json": {"deliver": ["list_trips"], "places": ["baku"], "not_places": [], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000196", "json": {"deliver": ["cheapest"], "places": [], "not_places": ["badami"], "days": 10, "party": {"adults": 6, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000036", "json": {"deliver": ["price"], "places": ["rome"], "not_places": ["rome chhod"], "days": 7, "party": null, "budget_max": 10000, "tier": null}}
+{"id": "t000453", "json": {"deliver": ["price"], "places": ["kam", "badrinath"], "not_places": [], "days": 12, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000189", "json": {"deliver": ["open_trip", "price"], "places": ["abu dhabi"], "not_places": [], "days": null, "party": null, "budget_max": 35000, "tier": null}}
+{"id": "t000477", "json": {"deliver": ["cheapest"], "places": ["almaty"], "not_places": [], "days": 5, "party": null, "budget_max": null, "tier": 5}}
+{"id": "t000222", "json": {"deliver": ["cheapest"], "places": [], "not_places": [], "days": 5, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000536", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": 25000, "tier": 3}}
+{"id": "t000010", "json": {"deliver": ["price"], "places": ["lakshadweep"], "not_places": [], "days": null, "party": null, "budget_max": 8000, "tier": 3}}
+{"id": "t000137", "json": {"deliver": ["complaint"], "places": ["krabi"], "not_places": [], "days": 8, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000457", "json": {"deliver": ["list_trips"], "places": ["dubai"], "not_places": ["rann of kutch"], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000109", "json": {"deliver": ["list_trips"], "places": ["varanasi"], "not_places": [], "days": null, "party": null, "budget_max": 250000, "tier": null}}
+{"id": "t000049", "json": {"deliver": ["list_trips"], "places": ["wayanad"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000540", "json": {"deliver": ["list_trips"], "places": ["varanasi"], "not_places": [], "days": 10, "party": null, "budget_max": null, "tier": 5}}
+{"id": "t000072", "json": {"deliver": ["list_trips", "cheapest"], "places": [], "not_places": [], "days": null, "party": {"adults": 5, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "t000344", "json": {"deliver": ["list_trips"], "places": ["alleppey"], "not_places": [], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": 45000, "tier": null}}
+{"id": "t000528", "json": {"deliver": ["list_trips"], "places": ["sri lanka"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000404", "json": {"deliver": ["list_trips", "cheapest"], "places": ["ooty"], "not_places": [], "days": 2, "party": {"adults": 6, "children": 0}, "budget_max": 60000, "tier": 4}}
+{"id": "t000506", "json": {"deliver": ["compare"], "places": ["kovalam", "mauritius"], "not_places": [], "days": null, "party": {"adults": 5, "children": 0}, "budget_max": 30000, "tier": null}}
+{"id": "t000341", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": 15000, "tier": 3}}
+{"id": "t000314", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000340", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000440", "json": {"deliver": ["cheapest"], "places": ["seychelles"], "not_places": [], "days": 12, "party": null, "budget_max": 200000, "tier": null}}
+{"id": "t000280", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000352", "json": {"deliver": ["list_trips"], "places": ["ladakh"], "not_places": ["switzerland"], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": 30000, "tier": null}}
+{"id": "t000001", "json": {"deliver": ["cheapest"], "places": ["rann of kutch", "yercaud"], "not_places": [], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": 3}}
+{"id": "t000170", "json": {"deliver": ["cheapest"], "places": [], "not_places": [], "days": 3, "party": null, "budget_max": 10000, "tier": null}}
+{"id": "t000524", "json": {"deliver": ["open_trip"], "places": ["darjeeling"], "not_places": [], "days": 14, "party": null, "budget_max": null, "tier": 3}}
+{"id": "t000095", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 14, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000117", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000505", "json": {"deliver": ["list_trips"], "places": ["reykjavik"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000246", "json": {"deliver": ["list_trips"], "places": ["ooty"], "not_places": [], "days": null, "party": null, "budget_max": 60000, "tier": null}}
+{"id": "t000178", "json": {"deliver": ["list_trips"], "places": ["ooty"], "not_places": [], "days": 7, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000405", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000345", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000530", "json": {"deliver": ["list_trips", "cheapest"], "places": [], "not_places": ["dharamshala", "darjeeling"], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000461", "json": {"deliver": ["list_trips", "cheapest"], "places": ["manali", "seychelles", "ooty"], "not_places": ["prague"], "days": 12, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000379", "json": {"deliver": ["price"], "places": ["wayanad", "almaty"], "not_places": [], "days": null, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "t000218", "json": {"deliver": ["open_trip"], "places": ["kasol"], "not_places": [], "days": 3, "party": null, "budget_max": null, "tier": 4}}
+{"id": "t000399", "json": {"deliver": ["open_trip"], "places": ["cappadocia"], "not_places": [], "days": null, "party": {"adults": 4, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "t000360", "json": {"deliver": ["book"], "places": [], "not_places": [], "days": 10, "party": {"adults": 2, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "t000307", "json": {"deliver": ["cheapest"], "places": [], "not_places": [], "days": 10, "party": {"adults": 3, "children": 2}, "budget_max": 35000, "tier": 5}}
+{"id": "t000281", "json": {"deliver": ["compare"], "places": ["kaza", "kaza or"], "not_places": [], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": 4}}
+{"id": "t000510", "json": {"deliver": ["book"], "places": ["hanoi"], "not_places": [], "days": 2, "party": null, "budget_max": 18000, "tier": 4}}
+{"id": "t000192", "json": {"deliver": ["cheapest"], "places": ["andaman"], "not_places": [], "days": null, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "t000585", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000221", "json": {"deliver": ["list_trips", "cheapest"], "places": ["seychelles", "jaisalmer"], "not_places": [], "days": null, "party": {"adults": 3, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000397", "json": {"deliver": ["list_trips", "cheapest"], "places": ["daman"], "not_places": [], "days": 4, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000479", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000069", "json": {"deliver": ["list_trips"], "places": ["kam"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000039", "json": {"deliver": ["complaint"], "places": ["kathmandu"], "not_places": [], "days": 6, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000508", "json": {"deliver": ["list_trips"], "places": ["jodhpur"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000498", "json": {"deliver": ["list_trips"], "places": ["mysore"], "not_places": ["pahalgam"], "days": null, "party": {"adults": 2, "children": 1}, "budget_max": 15000, "tier": 3}}
+{"id": "t000121", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000251", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 5, "party": null, "budget_max": null, "tier": 4}}
+{"id": "t000212", "json": {"deliver": ["list_trips"], "places": ["kedarnath"], "not_places": [], "days": null, "party": {"adults": 3, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000437", "json": {"deliver": ["open_trip"], "places": ["jaipur"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": 4}}
+{"id": "t000074", "json": {"deliver": ["list_trips"], "places": ["dubai"], "not_places": ["vietnam"], "days": 4, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000518", "json": {"deliver": ["list_trips"], "places": ["dublin"], "not_places": [], "days": 10, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000271", "json": {"deliver": ["price"], "places": ["mauritius", "puri"], "not_places": ["mauritius puri"], "days": null, "party": {"adults": 2, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "t000021", "json": {"deliver": ["list_trips"], "places": ["cairo"], "not_places": [], "days": null, "party": {"adults": 1, "children": 0}, "budget_max": 150000, "tier": null}}
+{"id": "t000511", "json": {"deliver": ["list_trips"], "places": ["colombo"], "not_places": [], "days": null, "party": null, "budget_max": 10000, "tier": null}}
+{"id": "t000388", "json": {"deliver": ["price"], "places": ["ooty"], "not_places": ["ooty jana"], "days": 3, "party": {"adults": 4, "children": 0}, "budget_max": 35000, "tier": null}}
+{"id": "t000563", "json": {"deliver": ["list_trips", "cheapest"], "places": ["darjeeling"], "not_places": [], "days": 7, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000160", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000252", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": 5, "party": {"adults": 2, "children": 0}, "budget_max": 60000, "tier": 4}}
+{"id": "t000471", "json": {"deliver": ["price"], "places": ["mussoorie", "srinagar", "alibaug"], "not_places": [], "days": null, "party": {"adults": 4, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "t000023", "json": {"deliver": ["list_trips"], "places": ["udaipur", "varanasi", "majuli"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": 4}}
+{"id": "t000558", "json": {"deliver": ["list_trips"], "places": ["pokhara"], "not_places": [], "days": 9, "party": {"adults": 4, "children": 1}, "budget_max": 150000, "tier": null}}
+{"id": "t000351", "json": {"deliver": ["list_trips"], "places": ["shillong"], "not_places": [], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": 35000, "tier": 4}}
+{"id": "t000116", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000016", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000131", "json": {"deliver": ["cheapest"], "places": ["helsinki"], "not_places": [], "days": 2, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000403", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000060", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000096", "json": {"deliver": ["open_trip", "price"], "places": ["alibaug"], "not_places": [], "days": 4, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000593", "json": {"deliver": ["price"], "places": ["mysore"], "not_places": ["krabi"], "days": null, "party": {"adults": 8, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000369", "json": {"deliver": ["list_trips", "cheapest"], "places": [], "not_places": ["kathmandu", "helsinki"], "days": 8, "party": {"adults": 6, "children": 0}, "budget_max": 15000, "tier": null}}
+{"id": "t000338", "json": {"deliver": ["cheapest"], "places": ["jaipur", "sri lanka"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000143", "json": {"deliver": ["book"], "places": ["dallhousie"], "not_places": [], "days": 7, "party": {"adults": 8, "children": 0}, "budget_max": 60000, "tier": null}}
+{"id": "t000480", "json": {"deliver": ["cheapest"], "places": ["nainital"], "not_places": ["spiti"], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000342", "json": {"deliver": ["list_trips", "cheapest"], "places": ["munnar", "kathmandu"], "not_places": [], "days": 4, "party": null, "budget_max": 18000, "tier": null}}
+{"id": "t000578", "json": {"deliver": ["book"], "places": ["rann of kutch"], "not_places": [], "days": null, "party": {"adults": 2, "children": 2}, "budget_max": null, "tier": 3}}
+{"id": "t000559", "json": {"deliver": ["open_trip", "price"], "places": [], "not_places": [], "days": 5, "party": {"adults": 2, "children": 2}, "budget_max": 15000, "tier": null}}
+{"id": "t000491", "json": {"deliver": ["compare"], "places": ["abu dhabi", "abu dhabi packages"], "not_places": [], "days": 9, "party": {"adults": 5, "children": 2}, "budget_max": 10000, "tier": null}}
+{"id": "t000589", "json": {"deliver": ["list_trips"], "places": ["lucerne"], "not_places": ["badami", "singapore"], "days": 8, "party": {"adults": 3, "children": 1}, "budget_max": 150000, "tier": 3}}
+{"id": "t000495", "json": {"deliver": ["list_trips"], "places": ["dalhousie"], "not_places": ["jaisalmer", "phuket"], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": 200000, "tier": null}}
+{"id": "t000146", "json": {"deliver": ["list_trips", "cheapest"], "places": ["jaisalmer", "chikmagalur"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000494", "json": {"deliver": ["list_trips", "cheapest"], "places": ["shimla"], "not_places": [], "days": 10, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000595", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000138", "json": {"deliver": ["open_trip", "price"], "places": ["colombo"], "not_places": [], "days": 4, "party": null, "budget_max": 120000, "tier": null}}
+{"id": "t000331", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": 7, "party": {"adults": 4, "children": 3}, "budget_max": null, "tier": null}}
+{"id": "t000067", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000181", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000032", "json": {"deliver": ["list_trips", "cheapest"], "places": ["nairobi"], "not_places": ["gangtok"], "days": 5, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": 5}}
+{"id": "t000550", "json": {"deliver": ["list_trips", "cheapest"], "places": ["auli"], "not_places": [], "days": null, "party": {"adults": 8, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000176", "json": {"deliver": ["list_trips", "cheapest"], "places": ["coorg"], "not_places": [], "days": 12, "party": {"adults": 4, "children": 0}, "budget_max": 35000, "tier": 3}}
+{"id": "t000543", "json": {"deliver": ["price"], "places": ["mount abu", "rann of kutch"], "not_places": ["coonoor", "dharamshala"], "days": 7, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000272", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000290", "json": {"deliver": ["list_trips"], "places": ["varkala"], "not_places": [], "days": null, "party": {"adults": 4, "children": 2}, "budget_max": 50000, "tier": null}}
+{"id": "t000014", "json": {"deliver": ["open_trip", "price"], "places": [], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000396", "json": {"deliver": ["compare"], "places": ["spiti", "agra"], "not_places": [], "days": 5, "party": {"adults": 5, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000512", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000141", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000061", "json": {"deliver": ["list_trips"], "places": ["jim corbett"], "not_places": [], "days": 9, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000296", "json": {"deliver": ["list_trips"], "places": [], "not_places": ["agra"], "days": 7, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000586", "json": {"deliver": ["list_trips"], "places": ["gokarna"], "not_places": [], "days": 10, "party": {"adults": 2, "children": 0}, "budget_max": 200000, "tier": null}}
+{"id": "t000581", "json": {"deliver": ["list_trips"], "places": ["pondicherry"], "not_places": [], "days": 9, "party": {"adults": 2, "children": 2}, "budget_max": null, "tier": 4}}
+{"id": "t000597", "json": {"deliver": ["list_trips", "cheapest"], "places": ["vizag"], "not_places": ["kanyakumari"], "days": null, "party": {"adults": 1, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000147", "json": {"deliver": ["compare"], "places": ["kasol", "abu dhabi"], "not_places": [], "days": null, "party": {"adults": 3, "children": 0}, "budget_max": 150000, "tier": 3}}
+{"id": "t000240", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": null, "party": {"adults": 2, "children": 1}, "budget_max": 30000, "tier": null}}
+{"id": "t000449", "json": {"deliver": ["list_trips", "cheapest"], "places": ["shimla"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000054", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000239", "json": {"deliver": ["list_trips"], "places": ["lonavala"], "not_places": ["varkala", "coorg"], "days": 8, "party": null, "budget_max": null, "tier": 4}}
+{"id": "t000163", "json": {"deliver": ["list_trips", "cheapest"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000187", "json": {"deliver": ["list_trips", "cheapest"], "places": ["boracay"], "not_places": ["kovalam", "lonavala"], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": 60000, "tier": null}}
+{"id": "t000047", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000006", "json": {"deliver": ["list_trips", "cheapest"], "places": ["nairobi"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": 45000, "tier": null}}
+{"id": "t000262", "json": {"deliver": ["list_trips"], "places": ["srinagar", "pattaya"], "not_places": ["varanasi", "bali"], "days": 9, "party": {"adults": 4, "children": 2}, "budget_max": 8000, "tier": null}}
+{"id": "t000265", "json": {"deliver": ["list_trips"], "places": [], "not_places": ["tirthan"], "days": 8, "party": null, "budget_max": 20000, "tier": null}}
+{"id": "t000463", "json": {"deliver": ["list_trips", "cheapest"], "places": ["pokhara"], "not_places": ["munnar"], "days": null, "party": {"adults": 2, "children": 3}, "budget_max": null, "tier": null}}
+{"id": "t000089", "json": {"deliver": ["open_trip", "price"], "places": [], "not_places": [], "days": 9, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000012", "json": {"deliver": ["list_trips"], "places": ["pattaya", "darjeeling"], "not_places": [], "days": null, "party": {"adults": 3, "children": 1}, "budget_max": 18000, "tier": null}}
+{"id": "t000459", "json": {"deliver": ["price"], "places": ["shillong"], "not_places": [], "days": 9, "party": {"adults": 5, "children": 0}, "budget_max": 18000, "tier": null}}
+{"id": "u000240", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000106", "answer": "The record for Havelock Journey 11N 12D does not list all meals, so I am unsure; please check with our team [p_5377]."}
+{"id": "u000221", "answer": "The 3-star option of Classic Ooty Panorama costs ₹37,000 per adult [p_5273]."}
+{"id": "u000384", "answer": "The record for Dharamshala Sojourn 1N 2D does not list all meals, so I am unsure; please check with our team [p_5052]."}
+{"id": "u000183", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000081", "answer": "The record for Kovalam Rendezvous 11N 12D does not list all meals, so I am unsure; please check with our team [p_5240]."}
+{"id": "u000096", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000212", "answer": "The cheapest option is Kasol Sojourn 3N 4D: the 3-star stay costs ₹11,000 per adult [p_5255]."}
+{"id": "u000282", "answer": "The 5-star option of Manali Sojourn 4N 5D costs ₹31,000 per adult [p_5310]."}
+{"id": "u000225", "answer": "Kovalam Panorama is 5 days and Rameswaram Rendezvous 1N 2D is 2 days [p_5269][p_5029]."}
+{"id": "u000174", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000167", "answer": "The 5-star option of Jaisalmer Wanderlust costs ₹20,500 per adult [p_5171]."}
+{"id": "u000313", "answer": "The 4-star option of Classic Srinagar Odyssey costs ₹29,000 per adult [p_5318]."}
+{"id": "u000074", "answer": "The 4-star option of London Journey 3N 4D costs ₹1,89,500 per adult [p_5215]. Pattaya Sojourn 11N 12D is 12 days and London Journey 3N 4D is 4 days [p_5215][p_5187]."}
+{"id": "u000125", "answer": "The record for Goa Odyssey does not list guide, so I am unsure; please check with our team [p_5322]."}
+{"id": "u000129", "answer": "The 5-star option of Classic Agra Panorama costs ₹24,000 per adult [p_5361]."}
+{"id": "u000199", "answer": "The 3-star option of Darjeeling Wanderlust costs ₹11,000 per adult [p_5227]."}
+{"id": "u000157", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000112", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000207", "answer": "Gulmarg Rendezvous starts at ₹19,500 per adult for the 3-star stay [p_5114]. Gulmarg Rendezvous starts at ₹19,500 per adult for the 3-star stay [p_5114]."}
+{"id": "u000060", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000003", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000220", "answer": "The 5-star option of Varkala Panorama 9N 10D costs ₹59,000 per adult [p_5019]."}
+{"id": "u000371", "answer": "Yes, Classic Rann of Kutch Odyssey is a 3-day trip [p_5244]."}
+{"id": "u000175", "answer": "No package here matches the number of days you asked for. The closest is Sri Lanka Panorama 2N 3D, which is 3 days, shorter than you asked [p_5053]."}
+{"id": "u000216", "answer": "The 4-star option of Vietnam Panorama 4N 5D costs ₹93,500 per adult [p_5088]."}
+{"id": "u000327", "answer": "The 3-star option of Udaipur Odyssey 1N 2D costs ₹9,500 per adult [p_5294]. Udaipur Panorama 5N 6D is 6 days and Udaipur Odyssey 1N 2D is 2 days [p_5167][p_5294]."}
+{"id": "u000037", "answer": "No package here matches the number of days you asked for."}
+{"id": "u000203", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000314", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000007", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000369", "answer": "The 3-star option of Mysore Sojourn costs ₹6,500 per adult [p_5013]. The 3-star option of Mysore Sojourn 7N 8D costs ₹23,500 per adult [p_5242]. Mysore Sojourn is 2 days and Mysore Sojourn 7N 8D is 8 days [p_5242][p_5013]."}
+{"id": "u000319", "answer": "The record for Kaziranga Rendezvous 5N 6D does not list breakfast, so I am unsure; please check with our team [p_5139]."}
+{"id": "u000121", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000322", "answer": "The 5-star option of Varkala Wanderlust 3N 4D costs ₹29,500 per adult [p_5151]."}
+{"id": "u000072", "answer": "The 5-star option of Paro Odyssey 8N 9D costs ₹1,69,000 per adult [p_5096]."}
+{"id": "u000067", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000331", "answer": "The record for Spiti Rendezvous 3N 4D does not list guide, so I am unsure; please check with our team [p_5106]."}
+{"id": "u000378", "answer": "No package here matches the number of days you asked for. The closest is Kuala Lumpur Odyssey 9N 10D, which is 10 days, longer than you asked [p_5172]."}
+{"id": "u000213", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000338", "answer": "No package here fits within your budget."}
+{"id": "u000266", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000397", "answer": "The 3-star option of Bali Journey 3N 4D costs ₹59,000 per adult [p_5086]."}
+{"id": "u000391", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000034", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000276", "answer": "The 5-star option of Mysore Sojourn costs ₹11,000 per adult [p_5013]."}
+{"id": "u000033", "answer": "No package here matches the number of days you asked for. The closest is Amsterdam Sojourn, which is 3 days, shorter than you asked [p_5241]."}
+{"id": "u000379", "answer": "The cheapest option is Ooty Sojourn 2N 3D: the 3-star stay costs ₹9,500 per adult [p_5061]."}
+{"id": "u000187", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000052", "answer": "No package here fits within your budget. The cheapest is Sri Lanka Journey 5N 6D at ₹50,000 per adult for the 3-star stay [p_5232]."}
+{"id": "u000287", "answer": "The 5-star option of Pattaya Journey costs ₹87,500 per adult [p_5325]."}
+{"id": "u000023", "answer": "The record for Rome Wanderlust 4N 5D does not list sightseeing, so I am unsure; please check with our team [p_5264]."}
+{"id": "u000148", "answer": "The 3-star option of Agra Journey costs ₹29,500 per adult [p_5141]."}
+{"id": "u000366", "answer": "No package here matches the number of days you asked for. The closest is Dubai Odyssey 2N 3D, which is 3 days, shorter than you asked [p_5199]."}
+{"id": "u000315", "answer": "Yes, Lonavala Rendezvous 6N 7D is a 7-day trip [p_5054]."}
+{"id": "u000348", "answer": "Ladakh Journey 11N 12D is 12 days and Leh Wanderlust 1N 2D is 2 days [p_5154][p_5216]."}
+{"id": "u000302", "answer": "The 5-star option of Kathmandu Rendezvous 8N 9D costs ₹1,10,500 per adult [p_5194]."}
+{"id": "u000345", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000281", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000305", "answer": "The record for Bali Panorama does not list all meals, so I am unsure; please check with our team [p_5127]."}
+{"id": "u000111", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000137", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000260", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000075", "answer": "No package here matches the number of days you asked for. The closest is Thekkady Wanderlust, which is 2 days, shorter than you asked [p_5017]."}
+{"id": "u000248", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000176", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000308", "answer": "The 3-star option of Spiti Rendezvous 3N 4D costs ₹19,000 per adult [p_5106]."}
+{"id": "u000270", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000385", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000064", "answer": "The record for Vietnam Odyssey does not list all meals, so I am unsure; please check with our team [p_5170]."}
+{"id": "u000099", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000251", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000016", "answer": "The 5-star option of Gokarna Wanderlust 3N 4D costs ₹29,000 per adult [p_5020]. The 5-star option of Gokarna Odyssey 4N 5D costs ₹24,500 per adult [p_5097]."}
+{"id": "u000046", "answer": "The record for Kasol Sojourn 3N 4D does not list breakfast, so I am unsure; please check with our team [p_5255]."}
+{"id": "u000209", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000001", "answer": "No package here fits within your budget."}
+{"id": "u000080", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000332", "answer": "The 4-star option of Ooty Sojourn 9N 10D costs ₹31,500 per adult [p_5218]."}
+{"id": "u000242", "answer": "The record for Kasol Odyssey 5N 6D does not list guide, so I am unsure; please check with our team [p_5166]."}
+{"id": "u000271", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000354", "answer": "The 3-star option of Almaty Odyssey costs ₹1,00,000 per adult [p_5345]."}
+{"id": "u000234", "answer": "No package here matches the number of days you asked for. The closest is Shimla Wanderlust 4N 5D, which is 5 days, longer than you asked [p_5003]."}
+{"id": "u000295", "answer": "The 3-star option of Varkala Odyssey costs ₹36,000 per adult [p_5134]. The 3-star option of Wayanad Odyssey 8N 9D costs ₹24,000 per adult [p_5270]. Varkala Odyssey is 12 days and Wayanad Odyssey 8N 9D is 9 days [p_5134][p_5270]."}
+{"id": "u000109", "answer": "No package here matches the number of days you asked for. The closest is Singapore Rendezvous, which is 5 days, longer than you asked [p_5198]."}
+{"id": "u000318", "answer": "The 3-star option of Dubai Odyssey 2N 3D uses Hotel Cedar Manor [p_5199]."}
+{"id": "u000250", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000159", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000323", "json": {"deliver": ["list_trips", "cheapest"], "places": ["cappadocia"], "not_places": [], "days": 5, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": 4}}
+{"id": "t000366", "json": {"deliver": ["list_trips"], "places": ["kuh"], "not_places": [], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000439", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000091", "answer": "No package here fits within your budget."}
+{"id": "t000367", "json": {"deliver": ["list_trips"], "places": ["kedarnath"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": 80000, "tier": null}}
+{"id": "t000324", "json": {"deliver": ["list_trips"], "places": ["mauritius"], "not_places": [], "days": 9, "party": {"adults": 2, "children": 0}, "budget_max": 8000, "tier": null}}
+{"id": "t000214", "json": {"deliver": ["list_trips"], "places": [], "not_places": ["boracay", "udaipur"], "days": 7, "party": {"adults": 1, "children": 0}, "budget_max": null, "tier": 5}}
+{"id": "t000295", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000182", "answer": "Switzerland [p_5224]. Switzerland [p_5224]."}
+{"id": "u000055", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000010", "answer": "The record for Kodaikanal Panorama 6N 7D does not list sightseeing, so I am unsure; please check with our team [p_5079]."}
+{"id": "u000048", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000197", "answer": "No package here fits within your budget. The cheapest is Colombo & Sri Lanka Odyssey at ₹46,000 per adult for the 3-star stay [p_5367]."}
+{"id": "u000200", "answer": "Yes, Rome Rendezvous 5N 6D is a 6-day trip [p_5265]."}
+{"id": "t000426", "json": {"deliver": ["compare"], "places": ["reykjavik", "kodaikanal"], "not_places": [], "days": null, "party": {"adults": 4, "children": 1}, "budget_max": 18000, "tier": null}}
+{"id": "t000588", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": 14, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000298", "answer": "The cheapest option is Shillong Journey: the 3-star stay costs ₹10,500 per adult [p_5164]."}
+{"id": "t000373", "json": {"deliver": ["compare"], "places": ["athens", "london"], "not_places": [], "days": 8, "party": null, "budget_max": 18000, "tier": null}}
+{"id": "t000464", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 6, "party": {"adults": 3, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000523", "json": {"deliver": ["compare"], "places": ["mysore", "singapore"], "not_places": [], "days": 10, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "t000420", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000499", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000020", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 7, "party": null, "budget_max": null, "tier": 4}}
+{"id": "t000101", "json": {"deliver": ["list_trips"], "places": ["chiang mai"], "not_places": [], "days": null, "party": {"adults": 3, "children": 0}, "budget_max": 200000, "tier": null}}
+{"id": "t000144", "json": {"deliver": ["book"], "places": [], "not_places": [], "days": 7, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000044", "answer": "No package here matches the number of days you asked for. The closest is Varkala Panorama 2N 3D, which is 3 days, shorter than you asked [p_5320]."}
+{"id": "t000350", "json": {"deliver": ["compare"], "places": ["dharamshala", "tashkent"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": 4}}
+{"id": "t000073", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000488", "json": {"deliver": ["cheapest"], "places": ["sri lanka", "udaipur"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000481", "json": {"deliver": ["price"], "places": [], "not_places": [], "days": 14, "party": {"adults": 5, "children": 0}, "budget_max": 12000, "tier": null}}
+{"id": "u000082", "answer": "No package here fits within your budget. The cheapest is Krabi Rendezvous 4N 5D at ₹50,500 per adult for the 3-star stay [p_5065]."}
+{"id": "t000362", "json": {"deliver": ["list_trips"], "places": ["ziro"], "not_places": [], "days": 3, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": 4}}
+{"id": "u000393", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000179", "answer": "The 4-star option of Rameswaram Rendezvous 1N 2D costs ₹8,500 per adult [p_5029]."}
+{"id": "u000367", "answer": "The 4-star option of Alleppey Odyssey 8N 9D costs ₹39,500 per adult [p_5037]."}
+{"id": "u000392", "answer": "No package here fits within your budget."}
+{"id": "u000130", "answer": "The cheapest option is Vietnam Rendezvous 6N 7D: the 3-star stay costs ₹1,05,500 per adult [p_5351]."}
+{"id": "u000383", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000186", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000318", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": 3}}
+{"id": "t000460", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000015", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000228", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000276", "json": {"deliver": ["list_trips"], "places": ["gulmarg"], "not_places": [], "days": 5, "party": {"adults": 2, "children": 2}, "budget_max": null, "tier": 3}}
+{"id": "u000014", "answer": "The 5-star option of Classic Paris Sojourn costs ₹7,06,500 per adult [p_5394]."}
+{"id": "u000141", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000497", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000076", "answer": "The 5-star option of Kuala Lumpur Journey uses Hotel Coral Palace [p_5224]."}
+{"id": "u000279", "answer": "The cheapest option is Gulmarg Panorama 1N 2D: the 3-star stay costs ₹13,500 per adult [p_5184]."}
+{"id": "t000502", "json": {"deliver": ["price"], "places": ["phuket"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000156", "json": {"deliver": ["price"], "places": ["paro"], "not_places": [], "days": null, "party": {"adults": 5, "children": 0}, "budget_max": 45000, "tier": null}}
+{"id": "t000255", "json": {"deliver": ["open_trip"], "places": ["varkala"], "not_places": [], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": 45000, "tier": null}}
+{"id": "u000261", "answer": "The 3-star option of Mauritius Journey costs ₹55,500 per adult [p_5327]."}
+{"id": "t000416", "json": {"deliver": ["book"], "places": ["goa"], "not_places": ["diu", "pondicherry"], "days": 12, "party": null, "budget_max": 12000, "tier": 4}}
+{"id": "u000144", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000514", "json": {"deliver": ["compare"], "places": ["srinagar", "tirthan"], "not_places": [], "days": 7, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000306", "json": {"deliver": ["price"], "places": [], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": 5}}
+{"id": "u000294", "answer": "The 4-star option of Classic Haridwar Rendezvous costs ₹24,000 per adult [p_5163]."}
+{"id": "t000126", "json": {"deliver": ["list_trips", "cheapest"], "places": ["dalhousie", "dalhousie and dubiln"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000258", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000321", "json": {"deliver": ["list_trips"], "places": ["amsterdam"], "not_places": [], "days": 2, "party": null, "budget_max": 50000, "tier": null}}
+{"id": "u000062", "answer": "The record for Classic Japan Wanderlust does not list breakfast, so I am unsure; please check with our team [p_5124]."}
+{"id": "t000527", "json": {"deliver": ["list_trips"], "places": ["chikmagalur"], "not_places": ["hampi", "rishikesh"], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000185", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000011", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000401", "json": {"deliver": ["list_trips"], "places": ["a"], "not_places": ["rishikesh"], "days": 8, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000566", "json": {"deliver": ["book"], "places": ["bhutan"], "not_places": [], "days": 9, "party": {"adults": 3, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "t000526", "json": {"deliver": ["list_trips"], "places": ["mahabaleshwwar"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000539", "json": {"deliver": ["list_trips"], "places": ["reykjavik"], "not_places": [], "days": 10, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000078", "answer": "The 4-star option of Varanasi Journey costs ₹26,500 per adult [p_5109]."}
+{"id": "t000135", "json": {"deliver": ["list_trips", "cheapest"], "places": ["andaman", "nainital"], "not_places": [], "days": 4, "party": {"adults": 4, "children": 0}, "budget_max": 150000, "tier": 4}}
+{"id": "u000333", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000387", "json": {"deliver": ["list_trips"], "places": ["rann of kutch"], "not_places": [], "days": 4, "party": {"adults": 1, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000556", "json": {"deliver": ["list_trips"], "places": ["haridwar"], "not_places": [], "days": 7, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000218", "answer": "Yes, Tokyo Rendezvous 3N 4D is a 4-day trip [p_5113]."}
+{"id": "t000000", "json": {"deliver": ["price"], "places": ["taipei"], "not_places": [], "days": 4, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "t000097", "json": {"deliver": ["list_trips"], "places": ["kodaikanal"], "not_places": ["seychelles", "darjeeling"], "days": 12, "party": {"adults": 5, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "t000433", "json": {"deliver": ["compare"], "places": ["kaza", "kaza vs"], "not_places": [], "days": null, "party": {"adults": 3, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000312", "answer": "No package here fits within your budget. The cheapest is Hampi Odyssey 5N 6D at ₹17,000 per adult for the 3-star stay [p_5044]."}
+{"id": "u000224", "answer": "No package here fits within your budget. The cheapest is Pokhara Rendezvous 3N 4D at ₹29,000 per adult for the 3-star stay [p_5067]."}
+{"id": "t000287", "json": {"deliver": ["cheapest"], "places": ["spiti", "kodaikanal", "pokhara"], "not_places": ["chitkul", "pokhara mat dalna"], "days": 4, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000093", "json": {"deliver": ["cheapest"], "places": [], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000541", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000247", "answer": "The record for Mussoorie Sojourn 1N 2D does not list all meals, so I am unsure; please check with our team [p_5082]."}
+{"id": "t000207", "json": {"deliver": ["list_trips", "cheapest"], "places": [], "not_places": [], "days": 4, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "t000062", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000374", "json": {"deliver": ["compare"], "places": ["want", "chutti"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": 4}}
+{"id": "u000190", "answer": "No package here matches the number of days you asked for. The closest is Almaty Odyssey 8N 9D, which is 9 days, longer than you asked [p_5358]."}
+{"id": "t000590", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000286", "answer": "The 4-star option of Dubai Journey costs ₹61,000 per adult [p_5168]."}
+{"id": "u000087", "answer": "The 4-star option of Colombo Journey costs ₹1,31,000 per adult [p_5388]."}
+{"id": "t000242", "json": {"deliver": ["list_trips"], "places": ["coorg", "coorg aur pachmarhi"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000031", "json": {"deliver": ["list_trips", "cheapest"], "places": ["zurich", "cappadocia", "jaipur"], "not_places": [], "days": 7, "party": {"adults": 3, "children": 1}, "budget_max": 200000, "tier": null}}
+{"id": "u000399", "answer": "The cheapest option is Haridwar Wanderlust 5N 6D: the 3-star stay costs ₹14,000 per adult [p_5111]."}
+{"id": "u000323", "answer": "The 4-star option of Wayanad Wanderlust 3N 4D costs ₹21,000 per adult [p_5121]."}
+{"id": "t000007", "json": {"deliver": ["list_trips"], "places": ["varkala"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000519", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000008", "json": {"deliver": ["list_trips", "cheapest"], "places": ["ladakh"], "not_places": [], "days": null, "party": null, "budget_max": 30000, "tier": null}}
+{"id": "t000157", "json": {"deliver": ["open_trip"], "places": ["shillong"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000000", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000042", "answer": "The 4-star option of Havelock Journey 3N 4D costs ₹39,500 per adult [p_5135]."}
+{"id": "t000490", "json": {"deliver": ["list_trips"], "places": ["istanbul"], "not_places": [], "days": 5, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000028", "json": {"deliver": ["open_trip", "price"], "places": ["cairo"], "not_places": [], "days": 3, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000103", "answer": "The record for Havelock Odyssey does not list guide, so I am unsure; please check with our team [p_5238]."}
+{"id": "t000482", "json": {"deliver": ["cheapest"], "places": ["hanoi"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000191", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000158", "answer": "The record for Jodhpur Odyssey 4N 5D does not list all meals, so I am unsure; please check with our team [p_5193]."}
+{"id": "t000382", "json": {"deliver": ["price"], "places": ["pahalgam"], "not_places": [], "days": 6, "party": {"adults": 8, "children": 0}, "budget_max": 8000, "tier": null}}
+{"id": "t000035", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000249", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000204", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000362", "answer": "The 3-star option of Mysore Panorama 9N 10D uses Hotel Coral Camp [p_5011]."}
+{"id": "t000504", "json": {"deliver": ["compare"], "places": ["langkawi", "kasauli"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": 5}}
+{"id": "u000370", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000155", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000126", "answer": "No package here matches the number of days you asked for. The closest is Spiti Rendezvous 3N 4D, which is 4 days, longer than you asked [p_5106]."}
+{"id": "t000567", "json": {"deliver": ["price"], "places": ["puri", "cappadocia"], "not_places": ["rome"], "days": 4, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000070", "json": {"deliver": ["price"], "places": ["reykjavik"], "not_places": [], "days": 5, "party": {"adults": 4, "children": 0}, "budget_max": 40000, "tier": 4}}
+{"id": "t000356", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 9, "party": {"adults": 2, "children": 0}, "budget_max": 150000, "tier": 5}}
+{"id": "t000167", "json": {"deliver": ["compare"], "places": ["cebu", "jaisalmer"], "not_places": [], "days": null, "party": {"adults": 4, "children": 1}, "budget_max": null, "tier": 4}}
+{"id": "t000083", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000184", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000599", "json": {"deliver": ["list_trips"], "places": ["paris", "mauritius"], "not_places": [], "days": null, "party": {"adults": 3, "children": 0}, "budget_max": 150000, "tier": 3}}
+{"id": "u000077", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000258", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000151", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000489", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000230", "answer": "No package here matches the number of days you asked for. The closest is Cappadocia Panorama 2N 3D, which is 3 days, shorter than you asked [p_5296]."}
+{"id": "t000120", "json": {"deliver": ["compare"], "places": ["kasol", "kasol or"], "not_places": [], "days": 10, "party": {"adults": 2, "children": 2}, "budget_max": 10000, "tier": null}}
+{"id": "t000562", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000110", "answer": "No package here fits within your budget."}
+{"id": "t000164", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 12, "party": {"adults": 3, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "u000253", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000081", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": 5, "party": {"adults": 2, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "u000291", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000093", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000268", "answer": "Yes, Havelock Rendezvous 3N 4D is a 4-day trip [p_5186]."}
+{"id": "u000004", "answer": "No package here matches the number of days you asked for. The closest is Bangkok Journey 1N 2D, which is 2 days, shorter than you asked [p_5385]."}
+{"id": "t000570", "json": {"deliver": ["list_trips"], "places": ["paris"], "not_places": ["goa"], "days": 4, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000475", "json": {"deliver": ["list_trips"], "places": ["rameswaram", "bhutan"], "not_places": [], "days": 14, "party": {"adults": 8, "children": 2}, "budget_max": 40000, "tier": 5}}
+{"id": "t000542", "json": {"deliver": ["list_trips"], "places": ["chutti", "barcelona"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": 20000, "tier": null}}
+{"id": "t000316", "json": {"deliver": ["price"], "places": ["reykjavik", "bir billing"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000038", "json": {"deliver": ["list_trips"], "places": ["pkg"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000317", "json": {"deliver": ["list_trips"], "places": ["alibaug"], "not_places": ["prague"], "days": 14, "party": {"adults": 4, "children": 0}, "budget_max": 50000, "tier": null}}
+{"id": "t000199", "json": {"deliver": ["price"], "places": [], "not_places": ["reykjavik"], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": 75000, "tier": null}}
+{"id": "u000020", "answer": "No package here matches the number of days you asked for."}
+{"id": "u000321", "answer": "The record for Mauritius Journey does not list breakfast, so I am unsure; please check with our team [p_5327]."}
+{"id": "t000142", "json": {"deliver": ["list_trips"], "places": ["kathmandu"], "not_places": [], "days": null, "party": {"adults": 6, "children": 1}, "budget_max": null, "tier": 5}}
+{"id": "t000591", "json": {"deliver": ["list_trips"], "places": ["seychelles"], "not_places": [], "days": null, "party": {"adults": 2, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "u000335", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000286", "json": {"deliver": ["book"], "places": ["spiti"], "not_places": [], "days": 6, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000087", "json": {"deliver": ["list_trips"], "places": ["penang"], "not_places": [], "days": 4, "party": {"adults": 2, "children": 2}, "budget_max": null, "tier": 3}}
+{"id": "t000099", "json": {"deliver": ["open_trip", "price"], "places": [], "not_places": [], "days": 7, "party": {"adults": 5, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000373", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000132", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000319", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000208", "answer": "The 4-star option of Jodhpur Rendezvous 5N 6D costs ₹25,500 per adult [p_5393]. The 4-star option of Jaipur Sojourn costs ₹20,500 per adult [p_5119]. Jodhpur Rendezvous 5N 6D is 6 days and Jaipur Sojourn is 4 days [p_5119][p_5393]."}
+{"id": "u000352", "answer": "The 4-star option of Gulmarg Odyssey 4N 5D costs ₹33,000 per adult [p_5099]."}
+{"id": "t000274", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": null, "party": {"adults": 3, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "t000084", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": 4, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000309", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000465", "json": {"deliver": ["book"], "places": ["want"], "not_places": [], "days": null, "party": {"adults": 1, "children": 0}, "budget_max": 8000, "tier": null}}
+{"id": "t000169", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000114", "answer": "The 3-star option of Rishikesh Journey 6N 7D costs ₹18,500 per adult [p_5060]."}
+{"id": "t000386", "json": {"deliver": ["list_trips"], "places": ["paris"], "not_places": ["sri lanka"], "days": 5, "party": {"adults": 1, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000228", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000094", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000328", "json": {"deliver": ["list_trips", "cheapest"], "places": ["haridwar"], "not_places": [], "days": 4, "party": {"adults": 1, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000005", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000140", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000058", "answer": "The 4-star option of Goa Panorama costs ₹13,000 per adult [p_5291]."}
+{"id": "t000063", "json": {"deliver": ["list_trips"], "places": ["hanoi"], "not_places": [], "days": 12, "party": null, "budget_max": null, "tier": 5}}
+{"id": "t000203", "json": {"deliver": ["cheapest"], "places": ["sri lanka"], "not_places": ["sri lanka meloiurne"], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000183", "json": {"deliver": ["list_trips"], "places": ["pattaya"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000587", "json": {"deliver": ["list_trips"], "places": ["rann of kutch"], "not_places": [], "days": null, "party": null, "budget_max": 15000, "tier": 4}}
+{"id": "t000082", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 6, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000160", "answer": "The record for Mussoorie Odyssey 3N 4D does not list airport transfers, so I am unsure; please check with our team [p_5223]."}
+{"id": "t000445", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000409", "json": {"deliver": ["compare"], "places": ["shillong", "varkala"], "not_places": [], "days": 2, "party": {"adults": 3, "children": 0}, "budget_max": 75000, "tier": null}}
+{"id": "t000372", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000161", "json": {"deliver": ["list_trips", "cheapest"], "places": [], "not_places": [], "days": 4, "party": {"adults": 3, "children": 2}, "budget_max": null, "tier": 3}}
+{"id": "t000150", "json": {"deliver": ["price"], "places": ["varkala"], "not_places": [], "days": 3, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000311", "answer": "The 4-star option of Colombo & Sri Lanka Odyssey costs ₹61,000 per adult [p_5367]."}
+{"id": "t000525", "json": {"deliver": ["list_trips"], "places": ["boracay"], "not_places": ["vietnam"], "days": 6, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000329", "answer": "Mahabaleshwar Panorama 8N 9D is 9 days and Maldives Panorama 5N 6D is 6 days [p_5373][p_5378]."}
+{"id": "u000108", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000114", "json": {"deliver": ["list_trips"], "places": ["gokarna"], "not_places": ["havelock"], "days": null, "party": null, "budget_max": 45000, "tier": null}}
+{"id": "t000571", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000252", "answer": "The record for Classic Bhutan Sojourn does not list all meals, so I am unsure; please check with our team [p_5132]."}
+{"id": "t000414", "json": {"deliver": ["list_trips", "cheapest"], "places": ["almaty"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000285", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000484", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": 3}}
+{"id": "t000322", "json": {"deliver": ["list_trips", "cheapest"], "places": ["ooty"], "not_places": [], "days": null, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "u000244", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000344", "answer": "No package here matches the number of days you asked for. The closest is Kathmandu Odyssey 11N 12D, which is 12 days, longer than you asked [p_5137]."}
+{"id": "t000151", "json": {"deliver": ["list_trips"], "places": [], "not_places": ["hampi"], "days": null, "party": null, "budget_max": null, "tier": 4}}
+{"id": "u000045", "answer": "No package here matches the number of days you asked for. The closest is Paro Journey 3N 4D, which is 4 days, shorter than you asked [p_5313]."}
+{"id": "t000467", "json": {"deliver": ["list_trips", "cheapest"], "places": [], "not_places": [], "days": 2, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000175", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": 9, "party": null, "budget_max": 60000, "tier": null}}
+{"id": "t000564", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000364", "json": {"deliver": ["cheapest"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000076", "json": {"deliver": ["compare"], "places": ["mahabaleshwar", "bhutan"], "not_places": [], "days": 14, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000325", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000415", "json": {"deliver": ["list_trips"], "places": ["mauritius", "mauritius mhabaleshwar"], "not_places": [], "days": 4, "party": {"adults": 6, "children": 3}, "budget_max": null, "tier": null}}
+{"id": "t000598", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000243", "json": {"deliver": ["list_trips"], "places": ["tbilisi"], "not_places": [], "days": 12, "party": null, "budget_max": 10000, "tier": 5}}
+{"id": "u000280", "answer": "The record for Almaty Wanderlust 4N 5D does not list sightseeing, so I am unsure; please check with our team [p_5035]."}
+{"id": "u000161", "answer": "The 5-star option of Alibaug Odyssey 7N 8D costs ₹34,000 per adult [p_5128]. Alibaug Odyssey 7N 8D is 8 days and Alibaug Rendezvous 5N 6D is 6 days [p_5128][p_5287]."}
+{"id": "t000292", "json": {"deliver": ["list_trips"], "places": ["cappadocia"], "not_places": [], "days": 6, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": 3}}
+{"id": "t000188", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000350", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000135", "answer": "No package here fits within your budget."}
+{"id": "t000043", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000021", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000234", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": 10, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000310", "json": {"deliver": ["list_trips", "cheapest"], "places": ["munnar", "cairo"], "not_places": [], "days": 4, "party": {"adults": 2, "children": 0}, "budget_max": 200000, "tier": 3}}
+{"id": "t000123", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": 6, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000408", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000138", "answer": "The 5-star option of Haridwar & Nainital Panorama costs ₹26,000 per adult [p_5110]."}
+{"id": "t000343", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000013", "answer": "The 3-star option of Kovalam Rendezvous costs ₹19,500 per adult [p_5252]."}
+{"id": "u000219", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000113", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000152", "json": {"deliver": ["cheapest"], "places": ["dubai"], "not_places": [], "days": 5, "party": null, "budget_max": null, "tier": 4}}
+{"id": "t000535", "json": {"deliver": ["list_trips"], "places": ["cappadocia"], "not_places": [], "days": null, "party": null, "budget_max": 20000, "tier": 4}}
+{"id": "t000254", "json": {"deliver": ["list_trips"], "places": ["chikmagalur"], "not_places": [], "days": 7, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000428", "json": {"deliver": ["list_trips", "cheapest"], "places": ["mysore"], "not_places": ["haridwar", "maldives"], "days": 3, "party": {"adults": 3, "children": 0}, "budget_max": 30000, "tier": 5}}
+{"id": "t000410", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 12, "party": null, "budget_max": 35000, "tier": null}}
+{"id": "t000311", "json": {"deliver": ["list_trips"], "places": ["manali"], "not_places": [], "days": 6, "party": {"adults": 3, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "u000065", "answer": "The 5-star option of Jaipur Sojourn 5N 6D costs ₹30,500 per adult [p_5036]."}
+{"id": "u000306", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000515", "json": {"deliver": ["compare"], "places": ["jeju", "colombo"], "not_places": [], "days": 6, "party": {"adults": 3, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000568", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 3, "party": null, "budget_max": 18000, "tier": 3}}
+{"id": "t000334", "json": {"deliver": ["open_trip", "price"], "places": [], "not_places": [], "days": 5, "party": {"adults": 3, "children": 0}, "budget_max": 10000, "tier": null}}
+{"id": "u000050", "answer": "Yes, Darjeeling Panorama 3N 4D is a 4-day trip [p_5368]."}
+{"id": "u000297", "answer": "The record for Cairo Panorama 5N 6D does not list breakfast, so I am unsure; please check with our team [p_5204]."}
+{"id": "u000192", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000260", "json": {"deliver": ["list_trips"], "places": ["coorg", "almaty"], "not_places": [], "days": 6, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000249", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": null, "party": {"adults": 1, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000107", "answer": "The record for Classic Switzerland Rendezvous does not list airport transfers, so I am unsure; please check with our team [p_5140]."}
+{"id": "t000065", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": null, "party": {"adults": 5, "children": 0}, "budget_max": 40000, "tier": null}}
+{"id": "t000132", "json": {"deliver": ["compare"], "places": ["majuli", "badrinath"], "not_places": [], "days": 5, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000094", "answer": "The cheapest option is Bali Odyssey 2N 3D: the 3-star stay costs ₹34,000 per adult [p_5285]."}
+{"id": "t000300", "json": {"deliver": ["list_trips"], "places": ["singapore"], "not_places": [], "days": null, "party": {"adults": 4, "children": 2}, "budget_max": null, "tier": 4}}
+{"id": "u000043", "answer": "The 3-star option of Mount Abu Panorama 1N 2D costs ₹6,500 per adult [p_5207]. Mount Abu Sojourn is 4 days and Mount Abu Panorama 1N 2D is 2 days [p_5207][p_5188]."}
+{"id": "u000227", "answer": "The 4-star option of Shillong Wanderlust 11N 12D costs ₹68,500 per adult [p_5080]."}
+{"id": "t000068", "json": {"deliver": ["list_trips"], "places": ["dubai"], "not_places": [], "days": 10, "party": null, "budget_max": null, "tier": 4}}
+{"id": "t000552", "json": {"deliver": ["price"], "places": ["dubai"], "not_places": [], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": 150000, "tier": 3}}
+{"id": "t000389", "json": {"deliver": ["price"], "places": [], "not_places": ["leh"], "days": null, "party": {"adults": 3, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "u000180", "answer": "No package here matches the number of days you asked for. The closest is Kathmandu Rendezvous 8N 9D, which is 9 days, longer than you asked [p_5194]."}
+{"id": "t000363", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000027", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000285", "json": {"deliver": ["list_trips", "cheapest"], "places": ["konark"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": 5}}
+{"id": "u000386", "answer": "The 3-star option of Abu Dhabi Sojourn 4N 5D costs ₹76,500 per adult [p_5116]."}
+{"id": "t000118", "json": {"deliver": ["cheapest"], "places": ["thekkady"], "not_places": ["vietnam"], "days": 5, "party": null, "budget_max": 60000, "tier": null}}
+{"id": "u000328", "answer": "The record for Haridwar & Auli Sojourn does not list all meals, so I am unsure; please check with our team [p_5306]."}
+{"id": "t000231", "json": {"deliver": ["price"], "places": ["daman", "wayanad"], "not_places": [], "days": 12, "party": null, "budget_max": null, "tier": 4}}
+{"id": "t000112", "json": {"deliver": ["list_trips", "cheapest"], "places": ["kodaikanal"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": 200000, "tier": null}}
+{"id": "t000507", "json": {"deliver": ["list_trips"], "places": ["sri lanka"], "not_places": [], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000139", "json": {"deliver": ["list_trips"], "places": ["havelock"], "not_places": ["cebu"], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000090", "json": {"deliver": ["list_trips", "cheapest"], "places": ["kasol"], "not_places": ["london"], "days": 5, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "u000170", "answer": "No package here matches the number of days you asked for. The closest is Goa Odyssey, which is 4 days, shorter than you asked [p_5322]."}
+{"id": "t000441", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000211", "answer": "No package here matches the number of days you asked for. The closest is Alibaug Journey 7N 8D, which is 8 days, longer than you asked [p_5376]."}
+{"id": "t000436", "json": {"deliver": ["open_trip"], "places": ["varkala"], "not_places": [], "days": 5, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000293", "json": {"deliver": ["list_trips"], "places": ["kuala lumpur"], "not_places": [], "days": 3, "party": null, "budget_max": 25000, "tier": null}}
+{"id": "t000048", "json": {"deliver": ["list_trips"], "places": ["pahalgam"], "not_places": [], "days": 8, "party": {"adults": 2, "children": 0}, "budget_max": 45000, "tier": null}}
+{"id": "t000115", "json": {"deliver": ["cheapest"], "places": ["shillong"], "not_places": [], "days": 12, "party": {"adults": 4, "children": 0}, "budget_max": 60000, "tier": null}}
+{"id": "u000036", "answer": "The 4-star option of Ooty Sojourn 9N 10D costs ₹31,500 per adult [p_5218]. The 4-star option of Ooty Sojourn 9N 10D costs ₹31,500 per adult [p_5218]. Ooty Sojourn 9N 10D is 10 days and Ooty Sojourn 9N 10D is 10 days [p_5218]."}
+{"id": "u000073", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000413", "json": {"deliver": ["compare"], "places": ["bangeok", "dandeli"], "not_places": [], "days": null, "party": null, "budget_max": 50000, "tier": 5}}
+{"id": "t000017", "json": {"deliver": ["list_trips"], "places": ["hampi"], "not_places": [], "days": 7, "party": {"adults": 2, "children": 2}, "budget_max": 8000, "tier": null}}
+{"id": "u000300", "answer": "The 3-star option of Pokhara Wanderlust 6N 7D costs ₹54,500 per adult [p_5012]. Pokhara Wanderlust 6N 7D is 7 days and Kathmandu Sojourn is 6 days [p_5220][p_5012]."}
+{"id": "t000327", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 9, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "u000173", "answer": "The cheapest option is Classic Rann of Kutch Odyssey: the 3-star stay costs ₹12,000 per adult [p_5244]."}
+{"id": "u000246", "answer": "The record for Kodaikanal Panorama 6N 7D does not list all meals, so I am unsure; please check with our team [p_5079]."}
+{"id": "t000029", "json": {"deliver": ["compare"], "places": ["kabini", "penang"], "not_places": [], "days": null, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "t000400", "json": {"deliver": ["book"], "places": ["kaza"], "not_places": [], "days": 14, "party": null, "budget_max": null, "tier": 5}}
+{"id": "t000224", "json": {"deliver": ["list_trips", "cheapest"], "places": ["cebu", "cappadocia"], "not_places": [], "days": 12, "party": {"adults": 3, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000301", "json": {"deliver": ["list_trips"], "places": ["rome"], "not_places": [], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": 150000, "tier": 3}}
+{"id": "t000158", "json": {"deliver": ["book"], "places": ["jodhpur"], "not_places": [], "days": null, "party": {"adults": 1, "children": 0}, "budget_max": 75000, "tier": null}}
+{"id": "t000548", "json": {"deliver": ["price"], "places": ["abu dhabi", "abu"], "not_places": [], "days": 8, "party": {"adults": 2, "children": 0}, "budget_max": 120000, "tier": 5}}
+{"id": "t000407", "json": {"deliver": ["price"], "places": ["gokarna"], "not_places": ["gokarna trip", "muscat"], "days": null, "party": {"adults": 1, "children": 0}, "budget_max": 20000, "tier": null}}
+{"id": "t000333", "json": {"deliver": ["compare"], "places": ["cairo", "pattaya"], "not_places": [], "days": 5, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000164", "answer": "The record for Almaty Odyssey does not list guide, so I am unsure; please check with our team [p_5345]."}
+{"id": "t000266", "json": {"deliver": ["price"], "places": ["mcleodganj", "krabi"], "not_places": ["t wat"], "days": null, "party": null, "budget_max": 10000, "tier": null}}
+{"id": "t000103", "json": {"deliver": ["list_trips"], "places": ["phuket"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000425", "json": {"deliver": ["compare"], "places": ["hampi", "zurich"], "not_places": [], "days": 12, "party": null, "budget_max": null, "tier": 3}}
+{"id": "u000376", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000066", "answer": "The 3-star option of Varanasi Journey costs ₹19,500 per adult [p_5109]."}
+{"id": "t000456", "json": {"deliver": ["price"], "places": ["tashkent", "dubai"], "not_places": [], "days": null, "party": null, "budget_max": 15000, "tier": 4}}
+{"id": "t000419", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000298", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000431", "json": {"deliver": ["cheapest"], "places": [], "not_places": ["spiti"], "days": null, "party": {"adults": 5, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000275", "json": {"deliver": ["list_trips", "cheapest"], "places": ["abu dhabi"], "not_places": [], "days": null, "party": {"adults": 2, "children": 2}, "budget_max": 40000, "tier": null}}
+{"id": "u000357", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000283", "answer": "The 3-star option of Shillong Journey costs ₹10,500 per adult [p_5164]. The 3-star option of Classic Shillong Wanderlust costs ₹13,500 per adult [p_5056]."}
+{"id": "u000257", "answer": "The 3-star option of Classic Singapore Journey costs ₹44,500 per adult [p_5142]. The 3-star option of Singapore Sojourn 5N 6D costs ₹1,05,500 per adult [p_5087]. Classic Singapore Journey is 3 days and Singapore Sojourn 5N 6D is 6 days [p_5142][p_5087]."}
+{"id": "t000478", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000028", "answer": "The record for Coorg Journey 9N 10D does not list guide, so I am unsure; please check with our team [p_5396]."}
+{"id": "t000106", "json": {"deliver": ["list_trips"], "places": ["gulmarg"], "not_places": [], "days": 7, "party": {"adults": 1, "children": 0}, "budget_max": null, "tier": 3}}
+{"id": "u000145", "answer": "Yes, Nainital Journey 8N 9D is a 9-day trip [p_5312]."}
+{"id": "t000145", "json": {"deliver": ["list_trips", "cheapest"], "places": ["pokhara"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000412", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": null, "party": {"adults": 3, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "t000263", "json": {"deliver": ["compare"], "places": ["badami", "shimla"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": 3}}
+{"id": "t000516", "json": {"deliver": ["list_trips", "cheapest"], "places": ["auli", "kasauli", "almaty"], "not_places": [], "days": null, "party": null, "budget_max": 10000, "tier": null}}
+{"id": "t000004", "json": {"deliver": ["list_trips", "cheapest"], "places": ["tashkent"], "not_places": [], "days": null, "party": null, "budget_max": 12000, "tier": null}}
+{"id": "u000326", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000033", "json": {"deliver": ["list_trips"], "places": ["dubai"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": 25000, "tier": null}}
+{"id": "u000272", "answer": "The cheapest option is Ooty Sojourn 2N 3D: the 3-star stay costs ₹9,500 per adult [p_5061]."}
+{"id": "u000088", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000247", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": null, "party": {"adults": 4, "children": 3}, "budget_max": null, "tier": null}}
+{"id": "t000288", "json": {"deliver": ["price"], "places": ["mahabaleshwar"], "not_places": [], "days": null, "party": null, "budget_max": 30000, "tier": 3}}
+{"id": "t000594", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": null, "party": {"adults": 2, "children": 3}, "budget_max": 18000, "tier": null}}
+{"id": "t000522", "json": {"deliver": ["cheapest"], "places": ["amsterdam"], "not_places": ["srinagar", "mysore"], "days": 5, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000372", "answer": "No package here fits within your budget. The cheapest is Krabi Rendezvous 4N 5D at ₹50,500 per adult for the 3-star stay [p_5065]."}
+{"id": "t000003", "json": {"deliver": ["price"], "places": ["gangtok", "paro"], "not_places": [], "days": null, "party": {"adults": 2, "children": 3}, "budget_max": null, "tier": null}}
+{"id": "u000198", "answer": "The record for Gulmarg Odyssey 4N 5D does not list guide, so I am unsure; please check with our team [p_5099]."}
+{"id": "u000223", "answer": "No package here matches the number of days you asked for. The closest is Dubai Odyssey 2N 3D, which is 3 days, shorter than you asked [p_5199]."}
+{"id": "t000046", "json": {"deliver": ["open_trip", "price"], "places": ["tokyo"], "not_places": [], "days": null, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "u000054", "answer": "The 4-star option of Vietnam Panorama 4N 5D costs ₹93,500 per adult [p_5088]."}
+{"id": "t000102", "json": {"deliver": ["list_trips"], "places": ["amsterdam", "shillong"], "not_places": ["tbilisi", "rome"], "days": 6, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000241", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000172", "json": {"deliver": ["list_trips"], "places": ["mysore", "thekkady"], "not_places": [], "days": 12, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000310", "answer": "Yes, Cairo Panorama 5N 6D is a 6-day trip [p_5204]."}
+{"id": "u000172", "answer": "The 5-star option of Varanasi Journey costs ₹36,000 per adult [p_5109]."}
+{"id": "t000304", "json": {"deliver": ["list_trips", "cheapest"], "places": ["pokhara"], "not_places": ["gangtok", "zurich"], "days": 4, "party": {"adults": 3, "children": 0}, "budget_max": 150000, "tier": null}}
+{"id": "t000267", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000034", "json": {"deliver": ["book"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": 3}}
+{"id": "u000098", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000002", "json": {"deliver": ["list_trips"], "places": ["bangkok"], "not_places": ["japan"], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000320", "json": {"deliver": ["cheapest"], "places": ["lonavala"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000047", "answer": "The record for Paro Odyssey does not list all meals, so I am unsure; please check with our team [p_5398]."}
+{"id": "t000492", "json": {"deliver": ["list_trips"], "places": ["kodaikanal"], "not_places": [], "days": null, "party": {"adults": 8, "children": 1}, "budget_max": 35000, "tier": null}}
+{"id": "t000235", "json": {"deliver": ["list_trips"], "places": ["paris"], "not_places": ["jaipur"], "days": 6, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000068", "answer": "The cheapest option is Nainital & Haridwar Rendezvous: the 3-star stay costs ₹10,500 per adult [p_5365]."}
+{"id": "u000061", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000039", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000317", "answer": "The cheapest option is Hampi Journey: the 3-star stay costs ₹10,000 per adult [p_5032]."}
+{"id": "u000031", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000107", "json": {"deliver": ["book"], "places": ["fiji", "fiji oslo"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": 4}}
+{"id": "t000190", "json": {"deliver": ["cheapest"], "places": ["havelock"], "not_places": ["lansdowne"], "days": 2, "party": {"adults": 2, "children": 1}, "budget_max": 30000, "tier": null}}
+{"id": "t000125", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000561", "json": {"deliver": ["list_trips"], "places": ["ooty"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000030", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000380", "json": {"deliver": ["open_trip", "price"], "places": [], "not_places": [], "days": null, "party": {"adults": 8, "children": 1}, "budget_max": null, "tier": 4}}
+{"id": "u000293", "answer": "The cheapest option is Pondicherry Journey: the 3-star stay costs ₹19,500 per adult [p_5182]."}
+{"id": "t000162", "json": {"deliver": ["list_trips"], "places": ["helsinki"], "not_places": [], "days": null, "party": {"adults": 6, "children": 2}, "budget_max": 60000, "tier": null}}
+{"id": "t000355", "json": {"deliver": ["cheapest"], "places": ["gulmarg", "dharamshala"], "not_places": [], "days": 5, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000320", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000291", "json": {"deliver": ["open_trip"], "places": ["mahabaleshwar"], "not_places": [], "days": 12, "party": null, "budget_max": 35000, "tier": null}}
+{"id": "u000038", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000180", "json": {"deliver": ["list_trips", "cheapest"], "places": ["baku"], "not_places": [], "days": 5, "party": {"adults": 3, "children": 2}, "budget_max": 35000, "tier": null}}
+{"id": "t000119", "json": {"deliver": ["price"], "places": ["kodaikanal"], "not_places": ["shillong", "sri lanka"], "days": 8, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000049", "answer": "No package here fits within your budget. The cheapest is Havelock Rendezvous 3N 4D at ₹32,000 per adult for the 3-star stay [p_5186]."}
+{"id": "u000292", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000210", "answer": "The 5-star option of Kathmandu Journey costs ₹62,500 per adult [p_5144]. Kathmandu Journey is 4 days and Pokhara Wanderlust 6N 7D is 7 days [p_5144][p_5012]."}
+{"id": "t000483", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": null, "party": {"adults": 6, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "u000273", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000455", "json": {"deliver": ["price"], "places": ["jim corbett"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": 20000, "tier": null}}
+{"id": "t000538", "json": {"deliver": ["list_trips"], "places": ["dublin"], "not_places": [], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": 150000, "tier": null}}
+{"id": "t000520", "json": {"deliver": ["list_trips"], "places": ["shimla"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000222", "answer": "The 4-star option of Munnar Sojourn costs ₹49,500 per adult [p_5130]. Munnar Sojourn is 8 days and Munnar Wanderlust 2N 3D is 3 days [p_5034][p_5195]."}
+{"id": "t000171", "json": {"deliver": ["list_trips"], "places": ["alibaug"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": 80000, "tier": 4}}
+{"id": "t000091", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000231", "answer": "The cheapest option is Kuala Lumpur Journey: the 3-star stay costs ₹52,500 per adult [p_5224]."}
+{"id": "t000392", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000040", "answer": "The cheapest option is Darjeeling Odyssey 1N 2D: the 3-star stay costs ₹8,000 per adult [p_5369]."}
+{"id": "t000253", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 6, "party": {"adults": 6, "children": 3}, "budget_max": null, "tier": null}}
+{"id": "t000009", "json": {"deliver": ["list_trips"], "places": ["nainital"], "not_places": ["seychelles"], "days": null, "party": null, "budget_max": 40000, "tier": null}}
+{"id": "t000040", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": 2, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000133", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000155", "answer": "No package here matches the number of days you asked for. The closest is Pahalgam Rendezvous 5N 6D, which is 6 days, shorter than you asked [p_5212]."}
+{"id": "u000168", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000330", "json": {"deliver": ["list_trips"], "places": ["kedarnath", "varanasi"], "not_places": [], "days": 12, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000201", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000284", "json": {"deliver": ["list_trips"], "places": ["karna"], "not_places": [], "days": null, "party": null, "budget_max": 120000, "tier": null}}
+{"id": "t000554", "json": {"deliver": ["list_trips"], "places": ["manali", "ooty"], "not_places": [], "days": 10, "party": null, "budget_max": 120000, "tier": null}}
+{"id": "t000402", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000108", "json": {"deliver": ["price"], "places": ["varanasi"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000104", "json": {"deliver": ["list_trips"], "places": ["vienna"], "not_places": [], "days": 6, "party": {"adults": 6, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "u000229", "answer": "The record for Classic Nainital Odyssey does not list guide, so I am unsure; please check with our team [p_5120]."}
+{"id": "t000037", "json": {"deliver": ["list_trips", "cheapest"], "places": ["krabi", "majuli"], "not_places": [], "days": 6, "party": {"adults": 1, "children": 0}, "budget_max": 15000, "tier": null}}
+{"id": "t000579", "json": {"deliver": ["list_trips"], "places": ["istanbul"], "not_places": ["havelock", "daman"], "days": 6, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "t000447", "json": {"deliver": ["cheapest"], "places": ["pattaya"], "not_places": [], "days": 7, "party": null, "budget_max": null, "tier": 5}}
+{"id": "t000537", "json": {"deliver": ["list_trips"], "places": ["sri lanka"], "not_places": [], "days": 4, "party": {"adults": 4, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "u000363", "answer": "The 3-star option of Alibaug Odyssey 7N 8D costs ₹19,500 per adult [p_5128]. Kodaikanal Journey 2N 3D is 3 days and Alibaug Odyssey 7N 8D is 8 days [p_5128][p_5271]."}
+{"id": "t000569", "json": {"deliver": ["list_trips"], "places": ["rome"], "not_places": [], "days": 14, "party": null, "budget_max": 250000, "tier": 3}}
+{"id": "t000128", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 12, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000017", "answer": "The record for Classic Switzerland Rendezvous does not list all meals, so I am unsure; please check with our team [p_5140]."}
+{"id": "t000560", "json": {"deliver": ["list_trips", "cheapest"], "places": ["chikmagalur"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000123", "answer": "The 5-star option of Switzerland Panorama 4N 5D costs ₹3,55,500 per adult [p_5146]."}
+{"id": "t000472", "json": {"deliver": ["list_trips"], "places": ["srinagar"], "not_places": [], "days": 14, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000148", "json": {"deliver": ["price"], "places": ["munnar"], "not_places": [], "days": 7, "party": {"adults": 1, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000277", "answer": "The cheapest option is Maldives Panorama 5N 6D: the 3-star stay costs ₹1,43,500 per adult [p_5373]."}
+{"id": "t000377", "json": {"deliver": ["list_trips", "cheapest"], "places": ["goa"], "not_places": [], "days": 5, "party": {"adults": 4, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "t000153", "json": {"deliver": ["list_trips"], "places": ["penang", "manali"], "not_places": [], "days": 4, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000381", "json": {"deliver": ["list_trips"], "places": ["munnar", "munnar aur mladives"], "not_places": [], "days": 7, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000450", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000443", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 6, "party": {"adults": 3, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000186", "json": {"deliver": ["list_trips"], "places": ["mysore"], "not_places": ["summer"], "days": null, "party": null, "budget_max": null, "tier": 4}}
+{"id": "u000239", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000124", "json": {"deliver": ["list_trips"], "places": ["munnar"], "not_places": ["chitkul"], "days": null, "party": {"adults": 4, "children": 1}, "budget_max": 30000, "tier": 3}}
+{"id": "u000324", "answer": "The cheapest option is Colombo & Sri Lanka Odyssey: the 3-star stay costs ₹46,000 per adult [p_5367]."}
+{"id": "u000156", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000259", "answer": "The record for Tokyo Wanderlust 9N 10D does not list sightseeing, so I am unsure; please check with our team [p_5161]."}
+{"id": "t000596", "json": {"deliver": ["list_trips"], "places": ["kuala lumpur"], "not_places": [], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000113", "json": {"deliver": ["price"], "places": ["budapest"], "not_places": [], "days": 8, "party": {"adults": 6, "children": 2}, "budget_max": null, "tier": 3}}
+{"id": "t000446", "json": {"deliver": ["price"], "places": ["dalhousie"], "not_places": ["london"], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000277", "json": {"deliver": ["book"], "places": ["nubra"], "not_places": [], "days": 7, "party": {"adults": 3, "children": 2}, "budget_max": 75000, "tier": null}}
+{"id": "u000002", "answer": "No package here matches the number of days you asked for. The closest is Kovalam Rendezvous 11N 12D, which is 12 days, longer than you asked [p_5240]."}
+{"id": "t000565", "json": {"deliver": ["cheapest"], "places": ["andaman"], "not_places": [], "days": 9, "party": {"adults": 4, "children": 0}, "budget_max": 8000, "tier": null}}
+{"id": "t000211", "json": {"deliver": ["price"], "places": ["krabi", "thekkady", "yerevan"], "not_places": ["havelock"], "days": 5, "party": {"adults": 5, "children": 0}, "budget_max": 75000, "tier": null}}
+{"id": "t000044", "json": {"deliver": ["list_trips", "cheapest"], "places": ["phuket"], "not_places": [], "days": 12, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000254", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000022", "json": {"deliver": ["price"], "places": ["hong kong"], "not_places": ["jaisalmer", "budapest"], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000149", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000278", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000030", "answer": "The 3-star option of Goa Sojourn costs ₹16,000 per adult [p_5051]. The 3-star option of Jodhpur Rendezvous 5N 6D costs ₹18,000 per adult [p_5393]. Goa Sojourn is 3 days and Jodhpur Rendezvous 5N 6D is 6 days [p_5051][p_5393]."}
+{"id": "u000147", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000238", "json": {"deliver": ["list_trips"], "places": ["mauritius"], "not_places": ["mauritius or kanyakumari", "kanyakumari"], "days": 12, "party": {"adults": 2, "children": 0}, "budget_max": 40000, "tier": null}}
+{"id": "u000389", "answer": "The 3-star option of Istanbul Rendezvous 5N 6D costs ₹1,11,500 per adult [p_5101]."}
+{"id": "u000095", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000077", "json": {"deliver": ["price"], "places": ["cae town", "tirthan"], "not_places": [], "days": 14, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": 4}}
+{"id": "u000341", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000027", "json": {"deliver": ["list_trips"], "places": ["udaipur"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000532", "json": {"deliver": ["list_trips"], "places": ["ladakh", "tirupati"], "not_places": ["varkala"], "days": 5, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000546", "json": {"deliver": ["compare"], "places": ["darjeeling", "phuket"], "not_places": [], "days": null, "party": null, "budget_max": 120000, "tier": 3}}
+{"id": "t000309", "json": {"deliver": ["compare"], "places": ["siem reap", "rishikesh"], "not_places": [], "days": 4, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000217", "answer": "The cheapest option is Colombo & Sri Lanka Odyssey: the 3-star stay costs ₹46,000 per adult [p_5367]."}
+{"id": "u000245", "answer": "The 4-star option of Paris Journey 4N 5D costs ₹2,07,500 per adult [p_5290]."}
+{"id": "u000146", "answer": "The cheapest option is Krabi Rendezvous 4N 5D: the 3-star stay costs ₹50,500 per adult [p_5065]."}
+{"id": "t000269", "json": {"deliver": ["compare"], "places": ["shillong", "madu"], "not_places": [], "days": 9, "party": null, "budget_max": 75000, "tier": null}}
+{"id": "t000019", "json": {"deliver": ["list_trips"], "places": ["kathmandu"], "not_places": [], "days": 6, "party": {"adults": 1, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000325", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000083", "answer": "The cheapest option is Hanoi Rendezvous: the 3-star stay costs ₹35,500 per adult [p_5122]."}
+{"id": "t000194", "json": {"deliver": ["book"], "places": ["athens"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000329", "json": {"deliver": ["open_trip"], "places": ["leh"], "not_places": [], "days": 4, "party": {"adults": 2, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "t000365", "json": {"deliver": ["price"], "places": [], "not_places": ["bir billing"], "days": 6, "party": {"adults": 4, "children": 1}, "budget_max": 75000, "tier": null}}
+{"id": "t000193", "json": {"deliver": ["compare"], "places": ["tokyo", "barcelona"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000355", "answer": "The 3-star option of Alibaug Wanderlust 3N 4D costs ₹9,500 per adult [p_5292]."}
+{"id": "t000485", "json": {"deliver": ["list_trips", "cheapest"], "places": ["varanasi"], "not_places": ["alibaug"], "days": 4, "party": null, "budget_max": 15000, "tier": null}}
+{"id": "t000391", "json": {"deliver": ["list_trips", "cheapest"], "places": ["manali"], "not_places": [], "days": 8, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000394", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000215", "answer": "The record for Jodhpur Sojourn 9N 10D does not list breakfast, so I am unsure; please check with our team [p_5395]."}
+{"id": "u000134", "answer": "The 4-star option of Alleppey Rendezvous 7N 8D costs ₹39,500 per adult [p_5258]."}
+{"id": "t000256", "json": {"deliver": ["open_trip", "price"], "places": [], "not_places": [], "days": 10, "party": {"adults": 2, "children": 0}, "budget_max": 100000, "tier": null}}
+{"id": "t000230", "json": {"deliver": ["price"], "places": ["muscat"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000444", "json": {"deliver": ["list_trips", "cheapest"], "places": ["krabi"], "not_places": [], "days": null, "party": null, "budget_max": 60000, "tier": 3}}
+{"id": "t000417", "json": {"deliver": ["open_trip"], "places": ["alibaug"], "not_places": [], "days": 6, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000131", "answer": "No package here fits within your budget."}
+{"id": "u000214", "answer": "The 5-star option of Alleppey Rendezvous 9N 10D uses Hotel Cedar Lodge [p_5375]."}
+{"id": "u000056", "answer": "The 3-star option of Wayanad Wanderlust costs ₹11,000 per adult [p_5247]."}
+{"id": "t000018", "json": {"deliver": ["list_trips"], "places": [], "not_places": ["bangkok"], "days": 5, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000243", "answer": "Yes, Ladakh Rendezvous 3N 4D is a 4-day trip [p_5205]."}
+{"id": "u000381", "answer": "The record for Classic Vietnam Journey does not list all meals, so I am unsure; please check with our team [p_5022]."}
+{"id": "u000375", "answer": "The 3-star option of Chikmagalur Rendezvous costs ₹37,500 per adult [p_5315]."}
+{"id": "u000201", "answer": "Krabi Rendezvous 4N 5D starts at ₹50,500 per adult for the 3-star stay [p_5065]. Krabi Rendezvous 4N 5D starts at ₹50,500 per adult for the 3-star stay [p_5065]. Krabi Rendezvous 4N 5D starts at ₹50,500 per adult for the 3-star stay [p_5065]."}
+{"id": "u000150", "answer": "The record for Gangtok Odyssey does not list sightseeing, so I am unsure; please check with our team [p_5073]."}
+{"id": "t000305", "json": {"deliver": ["list_trips"], "places": ["seychelles"], "not_places": [], "days": 3, "party": {"adults": 4, "children": 0}, "budget_max": 45000, "tier": 5}}
+{"id": "u000290", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000555", "json": {"deliver": ["list_trips", "cheapest"], "places": ["auckland", "alleppey", "manali"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000500", "json": {"deliver": ["cheapest"], "places": ["yercaud"], "not_places": ["dahlousie", "shimla"], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000204", "json": {"deliver": ["list_trips"], "places": ["kasol"], "not_places": [], "days": 12, "party": {"adults": 2, "children": 0}, "budget_max": 10000, "tier": null}}
+{"id": "t000080", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000513", "json": {"deliver": ["open_trip", "price"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": 4}}
+{"id": "t000337", "json": {"deliver": ["list_trips"], "places": ["phuket"], "not_places": [], "days": 10, "party": null, "budget_max": 18000, "tier": null}}
+{"id": "u000092", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000312", "json": {"deliver": ["list_trips"], "places": ["kodaikanal", "munnar"], "not_places": [], "days": 8, "party": {"adults": 4, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "u000396", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000053", "json": {"deliver": ["list_trips"], "places": ["singapore"], "not_places": [], "days": 6, "party": null, "budget_max": null, "tier": 3}}
+{"id": "u000139", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000487", "json": {"deliver": ["list_trips", "cheapest"], "places": ["bhimtal"], "not_places": [], "days": null, "party": {"adults": 3, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000574", "json": {"deliver": ["list_trips"], "places": ["kodaikanal"], "not_places": [], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": 4}}
+{"id": "t000474", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000575", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000268", "json": {"deliver": ["list_trips"], "places": ["kaziranga"], "not_places": [], "days": null, "party": {"adults": 4, "children": 3}, "budget_max": null, "tier": 4}}
+{"id": "t000580", "json": {"deliver": ["list_trips"], "places": ["kaziranga"], "not_places": [], "days": 9, "party": {"adults": 4, "children": 0}, "budget_max": 80000, "tier": null}}
+{"id": "t000289", "json": {"deliver": ["list_trips"], "places": ["london"], "not_places": [], "days": null, "party": {"adults": 3, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000128", "answer": "The cheapest option is Krabi Rendezvous 4N 5D: the 3-star stay costs ₹50,500 per adult [p_5065]."}
+{"id": "u000070", "answer": "No package here matches the number of days you asked for. The closest is Munnar Odyssey 4N 5D, which is 5 days, shorter than you asked [p_5261]."}
+{"id": "t000045", "json": {"deliver": ["list_trips"], "places": ["kaza", "alibaug", "reykjavik"], "not_places": [], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": 8000, "tier": null}}
+{"id": "u000162", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000024", "answer": "The record for Sri Lanka Panorama 2N 3D does not list sightseeing, so I am unsure; please check with our team [p_5053]."}
+{"id": "u000316", "answer": "No package here matches the number of days you asked for. The closest is Seychelles Journey 2N 3D, which is 3 days, shorter than you asked [p_5243]."}
+{"id": "u000264", "answer": "No package here matches the number of days you asked for. The closest is Almaty Odyssey, which is 7 days, shorter than you asked [p_5345]."}
+{"id": "t000476", "json": {"deliver": ["price"], "places": ["varkala"], "not_places": ["chiang mai"], "days": null, "party": null, "budget_max": null, "tier": 4}}
+{"id": "t000098", "json": {"deliver": ["list_trips"], "places": ["kovalam"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000063", "answer": "No package here fits within your budget."}
+{"id": "u000026", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000051", "json": {"deliver": ["cheapest"], "places": [], "not_places": ["phuket"], "days": 10, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000105", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000115", "answer": "The 5-star option of Kathmandu Rendezvous 8N 9D costs ₹1,10,500 per adult [p_5194]."}
+{"id": "t000458", "json": {"deliver": ["price"], "places": ["lonavala"], "not_places": ["lonavala mat"], "days": 8, "party": {"adults": 2, "children": 3}, "budget_max": null, "tier": 4}}
+{"id": "u000101", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000011", "answer": "The record for Jodhpur Sojourn 11N 12D does not list flights, so I am unsure; please check with our team [p_5280]."}
+{"id": "t000064", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000430", "json": {"deliver": ["compare"], "places": ["rome", "rishikesh"], "not_places": [], "days": 8, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000423", "json": {"deliver": ["list_trips", "cheapest"], "places": ["london"], "not_places": ["ziro", "bhutan"], "days": 9, "party": null, "budget_max": null, "tier": 3}}
+{"id": "u000102", "answer": "The cheapest option is Kasol Odyssey: the 3-star stay costs ₹23,000 per adult [p_5081]."}
+{"id": "t000130", "json": {"deliver": ["list_trips"], "places": ["hong kong"], "not_places": ["lonavla"], "days": 9, "party": null, "budget_max": 35000, "tier": null}}
+{"id": "u000343", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000163", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000361", "answer": "The cheapest option is Switzerland Panorama 4N 5D: the 3-star stay costs ₹2,01,500 per adult [p_5146]."}
+{"id": "t000572", "json": {"deliver": ["list_trips"], "places": [], "not_places": ["havelock", "hong kong"], "days": null, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "u000206", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000553", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": null, "party": {"adults": 3, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000052", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 6, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000262", "answer": "The 4-star option of Classic Mount Abu Rendezvous costs ₹36,500 per adult [p_5014]."}
+{"id": "u000349", "answer": "No package here matches the number of days you asked for. The closest is Ooty Sojourn 9N 10D, which is 10 days, longer than you asked [p_5218]."}
+{"id": "t000438", "json": {"deliver": ["price"], "places": [], "not_places": ["nainital"], "days": null, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "t000346", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000200", "json": {"deliver": ["compare"], "places": ["hanoi", "srinagar"], "not_places": [], "days": null, "party": {"adults": 5, "children": 1}, "budget_max": 45000, "tier": null}}
+{"id": "u000025", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000092", "json": {"deliver": ["list_trips"], "places": ["varanasi"], "not_places": [], "days": null, "party": {"adults": 6, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "t000213", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000501", "json": {"deliver": ["list_trips", "cheapest"], "places": ["kam"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": 80000, "tier": null}}
+{"id": "u000084", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000283", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000129", "json": {"deliver": ["compare"], "places": ["manali", "jim corbett"], "not_places": [], "days": null, "party": {"adults": 1, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000119", "answer": "The 4-star option of Gulmarg Panorama 3N 4D costs ₹34,000 per adult [p_5386]. Gulmarg Rendezvous is 4 days and Gulmarg Panorama 3N 4D is 4 days [p_5386][p_5114]."}
+{"id": "u000041", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000018", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000576", "json": {"deliver": ["list_trips"], "places": ["bhimtal", "istanbul"], "not_places": [], "days": 8, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000303", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000302", "json": {"deliver": ["list_trips"], "places": ["singapore"], "not_places": ["singapore mat"], "days": 5, "party": {"adults": 4, "children": 0}, "budget_max": 40000, "tier": null}}
+{"id": "u000364", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000197", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": null, "party": {"adults": 2, "children": 2}, "budget_max": null, "tier": 4}}
+{"id": "t000297", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 6, "party": {"adults": 6, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000055", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000486", "json": {"deliver": ["price"], "places": ["rome", "nairobi"], "not_places": [], "days": 2, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": 4}}
+{"id": "t000303", "json": {"deliver": ["list_trips"], "places": ["araku"], "not_places": [], "days": 10, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000359", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000184", "json": {"deliver": ["list_trips", "cheapest"], "places": ["havelock"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000089", "answer": "No package here matches the number of days you asked for. The closest is Varanasi Journey, which is 7 days, shorter than you asked [p_5109]."}
+{"id": "t000220", "json": {"deliver": ["price"], "places": ["kam", "kuala lumpur"], "not_places": [], "days": 10, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000012", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000265", "answer": "The cheapest option is Alibaug Rendezvous 5N 6D: the 3-star stay costs ₹11,500 per adult [p_5287]."}
+{"id": "u000356", "answer": "No package here fits within your budget. The cheapest is Gokarna Odyssey 4N 5D at ₹13,000 per adult for the 3-star stay [p_5097]."}
+{"id": "t000583", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000275", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000288", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000100", "json": {"deliver": ["compare"], "places": ["srinagar", "japan"], "not_places": [], "days": null, "party": {"adults": 1, "children": 0}, "budget_max": null, "tier": 4}}
+{"id": "u000181", "answer": "The cheapest option is Srinagar Panorama 4N 5D: the 3-star stay costs ₹24,500 per adult [p_5344]."}
+{"id": "u000337", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000313", "json": {"deliver": ["list_trips"], "places": ["doha", "rome"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000134", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000250", "json": {"deliver": ["list_trips"], "places": ["seoul"], "not_places": [], "days": null, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "u000153", "answer": "The record for Rome Wanderlust 4N 5D does not list guide, so I am unsure; please check with our team [p_5264]."}
+{"id": "u000336", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000418", "json": {"deliver": ["price"], "places": ["leh"], "not_places": [], "days": 8, "party": {"adults": 2, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "t000229", "json": {"deliver": ["list_trips"], "places": ["varanasi"], "not_places": [], "days": null, "party": {"adults": 4, "children": 3}, "budget_max": null, "tier": null}}
+{"id": "t000577", "json": {"deliver": ["list_trips"], "places": ["leh"], "not_places": [], "days": 8, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000159", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000196", "answer": "The cheapest option is Classic Haridwar Rendezvous: the 3-star stay costs ₹18,500 per adult [p_5163]."}
+{"id": "t000361", "json": {"deliver": ["list_trips"], "places": [], "not_places": ["mahabalipuram"], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000348", "json": {"deliver": ["list_trips"], "places": ["varanasi", "mount abu", "pondicherry"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000390", "answer": "The 4-star option of Udaipur Rendezvous costs ₹30,000 per adult [p_5391]."}
+{"id": "t000209", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000050", "json": {"deliver": ["compare"], "places": ["sonmarg", "krabi"], "not_places": [], "days": 5, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": 5}}
+{"id": "u000388", "answer": "No package here fits within your budget. The cheapest is Hampi Odyssey 5N 6D at ₹17,000 per adult for the 3-star stay [p_5044]."}
+{"id": "u000233", "answer": "The cheapest option is Spiti Rendezvous 3N 4D: the 3-star stay costs ₹19,000 per adult [p_5106]."}
+{"id": "t000058", "json": {"deliver": ["price"], "places": ["colombo"], "not_places": ["zanzibar"], "days": 14, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": 3}}
+{"id": "t000517", "json": {"deliver": ["compare"], "places": ["pondicherry", "mahabaleshwar"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000509", "json": {"deliver": ["list_trips", "cheapest"], "places": ["lucerne"], "not_places": [], "days": 6, "party": {"adults": 2, "children": 0}, "budget_max": 40000, "tier": null}}
+{"id": "u000255", "answer": "The 5-star option of Haridwar & Auli Sojourn costs ₹15,000 per adult [p_5306]."}
+{"id": "t000236", "json": {"deliver": ["list_trips"], "places": ["thekkady"], "not_places": [], "days": 6, "party": {"adults": 1, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000079", "json": {"deliver": ["price"], "places": ["queenstown"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": 5}}
+{"id": "u000358", "answer": "The 5-star option of Tokyo Wanderlust 3N 4D costs ₹2,51,000 per adult [p_5295]."}
+{"id": "u000235", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000421", "json": {"deliver": ["list_trips", "cheapest"], "places": ["tirthan"], "not_places": [], "days": null, "party": {"adults": 2, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "t000264", "json": {"deliver": ["list_trips"], "places": ["pokhara"], "not_places": [], "days": 14, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000289", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000365", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000340", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000079", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000194", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000551", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000097", "answer": "Yes, Srinagar Panorama 4N 5D is a 5-day trip [p_5344]."}
+{"id": "u000009", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000015", "json": {"deliver": ["price"], "places": [], "not_places": ["darjeeling", "cappadocia"], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000195", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000294", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": null, "party": {"adults": 5, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000351", "answer": "The record for Agra Journey does not list guide, so I am unsure; please check with our team [p_5141]."}
+{"id": "t000111", "json": {"deliver": ["compare"], "places": ["havelock", "havelock and"], "not_places": [], "days": null, "party": {"adults": 3, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000202", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000071", "json": {"deliver": ["cheapest"], "places": ["budapest"], "not_places": [], "days": 10, "party": null, "budget_max": 60000, "tier": null}}
+{"id": "t000059", "json": {"deliver": ["list_trips"], "places": ["mysore"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000179", "json": {"deliver": ["cheapest"], "places": ["pokhara"], "not_places": ["dharamshala"], "days": null, "party": null, "budget_max": null, "tier": 4}}
+{"id": "u000307", "answer": "The 3-star option of Jaipur Wanderlust costs ₹23,500 per adult [p_5353]. The 3-star option of Jaipur Sojourn 5N 6D costs ₹16,000 per adult [p_5036]. Jaipur Wanderlust is 9 days and Jaipur Sojourn 5N 6D is 6 days [p_5036][p_5353]."}
+{"id": "t000149", "json": {"deliver": ["list_trips", "cheapest"], "places": ["macau", "konark"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000057", "answer": "Yes, Ladakh Journey 11N 12D is a 12-day trip [p_5216]."}
+{"id": "u000398", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000025", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000219", "json": {"deliver": ["open_trip", "price"], "places": ["seychelles"], "not_places": [], "days": 7, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000315", "json": {"deliver": ["compare"], "places": ["tokyo", "tokyo and"], "not_places": [], "days": 5, "party": {"adults": 4, "children": 2}, "budget_max": null, "tier": 4}}
+{"id": "u000387", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000383", "json": {"deliver": ["complaint"], "places": ["dikhao"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000398", "json": {"deliver": ["list_trips", "cheapest"], "places": ["hong kong"], "not_places": [], "days": null, "party": {"adults": 1, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000104", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000368", "json": {"deliver": ["price"], "places": ["jaipur", "vietnam", "zanzibar"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000503", "json": {"deliver": ["open_trip"], "places": ["dalhousie"], "not_places": [], "days": 7, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000274", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000177", "json": {"deliver": ["book"], "places": [], "not_places": [], "days": null, "party": {"adults": 2, "children": 1}, "budget_max": 15000, "tier": null}}
+{"id": "t000493", "json": {"deliver": ["list_trips"], "places": ["havelock", "rishikesh", "rishikesh hmpi"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000429", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000346", "answer": "The record for Dubai Wanderlust 7N 8D does not list all meals, so I am unsure; please check with our team [p_5175]."}
+{"id": "t000088", "json": {"deliver": ["cheapest"], "places": [], "not_places": [], "days": 7, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000051", "answer": "No package here matches the number of days you asked for. The closest is Ladakh Rendezvous 5N 6D, which is 6 days, longer than you asked [p_5028]."}
+{"id": "u000347", "answer": "No package here matches the number of days you asked for. The closest is Abu Dhabi Odyssey, which is 6 days, shorter than you asked [p_5102]."}
+{"id": "u000330", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000069", "answer": "The record for Ladakh Rendezvous 5N 6D does not list guide, so I am unsure; please check with our team [p_5028]."}
+{"id": "u000053", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000257", "json": {"deliver": ["price"], "places": ["vietnam", "andaman"], "not_places": [], "days": 5, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000360", "answer": "No package here fits within your budget."}
+{"id": "t000308", "json": {"deliver": ["list_trips", "cheapest"], "places": ["baku"], "not_places": ["mysore"], "days": 7, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000110", "json": {"deliver": ["list_trips", "cheapest"], "places": ["yerevan"], "not_places": [], "days": 14, "party": null, "budget_max": 120000, "tier": null}}
+{"id": "t000259", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000019", "answer": "The record for Kovalam Rendezvous 6N 7D does not list sightseeing, so I am unsure; please check with our team [p_5248]."}
+{"id": "t000370", "json": {"deliver": ["cheapest"], "places": ["zanzibar"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": 3}}
+{"id": "t000557", "json": {"deliver": ["list_trips"], "places": ["leh"], "not_places": ["cappadocia"], "days": 14, "party": {"adults": 1, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000470", "json": {"deliver": ["list_trips"], "places": ["mysore"], "not_places": [], "days": null, "party": null, "budget_max": 45000, "tier": null}}
+{"id": "t000454", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000395", "json": {"deliver": ["price"], "places": ["paris"], "not_places": [], "days": 5, "party": {"adults": 2, "children": 0}, "budget_max": 100000, "tier": null}}
+{"id": "t000468", "json": {"deliver": ["list_trips"], "places": ["konark"], "not_places": [], "days": null, "party": {"adults": 5, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000332", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000165", "answer": "The 3-star option of Classic Thekkady Odyssey costs ₹28,500 per adult [p_5355]."}
+{"id": "u000342", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000066", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 12, "party": {"adults": 2, "children": 3}, "budget_max": null, "tier": null}}
+{"id": "u000136", "answer": "The 4-star option of Classic Seychelles Panorama costs ₹3,71,500 per adult [p_5263]."}
+{"id": "t000422", "json": {"deliver": ["list_trips"], "places": ["rann of kutch", "almaty"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000032", "answer": "No package here matches the number of days you asked for. The closest is Munnar Odyssey 4N 5D, which is 5 days, shorter than you asked [p_5261]."}
+{"id": "u000380", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000205", "json": {"deliver": ["open_trip", "price"], "places": ["pahalgam"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000117", "answer": "Gulmarg Journey 11N 12D is 12 days and Ooty Sojourn 2N 3D is 3 days [p_5061][p_5115]."}
+{"id": "t000273", "json": {"deliver": ["list_trips"], "places": ["puri"], "not_places": [], "days": null, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "u000122", "answer": "The 3-star option of Darjeeling Panorama 3N 4D costs ₹18,500 per adult [p_5368]."}
+{"id": "t000452", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 5, "party": null, "budget_max": 250000, "tier": null}}
+{"id": "u000189", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000349", "json": {"deliver": ["open_trip", "price"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": 200000, "tier": null}}
+{"id": "t000385", "json": {"deliver": ["list_trips"], "places": ["bali"], "not_places": ["chi"], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000376", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000232", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000304", "answer": "No package here matches the number of days you asked for."}
+{"id": "u000267", "answer": "The record for Udaipur Odyssey 1N 2D does not list airport transfers, so I am unsure; please check with our team [p_5294]."}
+{"id": "u000085", "answer": "No package here fits within your budget. The cheapest is Ooty Sojourn 9N 10D at ₹25,500 per adult for the 3-star stay [p_5218]."}
+{"id": "u000263", "answer": "The 4-star option of Pahalgam Wanderlust 9N 10D costs ₹59,000 per adult [p_5392]."}
+{"id": "t000013", "json": {"deliver": ["list_trips", "cheapest"], "places": ["paris"], "not_places": ["goa", "santorini"], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": 80000, "tier": null}}
+{"id": "u000178", "answer": "The record for Coorg Sojourn does not list guide, so I am unsure; please check with our team [p_5091]."}
+{"id": "t000208", "json": {"deliver": ["price"], "places": ["bhutan"], "not_places": [], "days": null, "party": {"adults": 8, "children": 0}, "budget_max": 8000, "tier": 3}}
+{"id": "t000075", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000261", "json": {"deliver": ["list_trips", "cheapest"], "places": ["ooty"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000442", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000529", "json": {"deliver": ["list_trips"], "places": ["gokarna"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000154", "json": {"deliver": ["list_trips"], "places": ["kovalam"], "not_places": [], "days": 4, "party": {"adults": 6, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000142", "answer": "The cheapest option is Shillong Journey: the 3-star stay costs ₹10,500 per adult [p_5164]."}
+{"id": "t000347", "json": {"deliver": ["book"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": 150000, "tier": null}}
+{"id": "t000448", "json": {"deliver": ["list_trips"], "places": ["kovalam", "rann of kutch"], "not_places": [], "days": 9, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000171", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000393", "json": {"deliver": ["list_trips"], "places": ["chitkul"], "not_places": [], "days": 7, "party": null, "budget_max": 75000, "tier": null}}
+{"id": "u000166", "answer": "No package here matches the number of days you asked for. The closest is Sri Lanka Panorama 2N 3D, which is 3 days, shorter than you asked [p_5053]."}
+{"id": "t000359", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000238", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000382", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000237", "json": {"deliver": ["list_trips"], "places": ["gokarna", "rishikesh"], "not_places": [], "days": null, "party": {"adults": 4, "children": 2}, "budget_max": 80000, "tier": 5}}
+{"id": "t000549", "json": {"deliver": ["list_trips"], "places": ["seychelles"], "not_places": ["hampi", "dalhousie"], "days": 6, "party": null, "budget_max": 60000, "tier": 5}}
+{"id": "u000029", "answer": "The record for Hampi Odyssey 5N 6D does not list flights, so I am unsure; please check with our team [p_5044]."}
+{"id": "t000232", "json": {"deliver": ["open_trip", "price"], "places": [], "not_places": [], "days": 3, "party": {"adults": 2, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "u000105", "answer": "No package here matches the number of days you asked for. The closest is Alleppey Rendezvous 9N 10D, which is 10 days, longer than you asked [p_5375]."}
+{"id": "t000223", "json": {"deliver": ["list_trips", "cheapest"], "places": ["mauritius"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": 3}}
+{"id": "t000244", "json": {"deliver": ["price"], "places": ["mre", "tirupati"], "not_places": [], "days": 5, "party": {"adults": 4, "children": 0}, "budget_max": 75000, "tier": 5}}
+{"id": "t000168", "json": {"deliver": ["list_trips"], "places": ["kasauli"], "not_places": ["udaipur"], "days": null, "party": null, "budget_max": 20000, "tier": 4}}
+{"id": "t000469", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": null, "party": {"adults": 4, "children": 0}, "budget_max": 25000, "tier": null}}
+{"id": "t000185", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000301", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000154", "answer": "The record for Maldives Panorama 5N 6D does not list sightseeing, so I am unsure; please check with our team [p_5373]."}
+{"id": "t000534", "json": {"deliver": ["list_trips"], "places": ["munnar"], "not_places": [], "days": 7, "party": {"adults": 2, "children": 1}, "budget_max": 80000, "tier": null}}
+{"id": "t000216", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000165", "json": {"deliver": ["price"], "places": [], "not_places": [], "days": 10, "party": {"adults": 6, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000357", "json": {"deliver": ["open_trip"], "places": ["amsterdam"], "not_places": [], "days": null, "party": {"adults": 8, "children": 0}, "budget_max": 80000, "tier": null}}
+{"id": "t000473", "json": {"deliver": ["book"], "places": ["singapore"], "not_places": [], "days": 2, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000462", "json": {"deliver": ["price"], "places": ["a"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": 3}}
+{"id": "t000378", "json": {"deliver": ["list_trips"], "places": ["gulmarg"], "not_places": [], "days": 7, "party": null, "budget_max": null, "tier": 3}}
+{"id": "t000078", "json": {"deliver": ["compare"], "places": ["hanoi", "prague"], "not_places": [], "days": null, "party": {"adults": 3, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000334", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000451", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000282", "json": {"deliver": ["price"], "places": ["jaisalmer"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000299", "answer": "The 3-star option of Lonavala Rendezvous 6N 7D costs ₹17,500 per adult [p_5054]. Lonavala Rendezvous 6N 7D is 7 days and Alibaug Rendezvous 5N 6D is 6 days [p_5054][p_5287]."}
+{"id": "t000140", "json": {"deliver": ["open_trip"], "places": ["varkala"], "not_places": [], "days": 10, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000279", "json": {"deliver": ["list_trips"], "places": ["mauritius", "chitkul"], "not_places": [], "days": 7, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000278", "json": {"deliver": ["list_trips", "cheapest"], "places": ["maldives", "sri lanka"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000215", "json": {"deliver": ["compare"], "places": ["pokhara", "kasol"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000395", "answer": "The 4-star option of Varkala Odyssey costs ₹44,500 per adult [p_5134]."}
+{"id": "t000233", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000245", "json": {"deliver": ["compare"], "places": ["agra", "mauritius"], "not_places": [], "days": null, "party": {"adults": 8, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000206", "json": {"deliver": ["book"], "places": ["srinagar"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000269", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000005", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000205", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000226", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000057", "json": {"deliver": ["open_trip", "price"], "places": [], "not_places": [], "days": 3, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000270", "json": {"deliver": ["book"], "places": ["bodh gaya"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000256", "answer": "No package here fits within your budget."}
+{"id": "u000377", "answer": "The record for Nainital & Haridwar Rendezvous does not list guide, so I am unsure; please check with our team [p_5365]."}
+{"id": "t000435", "json": {"deliver": ["list_trips"], "places": ["vietnam", "wayanad"], "not_places": ["japan"], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000531", "json": {"deliver": ["list_trips"], "places": [], "not_places": ["dalhousie", "wayanad"], "days": null, "party": null, "budget_max": null, "tier": 4}}
+{"id": "u000059", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000120", "answer": "The 4-star option of Goa Sojourn costs ₹21,500 per adult [p_5051]."}
+{"id": "t000354", "json": {"deliver": ["list_trips"], "places": ["rome", "amsterdam"], "not_places": [], "days": 5, "party": {"adults": 5, "children": 0}, "budget_max": 30000, "tier": null}}
+{"id": "u000374", "answer": "The 4-star option of Bangkok Journey 1N 2D costs ₹33,000 per adult [p_5385]. Classic Bangkok Wanderlust is 4 days and Bangkok Journey 1N 2D is 2 days [p_5385][p_5149]."}
+{"id": "u000152", "answer": "The 4-star option of Dharamshala Panorama uses Hotel Coral Camp [p_5229]."}
+{"id": "t000174", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": 45000, "tier": null}}
+{"id": "t000547", "json": {"deliver": ["list_trips"], "places": ["gangtok"], "not_places": [], "days": 14, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": 5}}
+{"id": "t000533", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": 4, "party": null, "budget_max": null, "tier": 5}}
+{"id": "u000177", "answer": "The 3-star option of Jodhpur Sojourn 11N 12D costs ₹43,500 per adult [p_5280]."}
+{"id": "u000090", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000248", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": 18000, "tier": null}}
+{"id": "t000394", "json": {"deliver": ["list_trips"], "places": ["krabi", "krabi chopta"], "not_places": [], "days": null, "party": null, "budget_max": 25000, "tier": null}}
+{"id": "t000592", "json": {"deliver": ["book"], "places": ["hampi"], "not_places": [], "days": null, "party": {"adults": 1, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000127", "json": {"deliver": ["compare"], "places": ["rann of kutch", "krabi"], "not_places": [], "days": 10, "party": null, "budget_max": 50000, "tier": null}}
+{"id": "u000071", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000427", "json": {"deliver": ["list_trips"], "places": ["rishikesh"], "not_places": ["bali"], "days": null, "party": null, "budget_max": 18000, "tier": null}}
+{"id": "t000406", "json": {"deliver": ["price"], "places": ["andaman", "boracay", "kovalam"], "not_places": [], "days": 7, "party": {"adults": 2, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "t000182", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000116", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000136", "json": {"deliver": ["list_trips"], "places": ["hanoi"], "not_places": [], "days": null, "party": null, "budget_max": 8000, "tier": null}}
+{"id": "t000210", "json": {"deliver": ["list_trips"], "places": ["switzerland"], "not_places": [], "days": 5, "party": {"adults": 6, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "u000193", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000042", "json": {"deliver": ["list_trips"], "places": [], "not_places": [], "days": 7, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000424", "json": {"deliver": ["compare"], "places": ["goa", "thanks"], "not_places": [], "days": 7, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000358", "json": {"deliver": ["list_trips"], "places": ["pahalgam"], "not_places": ["bangkok", "abu dhabi"], "days": 10, "party": {"adults": 4, "children": 2}, "budget_max": null, "tier": null}}
+{"id": "t000336", "json": {"deliver": ["cheapest"], "places": ["gokarna"], "not_places": [], "days": 2, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000284", "answer": "No package here matches the number of days you asked for. The closest is Shimla Rendezvous 7N 8D, which is 8 days, longer than you asked [p_5089]."}
+{"id": "t000122", "json": {"deliver": ["cheapest"], "places": ["andaman"], "not_places": ["rann of kutch", "kodaikanal"], "days": 14, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000466", "json": {"deliver": ["list_trips"], "places": ["paris"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000006", "answer": "No package here fits within your budget."}
+{"id": "u000143", "answer": "No package here fits within your budget."}
+{"id": "u000296", "answer": "The 3-star option of Andaman Journey costs ₹70,500 per adult [p_5202]."}
+{"id": "t000375", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000133", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000118", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000237", "answer": "No package here matches the number of days you asked for. The closest is Jaisalmer Sojourn, which is 8 days, longer than you asked [p_5335]."}
+{"id": "t000353", "json": {"deliver": ["list_trips", "cheapest"], "places": ["krabi"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000086", "answer": "Alleppey Panorama 2N 3D is 3 days and Rome Rendezvous 5N 6D is 6 days [p_5256][p_5265]."}
+{"id": "t000086", "json": {"deliver": ["book"], "places": ["baku"], "not_places": ["ziro"], "days": 2, "party": {"adults": 4, "children": 0}, "budget_max": null, "tier": 5}}
+{"id": "t000584", "json": {"deliver": ["list_trips"], "places": ["mount abu"], "not_places": ["chitkul"], "days": null, "party": {"adults": 2, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "t000326", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000582", "json": {"deliver": ["list_trips", "cheapest"], "places": ["abu dhabi"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000411", "json": {"deliver": ["list_trips"], "places": ["thekkady"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000195", "answer": "The record for Varkala Journey 2N 3D does not list all meals, so I am unsure; please check with our team [p_5219]."}
+{"id": "t000384", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": 25000, "tier": null}}
+{"id": "t000227", "json": {"deliver": ["price"], "places": ["kanyakumari"], "not_places": [], "days": 3, "party": null, "budget_max": null, "tier": 4}}
+{"id": "u000124", "answer": "The 4-star option of Tokyo Rendezvous 9N 10D costs ₹5,40,500 per adult [p_5299]."}
+{"id": "u000236", "answer": "The 3-star option of Hampi Odyssey 5N 6D costs ₹17,000 per adult [p_5044]."}
+{"id": "u000188", "answer": "Yes, Darjeeling Panorama 3N 4D is a 4-day trip [p_5368]."}
+{"id": "t000544", "json": {"deliver": ["list_trips"], "places": ["mahabaleshwar"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000217", "json": {"deliver": ["complaint"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000496", "json": {"deliver": ["list_trips", "cheapest"], "places": ["spiti", "pattaya"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "u000169", "answer": "The record for Classic Switzerland Rendezvous does not list breakfast, so I am unsure; please check with our team [p_5140]."}
+{"id": "u000100", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000368", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "t000573", "json": {"deliver": ["list_trips"], "places": ["seychelles"], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000173", "json": {"deliver": ["price"], "places": [], "not_places": [], "days": null, "party": {"adults": 3, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "t000191", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000056", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000041", "json": {"deliver": ["price"], "places": ["lansdowne"], "not_places": [], "days": null, "party": {"adults": 3, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "t000545", "json": {"deliver": ["question"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000432", "json": {"deliver": ["smalltalk"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000085", "json": {"deliver": ["cheapest"], "places": ["barcelona"], "not_places": [], "days": null, "party": {"adults": 4, "children": 1}, "budget_max": null, "tier": null}}
+{"id": "u000353", "answer": "No package here fits within your budget."}
+{"id": "t000198", "json": {"deliver": ["list_trips"], "places": ["orchha", "pax"], "not_places": [], "days": 3, "party": {"adults": 3, "children": 0}, "budget_max": null, "tier": null}}
+{"id": "u000035", "answer": "The 4-star option of Gangtok Panorama 4N 5D costs ₹30,000 per adult [p_5131]."}
+{"id": "t000225", "json": {"deliver": ["list_trips"], "places": ["abuot"], "not_places": ["gulmarg"], "days": 4, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000335", "json": {"deliver": ["open_trip"], "places": [], "not_places": [], "days": null, "party": null, "budget_max": null, "tier": null}}
+{"id": "t000371", "json": {"deliver": ["compare"], "places": ["siem reap", "tokyo"], "not_places": [], "days": null, "party": {"adults": 2, "children": 0}, "budget_max": 150000, "tier": null}}
+{"id": "u000226", "answer": "The cheapest option is Dalhousie & Spiti Odyssey: the 3-star stay costs ₹12,500 per adult [p_5245]."}
+{"id": "u000339", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000008", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000022", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
+{"id": "u000127", "answer": "I am unsure: these package records do not support an answer. Please check with our team."}
