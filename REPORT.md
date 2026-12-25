@@ -245,8 +245,15 @@ falling at the end, so a full epoch would probably help further.
 * **Job A:** confidence is the mean probability of the tokens the model *chose* in free segments.
 * **Job B:** confidence is the mean token probability of the answer.
 * ECE uses 10 bins (`slm/eval/evaluate.py`).
-* The Job B unsure threshold is the lowest value that keeps answered precision ≥ 90% on **dev**.
-  It is saved in `calibration.json` and used unchanged on test.
+* **Job B "unsure" threshold: answer only when the model is more likely right than wrong.** On **dev**, the answers
+  the checker kept are sorted by confidence and cut into bands of 25. The threshold is the lower edge of the lowest
+  band whose precision is ≥ 50%, with every band above it ≥ 50% too. It is saved in `calibration.json` (with the
+  bands) and used unchanged on test.
+* **Why not a 90% precision target?** I tried it first. Dev precision of kept answers rises only from 48% in the
+  lowest-confidence band to 86% in the highest, so 90% needed a threshold of 0.9915. The model would then have
+  answered **1.5%** of questions and said "unsure" to the rest. With the 50% rule: threshold 0.929, **52%** of dev
+  questions answered, **72.5%** of those right. The remaining errors are mostly not invented facts (the checker
+  removes those) but incomplete answers or the wrong package for "cheapest" or a day count.
 
 ### Results (test, 95% intervals: Wilson for rates, bootstrap for ratios)
 
