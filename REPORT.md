@@ -249,11 +249,13 @@ falling at the end, so a full epoch would probably help further.
   the checker kept are sorted by confidence and cut into bands of 25. The threshold is the lower edge of the lowest
   band whose precision is ≥ 50%, with every band above it ≥ 50% too. It is saved in `calibration.json` (with the
   bands) and used unchanged on test.
-* **Why not a 90% precision target?** I tried it first. Dev precision of kept answers rises only from 48% in the
-  lowest-confidence band to 86% in the highest, so 90% needed a threshold of 0.9915. The model would then have
-  answered **1.5%** of questions and said "unsure" to the rest. With the 50% rule: threshold 0.929, **52%** of dev
-  questions answered, **72.5%** of those right. The remaining errors are mostly not invented facts (the checker
-  removes those) but incomplete answers or the wrong package for "cheapest" or a day count.
+* **Why not a 90% precision target?** I tried it first. Dev precision of kept answers rises only from 56–60% in
+  the lowest-confidence bands to 87% in the highest, so 90% needed a threshold of 0.9959. The model would then
+  have answered **0.9%** of questions and said "unsure" to the rest. With the 50% rule (final model, with name
+  copying): threshold **0.897**, **61%** of dev questions answered, **69%** of those right; every band of 25 kept
+  answers is right at least 56% of the time (`docs/results/calibration.json`). The remaining errors are mostly
+  not invented facts (the checker removes those) but the wrong package for "cheapest" or an answer that misses
+  part of the gold.
 
 ### Results (test, 95% intervals: Wilson for rates, bootstrap for ratios)
 
@@ -471,6 +473,12 @@ These are real problems found while building and testing.
     training. Gold places are in the message verbatim 84% of the time, and the rest are typos. So the
     decoder now picks places only from the customer's words (`slm/infer/places.py`). On 120 dev messages:
     all-fields-exact 79.2% → 85.0%, places 90.8% → 95.0%, not_places 95.8% → 97.5%.
+    The full test run then showed the copy step offered too much: spans like "havelock and", "thekkady skip",
+    "kam" (from "kam se kam") and "dallhousie" next to the known "dalhousie" (`finetuned_worst.md` #6). The
+    candidates now skip chat words (the training generator's template words plus a hand list), spans that
+    begin or end with one, run-ons past a known place, and typos of a matched place: 26 → 4 candidates per
+    message, with no gold place lost on test, dev or 3,751 train messages. The test numbers above are from the
+    re-run of the 600 Job A lines with this fix.
 15. **Right fact, wrong citation; and a loose number check.** On dev, 70% of Job B answers came out
     "unsure". Reading them showed that the model usually wrote the right sentence but copied a wrong
     4-digit record id, so the checker (correctly) deleted it. Trying a fix showed a second problem: the
