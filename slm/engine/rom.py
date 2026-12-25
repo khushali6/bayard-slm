@@ -67,7 +67,7 @@ class RomHeader:
 
 
 class RomStore:
-    def __init__(self, root: str | Path, model_id: str):
+    def __init__(self, root: str | Path, model_id: str, max_queue: int = 0):
         self.root = Path(root)
         self.blocks_dir = self.root / "blocks"
         self.blocks_dir.mkdir(parents=True, exist_ok=True)
@@ -78,7 +78,9 @@ class RomStore:
         self.reads = 0
         self.write_seconds = 0.0
         self.max_queue = 0
-        self.q: queue.Queue = queue.Queue()
+        # max_queue > 0: a full queue makes write_async wait for the disk instead of holding more blocks in
+        # memory (the completion callback must not take the caller's lock; the engine's only posts)
+        self.q: queue.Queue = queue.Queue(maxsize=max_queue)
         self._stop = False
         self.worker = threading.Thread(target=self._run, daemon=True, name="rom-writer")
         self.worker.start()
@@ -90,7 +92,8 @@ class RomStore:
 
     # ------------------------------------------------------------------ write (background)
     def write_async(self, header: RomHeader, tensor: torch.Tensor, on_done=None) -> None:
-        self.q.put((header, tensor.detach().cpu().clone(), on_done))
+        # the caller hands over a private CPU copy (the block's RAM copy, which it no longer uses): no clone
+        self.q.put((header, tensor.detach().cpu(), on_done))
         self.max_queue = max(self.max_queue, self.q.qsize())
 
     def _run(self):

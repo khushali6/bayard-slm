@@ -66,10 +66,12 @@ def test_same_answers_with_and_without_swapping(model, tmp_path):
 
 
 def test_tiers_are_actually_used_and_caps_hold(model, tmp_path):
-    eng = make(model, tmp_path, fast_blocks=20, ram_blocks=8, rom_blocks=1 << 20)
+    eng = make(model, tmp_path, fast_blocks=20, ram_blocks=8, rom_blocks=1 << 20, rom_write_queue=2)
     drive(eng)
     eng.flush()
     r = eng.report()
+    assert 0 < r["rom_max_write_queue"] <= 2  # blocks waiting for the disk are capped too (memory stays bounded)
+    assert all(b.pending is None for ch in eng.chats.values() for b in ch.blocks if b.rom_version == b.version)
     for k in ("fast->ram", "ram->rom", "rom->fast", "ram->fast"):
         assert r["moves"].get(k, 0) > 0, r["moves"]
     u = eng.usage()

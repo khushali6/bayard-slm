@@ -10,6 +10,9 @@
 #   M=artifacts/final T=data/jobs/test.jsonl OUT=/tmp/engine bash scripts/engine_local.sh
 # Safe to run again: a setup whose summary.json exists is skipped.
 set -euo pipefail
+# glibc: give freed block copies (0.7-1.4 MB each, thousands per minute) back to the OS instead of keeping
+# fragmented arenas, so the process size stays at model + capped pools
+export MALLOC_MMAP_THRESHOLD_=131072 MALLOC_ARENA_MAX=2
 M=${M:?model dir}; T=${T:?test.jsonl}; OUT=${OUT:?scratch dir}; CH=${CHATS:-300}; MN=${MAX_NEW:-8}
 DTYPE=${DTYPE:-bfloat16}; CC=${CRASH_CHATS:-100}
 mkdir -p docs/results "$OUT"

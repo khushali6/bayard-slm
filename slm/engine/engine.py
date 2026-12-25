@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import threading
 import time
-from collections import Counter
+from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
@@ -46,6 +46,7 @@ class EngineConfig:
     keep_cache: bool = True            # False = setup A: nothing is kept between messages
     crossover_tokens: int | None = None  # recompute instead of reading ROM for chats shorter than this
     prefetch_threads: int = 1
+    rom_write_queue: int = 64          # blocks waiting for the disk at most (then the engine waits): bounds memory
 
 
 class Block:
@@ -121,7 +122,10 @@ class Engine:
         self.stats = Stats()
         self.log = log or (lambda *a: None)
         self.model_id = model_fingerprint(model)
-        self.rom = RomStore(cfg.rom_dir, self.model_id) if cfg.rom_blocks > 0 else None
+        self.rom = RomStore(cfg.rom_dir, self.model_id, max_queue=cfg.rom_write_queue) if cfg.rom_blocks > 0 else None
+        # finished ROM writes, posted by the writer thread and applied under self.lock by the engine
+        # (the writer never takes the lock, so a full write queue can block the engine without deadlock)
+        self._rom_done: deque = deque()
         self.prefetcher = ThreadPoolExecutor(cfg.prefetch_threads) if self.rom else None
         self._init_shared(system_tokens)
         if self.rom:
@@ -261,23 +265,30 @@ class Engine:
         header = RomHeader(self.model_id, b.chat, b.index, list(b.tokens), b.chain, self.cfg.dtype, list(t.shape))
         self.rom_files.add((b.chat, b.index))
 
-        def done(ok: bool, b=b, ver=ver):
-            with self.lock:
-                if b.version != ver:
-                    return  # block changed meanwhile: the file is stale and will be rewritten if needed
-                b.pending = None
-                if ok:
-                    b.rom_version = ver
-                else:
-                    self.rom_files.discard((b.chat, b.index))
-                    if b.tier == ROM:
-                        b.tier = NONE  # recomputed if the chat comes back
+        def done(ok: bool, b=b, ver=ver):  # runs in the writer thread: only posts
+            self._rom_done.append((b, ver, ok))
 
-        self.rom.write_async(header, t, done)
+        self.rom.write_async(header, t, done)  # waits for the disk if the write queue is full
+        self._apply_rom_done()
+
+    def _apply_rom_done(self):
+        """Apply finished ROM writes (caller holds self.lock)."""
+        while self._rom_done:
+            b, ver, ok = self._rom_done.popleft()
+            if b.version != ver:
+                continue  # block changed meanwhile: the file is stale and will be rewritten if needed
+            b.pending = None
+            if ok:
+                b.rom_version = ver
+            else:
+                self.rom_files.discard((b.chat, b.index))
+                if b.tier == ROM:
+                    b.tier = NONE  # recomputed if the chat comes back
 
     def _enforce_rom(self):
         if self.rom is None:
             return
+        self._apply_rom_done()
         while len(self.rom_files) > self.cfg.rom_blocks:
             cands = [b for ch in self.chats.values() for b in ch.blocks
                      if (b.chat, b.index) in self.rom_files and b.pending is None and not ch.active]
@@ -386,6 +397,7 @@ class Engine:
         """Start a message: reuse the cached prefix of ``prompt`` and bring it into fast memory."""
         with self.lock:
             assert prompt[:len(self.sys_tokens)] == self.sys_tokens, "prompt must start with the system prompt"
+            self._apply_rom_done()
             self.clock += 1
             chat = self.chats.get(chat_id) or self._new_chat(chat_id)
             chat.active = True
@@ -477,6 +489,7 @@ class Engine:
 
     def _prefetch(self, chat_id: str):
         with self.lock:
+            self._apply_rom_done()
             chat = self.chats.get(chat_id)
             if chat is None or chat.active:
                 return 0
@@ -500,6 +513,8 @@ class Engine:
     def flush(self):
         if self.rom:
             self.rom.flush()
+            with self.lock:
+                self._apply_rom_done()
 
     def shutdown(self):
         if self.rom:
