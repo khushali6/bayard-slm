@@ -10,10 +10,7 @@ It runs on **our own inference engine**. Its KV cache lives in blocks of 16 toke
 themselves between fast memory (GPU), RAM and ROM (SSD). ROM blocks are checksummed and stamped
 with the model's id, and survive a `kill -9`.
 
-> **Status: fill before submitting.** Code, tests and CPU measurements are done. The GPU numbers
-> (training, Part 3 accuracy, Part 5 load test on the 1B model) come from `scripts/pipeline.sh`
-> and land in `docs/results/` and `docs/figures/`. REPORT.md links to those files.
-> Nothing in this repo is a typed-in number.
+Every number in REPORT.md is read from a file the code wrote: `docs/results/`, `docs/figures/`.
 
 ## Setup and run (5 commands)
 
@@ -22,10 +19,11 @@ git clone https://github.com/khushali6/bayard-slm && cd bayard-slm
 pip install -r requirements.txt
 python scripts/download_model.py                     # weights + tokenizer -> artifacts/final (needs internet once)
 python -m slm run --input hidden.jsonl --out preds.jsonl   # offline from here on
-pytest                                               # 22 tests, CPU, offline, ~15 s
+pytest                                               # 24 tests, CPU, offline, under 1 min
 ```
 
-* **Model weights and tokenizer:** `<FILL: https://huggingface.co/<you>/bayard-slm-1b>` (also printed by `scripts/download_model.py`)
+* **Model weights and tokenizer:** https://huggingface.co/khushali678/bayard-slm-1b (public; `base/` holds the
+  pre-trained model before fine-tuning). `scripts/download_model.py` fetches the fine-tuned one.
 * **Demo video:** `<FILL: link>`
 * `python -m slm run` uses a GPU if there is one (fp16/bf16), otherwise the CPU (fp32). The 1,000-line
   hidden set needs roughly `<FILL from your eval run>` minutes on one T4.
@@ -35,9 +33,9 @@ pytest                                               # 22 tests, CPU, offline, ~
 | what | hardware | hours | source |
 |---|---|---|---|
 | data download, cleaning, tokenizer, packing | Kaggle CPU notebook (4 vCPU, 30 GB RAM) | 1.0 (760.8M tokens packed) | notebook log |
-| 3 small models (sweep) | Kaggle 2× T4 16 GB | `<FILL>` | `runs/sweep/*/log.jsonl` |
-| 1B pre-training | Kaggle 2× T4 16 GB, FSDP, fp16 | `<FILL>` (tokens: `<FILL>`) | `docs/figures/training_summary.json` |
-| fine-tuning | Kaggle 2× T4 | `<FILL>` | same |
+| 3 small models (sweep) | Kaggle 2× T4 16 GB | 1.5 | `docs/results/sweep/sweep_kaggle.log` |
+| 1B pre-training | Kaggle 2× T4 16 GB, FSDP, fp16 | 7.1 (tokens: 79.95M) | `docs/figures/training_summary.json` |
+| fine-tuning | Kaggle 2× T4 | 1.4 (0.4 epoch, 796 steps) | same |
 | evaluation, engine load tests | Kaggle 1× T4 | `<FILL>` | `docs/results/` |
 | code, tests, CPU engine experiments | 4-core cloud CPU, no GPU | — | — |
 

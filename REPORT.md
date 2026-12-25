@@ -162,7 +162,7 @@ validation losses and writes:
 ![sweep](docs/figures/sweep_loss_vs_compute.png)
 
 The fit predicts the 1B loss at the token count we can afford. That prediction is checked against
-the real run below. `<RESULT>`
+the real run below: at 80M tokens (5.2e17 FLOPs) the fit predicts **3.74**; the 1B run reached **3.87**.
 
 ### The 1B run (`slm/train/trainer.py`)
 
@@ -189,7 +189,24 @@ therefore heavily under-trained as a general language model. That is acceptable 
 * fine-tuning carries most of the task skill;
 * the JSON grammar and the answer checker enforce the five rules in code, whatever the model's quality.
 
-`<RESULT: docs/figures/pretrain_loss.png, docs/figures/training_summary.json: tokens, hours, final val loss vs sweep prediction>`
+### What the 1B run did (`docs/results/pretrain.md`)
+
+| | value |
+|---|---|
+| tokens | **79.95M** (1,220 steps × 65,536) |
+| hardware and time | Kaggle 2× T4, **7.14 h** of training in one 7.3 h session |
+| speed | ~3,190 tok/s (FSDP2, fp16, micro-batch 1, no checkpointing) |
+| skipped steps | 0 (loss scale 32k → 131k) |
+| held-out validation loss | 5.69 (step 200) → 4.45 (600) → 3.88 (1200) → **3.873** (1220) |
+| **held-out perplexity** | **48.1** |
+| sweep prediction | 3.74, so the real loss is 3.5% above it |
+
+![pre-training loss](docs/figures/pretrain_loss.png)
+
+The prediction is close for a fit over less than one decade of compute, extrapolated 17×. The remaining gap is
+expected: the 1B model saw 0.075 tokens per parameter, far from the ~20 that is compute-optimal, and the small
+models were trained at 1,024 context, the 1B at 2,048. Greedy samples are English but repetitive ("Kerala is a
+state in southern India. Tourists visit its backwaters and rivers. References External links…").
 
 ---
 
@@ -200,7 +217,18 @@ therefore heavily under-trained as a general language model. That is acceptable 
 Loss is computed on answer tokens only. Multi-turn examples are packed so that earlier turns are
 context. About 30% of the Job B training prompts keep a draft record, and the gold answer ignores it,
 so the model also learns the rule (the code-level filter still applies at inference).
-Settings: lr 5e-5, 1 epoch.
+
+| | value (`docs/results/sft/`, `docs/figures/sft_loss.png`) |
+|---|---|
+| data | 63,707 training items: the 55,484 Job A/B lines left after the leak check, plus multi-turn chats built from 2–3 of them |
+| run | **0.4 epoch, 796 steps**: what fitted the GPU quota left; lr 5e-5, 50 warmup steps, cosine |
+| batch | micro-batch 4 × accumulation 4 × 2 GPUs, length-grouped (99.7% real tokens, not padding) |
+| hardware and time | Kaggle 2× T4, activation checkpointing, **1.44 h** |
+| dev loss (answer tokens) | 0.141 (step 200) → 0.058 (400) → 0.039 (600) → **0.031** (796) |
+
+Length grouping (`SFTData._order`) sorts examples by length inside random windows of 2,048 and shuffles the
+batches. Without it, padding was 42% of the tokens (27.4M processed for 15.9M real). The dev loss was still
+falling at the end, so a full epoch would probably help further.
 
 ### How each rule is guaranteed
 

@@ -7,5 +7,14 @@
   "hours": 7.1423,
   "device": "Tesla T4",
   "world": 2
+ },
+ "sft": {
+  "final_train_loss": 0.04244,
+  "final_val_loss": 0.0306,
+  "final_val_ppl": 1.03,
+  "tokens": 1673428,
+  "hours": 1.4439,
+  "device": "Tesla T4",
+  "world": 2
  }
 }
