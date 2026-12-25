@@ -218,33 +218,48 @@ def worst_failures(preds: dict, gold: list[dict], n: int = 10) -> str:
     return "\n".join(out) + "\n"
 
 
-def calibrate(preds: dict, gold: list[dict], target_precision: float = 0.9, min_coverage: float = 0.2) -> dict:
+def calibrate(preds: dict, gold: list[dict], min_band_precision: float = 0.5, band: int = 25,
+              report_target: float = 0.9) -> dict:
     """Pick the Job B confidence below which we answer "unsure" (on the dev set).
 
-    The lowest threshold whose answered precision reaches the target. If no threshold reaches it, the
-    model must not go silent on every question (citations could then not even be measured): take the
-    threshold with the best precision that still answers at least `min_coverage` of the questions, and
-    say so in the file (`target_reached: false`)."""
-    Bx = [g for g in gold if g["job"] == "B"]
-    pts = sorted(((preds[g["id"]].get("conf", 0.0), b_correct(preds[g["id"]].get("answer", ""), g))
-                  for g in Bx if g["id"] in preds))
-    n = len(pts)
-    cands = []  # (threshold, precision of answered, coverage)
-    for i in range(n):
-        if i and pts[i][0] == pts[i - 1][0]:
-            continue
+    Rule: answer only when the model is more likely right than wrong. The answers the checker kept are sorted by
+    confidence and cut into bands of ``band`` answers; the threshold is the lower edge of the lowest band whose
+    precision is >= ``min_band_precision`` while every band above it is too. Answers the checker already turned
+    into "unsure" are not affected by the threshold and are left out.
+
+    The file also records what a fixed precision target (``report_target``, e.g. 90% of answered questions
+    right) would have cost in coverage, so that the choice can be judged."""
+    Bx = [g for g in gold if g["job"] == "B" and g["id"] in preds]
+    kept = sorted((preds[g["id"]].get("conf", 0.0), bool(b_correct(preds[g["id"]].get("answer", ""), g)))
+                  for g in Bx if "unsure" not in preds[g["id"]].get("answer", "").lower())
+    n = len(kept)
+    bands = [kept[i:i + band] for i in range(0, n, band)]
+    if len(bands) > 1 and len(bands[-1]) < band // 2:  # fold a small last band into the one before
+        bands[-2] += bands.pop()
+    prec = [sum(c for _, c in b) / len(b) for b in bands]
+    start = len(bands)
+    for i in range(len(bands) - 1, -1, -1):
+        if prec[i] < min_band_precision:
+            break
+        start = i
+    thr = bands[start][0][0] if start < len(bands) else 1.01
+    answered = [c for conf, c in kept if conf >= thr]
+    # what a fixed precision target would have cost
+    pts = sorted((preds[g["id"]].get("conf", 0.0), bool(b_correct(preds[g["id"]].get("answer", ""), g))) for g in Bx)
+    t_thr, t_cov = None, 0.0
+    for i in range(len(pts)):
         above = pts[i:]
-        cands.append((pts[i][0], sum(c for _, c in above) / len(above), len(above) / n))
-    hit = [c for c in cands if c[1] >= target_precision]
-    if hit:
-        thr, prec, cov = hit[0]
-        reached = True
-    else:
-        ok = [c for c in cands if c[2] >= min_coverage] or cands[:1]
-        thr, prec, cov = max(ok, key=lambda c: (c[1], c[2])) if ok else (0.0, float("nan"), 0.0)
-        reached = False
-    return {"job_b_unsure_below": thr, "target_precision": target_precision, "target_reached": reached,
-            "dev_precision_answered": prec, "dev_coverage": cov, "min_coverage": min_coverage, "n_dev_B": len(Bx)}
+        if sum(c for _, c in above) / len(above) >= report_target:
+            t_thr, t_cov = pts[i][0], len(above) / len(pts)
+            break
+    return {"job_b_unsure_below": thr, "rule": f"lowest band of {band} kept answers with precision >= "
+            f"{min_band_precision}, all bands above too", "n_dev_B": len(Bx), "n_kept_by_checker": n,
+            "bands": [{"conf_from": b[0][0], "conf_to": b[-1][0], "n": len(b), "precision": round(p, 3)}
+                      for b, p in zip(bands, prec)],
+            "dev_precision_answered": sum(answered) / max(1, len(answered)),
+            "dev_coverage": len(answered) / max(1, len(Bx)),
+            f"threshold_for_{int(report_target * 100)}pct_precision": t_thr,
+            f"coverage_at_{int(report_target * 100)}pct_precision": t_cov}
 
 
 def main(argv=None):

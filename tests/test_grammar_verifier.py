@@ -92,19 +92,19 @@ def test_all_gold_answers_pass_the_verifier(jobs):
                 assert enforce(e["gold_answer"], e["records"])[0] == e["gold_answer"], e["gold_answer"]
 
 
-def test_calibration_threshold_and_fallback(monkeypatch):
+def test_calibration_answers_only_when_more_likely_right_than_wrong(monkeypatch):
     import slm.eval.evaluate as ev
 
-    gold = [{"id": f"b{i}", "job": "B"} for i in range(10)]
-    # confidence i/10; answers with conf >= 0.5 are right
-    preds = {f"b{i}": {"conf": i / 10, "answer": "ok" if i >= 5 else "bad"} for i in range(10)}
+    gold = [{"id": f"b{i}", "job": "B"} for i in range(40)]
+    # confidence i/40; low-confidence answers are mostly wrong, high-confidence ones mostly right
+    preds = {f"b{i}": {"conf": i / 40, "answer": "ok" if (i >= 20 or i % 4 == 0) else "bad"} for i in range(40)}
     monkeypatch.setattr(ev, "b_correct", lambda ans, g: ans == "ok")
-    c = ev.calibrate(preds, gold, target_precision=0.9)
-    assert c["target_reached"] and abs(c["job_b_unsure_below"] - 0.5) < 1e-9
-    # nothing reaches 90%: never go fully silent, keep >= 20% of questions answered
-    preds = {f"b{i}": {"conf": i / 10, "answer": "bad" if i % 2 else "ok"} for i in range(10)}  # best answered precision 0.6
-    c = ev.calibrate(preds, gold, target_precision=0.9)
-    assert not c["target_reached"] and c["dev_coverage"] >= 0.2 and c["job_b_unsure_below"] <= 1.0
+    c = ev.calibrate(preds, gold, band=10)
+    assert abs(c["job_b_unsure_below"] - 0.5) < 1e-9   # bands 0-9, 10-19 are 30% right; 20-29, 30-39 100%
+    assert c["dev_coverage"] == 0.5 and c["dev_precision_answered"] == 1.0
+    # answers the checker already made "unsure" do not move the threshold
+    preds["b39"]["answer"] = "I am unsure: ..."
+    assert ev.calibrate(preds, gold, band=10)["n_kept_by_checker"] == 39
 
 
 def test_place_candidates_copy_or_close_known_name():
