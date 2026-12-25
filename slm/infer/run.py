@@ -24,9 +24,11 @@ from .verifier import UNSURE
 DEFAULT_MODEL_DIR = os.environ.get("SLM_MODEL_DIR", "artifacts/final")
 
 
-def build(model_dir: str, device: str = "auto", rom_dir: str | None = None, fast_blocks: int = 4096,
+def build(model_dir: str, device: str = "auto", rom_dir: str | None = None, fast_blocks: int | None = None,
           ram_blocks: int = 8192, keep_cache: bool = False):
     dev, dtype = pick_device(device)
+    if fast_blocks is None:  # one example at a time: a few chats' worth of blocks is enough (2048 tokens = 128)
+        fast_blocks = 4096 if str(dev).startswith("cuda") else 512
     model = load_model(model_dir, dev, dtype)
     tok = Tok(Path(model_dir) / "tokenizer.json")
     tmp = rom_dir or tempfile.mkdtemp(prefix="slm_rom_")
