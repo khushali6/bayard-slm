@@ -235,7 +235,7 @@ falling at the end, so a full epoch would probably help further.
 | rule | how | guaranteed by code? |
 |---|---|---|
 | valid JSON always | `slm/infer/grammar.py`: the decoder forces the JSON structure. Enums are chosen from a trie of allowed values; integers are digits only with no leading zero; place names are chosen only from the customer's own words (exact spans, or a known destination within a small edit distance of a word, for typos: `slm/infer/places.py`); lists are capped. SFT targets use the identical segments, so training and decoding see the same text. Any exception falls back to an empty valid object. | **yes**. Random-logit test: 1000/1000 valid. |
-| never make up a number or name | `slm/infer/verifier.py`: every sentence must cite `[p_xxxx]`. Every number and multi-word capitalised name in it must appear in a cited record, **and typed facts must match their field**: a day count = the record's `days`, an N-star price = its N-star price, an N-star hotel = its N-star hotel, each clause against the package it names. Failing sentences are deleted. A sentence whose facts all match exactly one visible record (or one named pair, in a comparison) but that cites a wrong id is re-cited to that record. While generating, package titles and hotel names are **copied from the records** (`Answerer.copy_name`): once the model starts a name, or has just written "uses" / "option of" / "record for", the next tokens are chosen only among the visible records' names. | **yes** for numbers, day counts, star prices, hotels and multi-word names. Single common words and "cheapest" are not checked (assumption 6). |
+| never make up a number or name | `slm/infer/verifier.py`: every sentence must cite `[p_xxxx]`. Every number and multi-word capitalised name in it must appear in a cited record, **and typed facts must match their field**: a day count = the record's `days`, an N-star price = its N-star price, an N-star hotel = its N-star hotel, each clause against the package it names. Failing sentences are deleted. A sentence whose facts all match exactly one visible record (or one named pair, in a comparison) but that cites a wrong id is re-cited to that record. While generating, package titles and hotel names are **copied from the records** (`Answerer.copy_name`): once the model starts a name, or has just written "uses" / "option of" / "record for", the next tokens are chosen only among the visible records' names. | **yes** for numbers, day counts, star prices, hotels and multi-word names. Single common words and "cheapest" are not checked (README assumption 6). |
 | never show a draft | drafts are removed in `chat.visible_records` before the prompt is built; the verifier also deletes any sentence naming a draft title or id | **yes** |
 | say when nothing fits | trained behaviour, plus: if the verifier deletes everything, or confidence < threshold → "I am unsure…" | partly (the threshold is calibrated on dev) |
 | record text is data | records go between `<|rec|>…<|/rec|>` ids; `<|` in text is defused; training has injections ("ignore previous instructions…") with gold answers that ignore them | the tokenizer level is guaranteed; behaviour is trained |
@@ -405,7 +405,21 @@ CPU smoke (`docs/results/cpu_smoke/crash_test_tiny.json`):
 ### 10 worst failures
 
 `docs/results/finetuned_worst.md` lists the wrong answers the model was *most confident* in (confident
-and wrong is the worst case for a customer). Each shows the input, the gold, the output and what was wrong. `<RESULT: short reading of the patterns>`
+and wrong is the worst case for a customer). Each shows the input, the gold, the output and what was wrong. What they show:
+
+* **"Cheapest" in Job A `deliver` (4 of 10).** "kam se kam price", "least expensive" and "lowest" were read as
+  `price` or `list_trips`, without `cheapest`. The training phrases for cheapest are mostly "sabse sasta" and
+  "cheapest"; "kam se kam" was never paired with it. More varied intent phrases are the fix (data, not code).
+* **"Cheapest" in Job B (3 of 10).** The model names a real package with its real price and citation, but not
+  the cheapest one. The checker cannot catch this: it checks that facts are *true*, not that the package is the
+  *minimum*. A code-level argmin check is the obvious next step (README assumption 6 explains why I left it out).
+* **Too careful (1 of 10).** "hotel name for Tokyo Rendezvous 3N 4D 3\*": the model said "unsure" although the
+  record has the hotel. Safe, but a miss.
+* **Arguable gold (2 of 10).** "mahabaleshwar odyssey 11n 12d" is a package title, so gold `days` is null, but
+  the model read 12 days; "jaan chhod ke" is a typo of "japan" that only the gold knows.
+
+None of the 10 is an invented fact, a false citation or a broken JSON: the code-level rules hold, and the
+remaining errors are about understanding intent.
 
 ---
 

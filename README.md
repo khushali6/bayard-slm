@@ -60,7 +60,9 @@ REPORT.md (Part 2) explains the choice and what the sweep predicts from it.
    records, and the answer checker also deletes any sentence naming a draft.
 6. **Numbers in Job B:** a sentence is kept only if every number and every multi-word name in it appears in
    a record it cites. We avoid restating the customer's own numbers ("the days you asked for") so this
-   strict rule never deletes a correct sentence.
+   strict rule never deletes a correct sentence. Whether a package is really the *cheapest* is not checked:
+   a strict minimum-price check also flagged 8 dev and 27 test gold answers (which records and which star
+   count as "cheapest" varies), so it would have deleted correct answers.
 7. "unsure": Job B answers "I am unsure…" when the checker removes everything, or when the model's
    confidence is below a threshold chosen on the dev set (`calibration.json`).
 8. The engine treats the client's transcript as the source of truth: each message sends the full
