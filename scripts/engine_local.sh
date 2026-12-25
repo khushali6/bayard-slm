@@ -6,6 +6,7 @@
 # * Load tests (ours / A / B, 300 chats): bf16 (DTYPE). In fp32 the 1B model (4.2 GB) plus fast + RAM pools
 #   at 10% + 25% of need (1.44 MB blocks) do not fit in 16 GB of RAM; bf16 halves both and is fast on CPUs
 #   with AMX.
+#   On a CPU without bf16 hardware, DTYPE=float32 MAX_TOKENS=1024 (each chat capped at 1,024 tokens) fits too.
 # * Crash test: fp32 (exact: "same answers after kill -9" is checked token by token), CRASH_CHATS chats.
 #   M=artifacts/final T=data/jobs/test.jsonl OUT=/tmp/engine bash scripts/engine_local.sh
 # Safe to run again: a setup whose summary.json exists is skipped.
@@ -14,14 +15,14 @@ set -euo pipefail
 # fragmented arenas, so the process size stays at model + capped pools
 export MALLOC_MMAP_THRESHOLD_=131072 MALLOC_ARENA_MAX=2
 M=${M:?model dir}; T=${T:?test.jsonl}; OUT=${OUT:?scratch dir}; CH=${CHATS:-300}; MN=${MAX_NEW:-8}
-DTYPE=${DTYPE:-bfloat16}; CC=${CRASH_CHATS:-100}
+DTYPE=${DTYPE:-bfloat16}; CC=${CRASH_CHATS:-100}; MT=${MAX_TOKENS:-2048}
 mkdir -p docs/results "$OUT"
 COMMON=(--model-dir "$M" --test "$T" --device cpu --max-new "$MN" --short-replies --crossover docs/results/crossover.json)
 [ -f docs/results/crossover.json ] || python -m slm crossover --model-dir "$M" --device cpu --reps 3 --out docs/results/crossover.json
 for S in ours A B; do
   if [ ! -f "$OUT/load/$S/summary.json" ]; then
     rm -rf "$OUT/load/$S"
-    python -m slm loadtest "${COMMON[@]}" --chats "$CH" --dtype "$DTYPE" --setup $S --out "$OUT/load/$S" --print-every 100
+    python -m slm loadtest "${COMMON[@]}" --chats "$CH" --dtype "$DTYPE" --max-tokens "$MT" --setup $S --out "$OUT/load/$S" --print-every 100
   fi
   cp "$OUT/load/$S/summary.json" "docs/results/load_$S.json"
 done
