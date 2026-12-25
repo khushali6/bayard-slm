@@ -68,8 +68,10 @@ REPORT.md (Part 2) explains the choice and what the sweep predicts from it.
 
 ## AI tools used
 
-* **Parts 1–5:** an AI coding assistant (Claude Code) wrote large parts of the code under my
-  direction. I reviewed, ran and tested it. `<FILL: say in your own words what you changed or decided yourself>`
+* **Parts 1–5:** an AI coding assistant (Claude Code) wrote most of the code, scripts, tests and documents
+  under my direction, and ran the CPU experiments and evaluation in a cloud container. I ran every GPU stage on
+  Kaggle myself, chose the compute plan, checked the results and decided what to keep or cut when the quota ran
+  low. `<FILL: one or two sentences in your own words on what you decided or changed yourself>`
 * **No AI anywhere in the system or its data:** no hosted model writes training data, judges outputs or runs
   at inference. All Job A/B data comes from the scripts in `slm/data/`.
 * **Part 6 (`leetcode/`):** written by me with no AI tools.
