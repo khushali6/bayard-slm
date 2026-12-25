@@ -1,0 +1,71 @@
+{
+ "setup": "ours",
+ "chats": 300,
+ "events": {
+  "recovered_blocks": 0,
+  "recovery_rejected_files": 0,
+  "rom_write_skipped_clean": 419
+ },
+ "need_blocks": 12986,
+ "fast_blocks": 1298,
+ "ram_blocks": 3246,
+ "block_bytes": 1441792,
+ "model": "1b",
+ "device": "cpu",
+ "dtype": "torch.float32",
+ "crossover_tokens": 16,
+ "prefetch": false,
+ "max_new": 8,
+ "short_replies": true,
+ "messages_this_run": 981,
+ "boot_seconds": 2.01533603200005,
+ "wall_seconds": 3059.74176959,
+ "ttft_p50_ms": 683.3058779998282,
+ "ttft_p95_ms": 4867.994150999948,
+ "ttft_mean_ms": 1541.794788715584,
+ "ttft_p50_ci95_ms": [
+  653.2498050000868,
+  711.1967270002424
+ ],
+ "ttft_p95_ci95_ms": [
+  4578.201229425202,
+  4996.075413000199
+ ],
+ "tokens_per_second": 2.5654754132135453,
+ "generated_tokens": 7848,
+ "rom_disk_bytes": 10079772169,
+ "moves": {
+  "fast->ram": 12621,
+  "ram->fast": 1947,
+  "ram->rom": 7438,
+  "rom->fast": 2014
+ },
+ "hits": {
+  "miss": 41,
+  "fast": 7454,
+  "ram": 1947,
+  "rom": 2014
+ },
+ "hit_rate": {
+  "miss": 0.00357891061452514,
+  "fast": 0.650663407821229,
+  "ram": 0.1699546089385475,
+  "rom": 0.17580307262569833
+ },
+ "recomputed_tokens": 0,
+ "prefill_tokens": 147874,
+ "rom_bytes_written": 10121590160,
+ "rom_bytes_read": 2904241566,
+ "rom_writes": 7019,
+ "rom_reads": 2014,
+ "rom_max_write_queue": 56,
+ "usage": {
+  "fast_used": 1257,
+  "fast_cap": 1298,
+  "ram_used": 3236,
+  "ram_cap": 3246,
+  "rom_used": 6990,
+  "rom_cap": 1073741824,
+  "shared_blocks": 10
+ }
+}
