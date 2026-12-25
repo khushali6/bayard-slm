@@ -29,6 +29,7 @@ import torch
 from ..chat import job_a_prompt, job_b_prompt, system_ids
 from ..config import get_config
 from ..infer.grammar import segments_text
+from ..infer.places import candidates as place_candidates
 from ..io import load_model, pick_device
 from ..model import SLM
 from ..tok.tokenizer import Tok
@@ -62,7 +63,8 @@ def build_workload(test_path: str, tok: Tok, n_chats: int, seed: int, max_tokens
                 typical_reply = len(tok.encode_text(segments_text(ex["gold"]))) + 1 if "gold" in ex else reply_budget
             if worst + len(turn) + worst_reply > max_tokens:
                 break
-            events.append({"t": t, "chat": f"c{c:03d}", "turn": k, "job": ex["job"], "ids": turn})
+            events.append({"t": t, "chat": f"c{c:03d}", "turn": k, "job": ex["job"], "ids": turn,
+                           "message": ex.get("message")})
             worst += len(turn) + worst_reply
             expected += len(turn) + typical_reply
             t += math.exp(rng.uniform(math.log(2), math.log(3 * 86400)))  # 2 s ... 3 days
@@ -183,7 +185,7 @@ def main(argv=None):
         logits = s.prefill()
         s.mark_first_token()
         if e["job"] == "A":
-            _, _, reply = ans.dec.decode(s.feed, logits)
+            _, _, reply = ans.dec.decode(s.feed, logits, place_candidates(e["message"], []))  # as `slm run` does
         else:
             reply, _ = ans.greedy(s, logits, a.max_new)
         s.close()

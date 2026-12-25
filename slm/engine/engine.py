@@ -206,7 +206,13 @@ class Engine:
         cands = [b for ch in self.chats.values() if not ch.active for b in ch.blocks
                  if b.tier == FAST and not b.shared]
         if not cands:
-            raise RuntimeError("fast memory full and every block belongs to an active chat")
+            fast = [(ch.id, ch.active, ch.n_tokens, sum(1 for b in ch.blocks if b.tier == FAST and not b.shared))
+                    for ch in self.chats.values()]
+            fast = [f for f in fast if f[3]]
+            n_shared = sum(1 for b in self.shared if b.tier == FAST)
+            raise RuntimeError(f"fast memory full and every block belongs to an active chat: cap {self.cfg.fast_blocks}, "
+                               f"free {len(self.free_slots)}, shared {n_shared}, chats holding fast blocks "
+                               f"(id, active, tokens, blocks): {fast}")
         victim = min(cands, key=lambda b: (self.chats[b.chat].last_used, -b.index))
         # move the whole quiet chat out at once: its blocks are only useful together
         chat = self.chats[victim.chat]

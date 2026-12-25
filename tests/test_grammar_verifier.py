@@ -143,3 +143,29 @@ def test_citation_repair_and_typed_checks():
     # with repair off, a wrong id is simply deleted (the old behaviour)
     assert "unsure" in enforce("The 5-star option of Munnar Escape costs ₹44,500 per adult [p_0301].", recs,
                                repair=False)[0]
+
+
+def test_grammar_ends_even_if_the_model_repeats_itself(tok):
+    """A model stuck on one output (same logits every step) must still produce valid JSON within the length bound.
+    Before the fix, a repeated place name did not count towards the list cap, so this looped without end."""
+    import json
+
+    import torch
+
+    from slm.engine.loadtest import JOB_A_MAX_REPLY
+    from slm.infer.grammar import JobADecoder
+
+    dec = JobADecoder(tok)
+    for seed in range(20):
+        g = torch.Generator().manual_seed(seed)
+        stuck = torch.randn(tok.vocab_size, generator=g) * 5
+        fed: list[int] = []
+
+        def feed(ids, stuck=stuck, fed=fed):
+            fed.extend(ids)
+            assert len(fed) <= JOB_A_MAX_REPLY, "decoder did not stop"
+            return stuck.clone()
+
+        obj, _, emitted = dec.decode(feed, stuck.clone())
+        json.loads(json.dumps(obj))
+        assert emitted == fed and len(emitted) <= JOB_A_MAX_REPLY

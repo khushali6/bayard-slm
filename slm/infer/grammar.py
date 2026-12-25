@@ -171,6 +171,7 @@ class JobADecoder:
         used: set[str] = set()  # a place is either wanted or excluded, not both
         for key, closer in (("places", '], "not_places": ['), ("not_places", '], "days": ')):
             vals: list[str] = []
+            n_items = 0  # strings written, repeats included: the cap must hold even if the model repeats a name
             left = None if place_cands is None else [c for c in place_cands if c not in used]
             if left is not None and not left:
                 k, logits = 1, f(self.enc(closer))
@@ -184,10 +185,11 @@ class JobADecoder:
                     s, logits, c = self.place_from(f, logits, left)
                     left = [x for x in left if x != s]
                 conf *= c
+                n_items += 1
                 if s.strip() and s.strip() not in vals:
                     vals.append(s.strip())
                     used.add(s.strip())
-                if len(vals) >= MAX_PLACES or (left is not None and not left):
+                if n_items >= MAX_PLACES or (left is not None and not left):
                     logits = f(self.enc(closer))
                     break
                 k, logits, c = self.choose(f, logits, [", ", closer])
