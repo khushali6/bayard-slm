@@ -28,12 +28,14 @@ import torch
 
 from ..chat import job_a_prompt, job_b_prompt, system_ids
 from ..config import get_config
+from ..infer.grammar import segments_text
 from ..io import load_model, pick_device
 from ..model import SLM
 from ..tok.tokenizer import Tok
 from .engine import Engine, EngineConfig
 
 B = 16
+JOB_A_MAX_REPLY = 224  # longest JSON the Job A grammar can emit (4 deliver values, 2x4 places of 10 tokens, numbers)
 
 
 def build_workload(test_path: str, tok: Tok, n_chats: int, seed: int, max_tokens: int, reply_budget: int):
@@ -44,20 +46,27 @@ def build_workload(test_path: str, tok: Tok, n_chats: int, seed: int, max_tokens
     for c in range(n_chats):
         t = rng.uniform(0, 3600)
         n_turns = rng.randint(3, 6)
-        length = len(sys_ids)
+        worst = expected = len(sys_ids)
         for k in range(n_turns):
             ex = rng.choice(exs)
             if ex["job"] == "B":
                 ex = dict(ex, records=ex["records"][:4])
                 turn = job_b_prompt(tok, ex["question"], ex["records"])[len(sys_ids):]
+                worst_reply = typical_reply = reply_budget
             else:
                 turn = job_a_prompt(tok, [], ex["message"])[len(sys_ids):]
-            if length + len(turn) + reply_budget > max_tokens:
+                # A Job A reply is a whole JSON object, not capped by --max-new. Its worst case keeps every chat
+                # inside the model's context whatever the model writes; its usual length (the gold JSON) sizes
+                # "what all the chats need", so that the 10% / 25% memory caps really put pressure on the engine.
+                worst_reply = max(reply_budget, JOB_A_MAX_REPLY)
+                typical_reply = len(tok.encode_text(segments_text(ex["gold"]))) + 1 if "gold" in ex else reply_budget
+            if worst + len(turn) + worst_reply > max_tokens:
                 break
             events.append({"t": t, "chat": f"c{c:03d}", "turn": k, "job": ex["job"], "ids": turn})
-            length += len(turn) + reply_budget
+            worst += len(turn) + worst_reply
+            expected += len(turn) + typical_reply
             t += math.exp(rng.uniform(math.log(2), math.log(3 * 86400)))  # 2 s ... 3 days
-        need_blocks += -(-length // B)
+        need_blocks += -(-expected // B)
     events.sort(key=lambda e: (e["t"], e["chat"]))
     for i, e in enumerate(events):
         e["i"] = i

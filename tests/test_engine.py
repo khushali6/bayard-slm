@@ -164,3 +164,16 @@ def test_crash_test_kill9_restart_and_damaged_block(tok, jobs, tmp_path):
     assert r["identical_replies"] == r["messages"] and r["token_mismatch_rate"] == 0
     assert r["recovered_blocks_from_rom"] > 0
     assert r["damaged_block"] and r["rom_rejected_after_restart"].get("rom_rejected: checksum mismatch") == 1
+
+
+def test_load_test_budgets_the_longest_job_a_reply(tok):
+    """A Job A reply is a whole JSON object; the load test must budget its worst case, or a chat outgrows the context."""
+    from slm.engine.loadtest import JOB_A_MAX_REPLY
+    from slm.infer.grammar import MAX_DIGITS, MAX_PLACES, MAX_STR_TOKENS, segments_text
+
+    big = 10 ** (MAX_DIGITS - 1)
+    g = {"deliver": ["list_trips", "open_trip", "compare", "cheapest"], "places": ["a"] * MAX_PLACES,
+         "not_places": ["a"] * MAX_PLACES, "days": big, "party": {"adults": big, "children": big},
+         "budget_max": big, "tier": 5}
+    bound = len(tok.encode_text(segments_text(g))) + 2 * MAX_PLACES * (MAX_STR_TOKENS - 1) + 1  # + end token
+    assert JOB_A_MAX_REPLY >= bound
