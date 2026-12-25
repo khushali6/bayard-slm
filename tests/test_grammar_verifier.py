@@ -116,3 +116,30 @@ def test_place_candidates_copy_or_close_known_name():
     assert "nahi" in c  # exact words of the message are allowed (unknown places)
     assert "munnar" not in c and "goa" not in c  # nothing that is not in the customer's words
     assert not any(ch.isdigit() for s in c for ch in s)
+
+
+def test_citation_repair_and_typed_checks():
+    from slm.infer.verifier import enforce
+
+    recs = [{"id": "p_0101", "title": "Munnar Escape", "status": "published", "days": 4,
+             "tiers": {"3": 30000, "4": 38000, "5": 44500}, "hotels": {"4": "River Grand Munnar"}},
+            {"id": "p_0301", "title": "Ooty Bliss 3N 4D", "status": "published", "days": 4,
+             "tiers": {"3": 21000, "4": 26000, "5": 44500}, "hotels": {"4": "Hill Retreat Ooty"}},
+            {"id": "p_0116", "title": "Alibaug Weekender", "status": "published", "days": 3, "tiers": {"3": 8000}},
+            {"id": "p_0165", "title": "Mahabaleshwar & Alibaug Weekender", "status": "published", "days": 6,
+             "tiers": {"3": 13500}}]
+    # right fact, wrong id -> re-cited to the one record that holds it
+    assert enforce("The 5-star option of Munnar Escape costs ₹44,500 per adult [p_0301].", recs)[0] == \
+        "The 5-star option of Munnar Escape costs ₹44,500 per adult [p_0101]."
+    # a comparison: each clause is re-cited to the package it names
+    out = enforce("Munnar Escape is 4 days and Alibaug Weekender is 3 days [p_0301][p_0301].", recs)[0]
+    assert out == "Munnar Escape is 4 days and Alibaug Weekender is 3 days [p_0101][p_0116]."
+    # typed facts: a number that is in the record, but in the wrong field, is not a fact
+    assert "unsure" in enforce("Munnar Escape is a 3-day trip [p_0101].", recs)[0]           # 3 is only a star
+    assert "unsure" in enforce("The 4-star option of Munnar Escape costs ₹30,000 per adult [p_0101].", recs)[0]
+    assert "unsure" in enforce("The 4-star option of Munnar Escape uses Hill Retreat Ooty [p_0101].", recs)[0]
+    # another package's price, even with a citation to that package, is not repaired into this one
+    assert "unsure" in enforce("The 3-star option of Alibaug Weekender costs ₹13,500 per adult [p_0165].", recs)[0]
+    # with repair off, a wrong id is simply deleted (the old behaviour)
+    assert "unsure" in enforce("The 5-star option of Munnar Escape costs ₹44,500 per adult [p_0301].", recs,
+                               repair=False)[0]

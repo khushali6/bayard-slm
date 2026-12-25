@@ -75,6 +75,67 @@ def name_spans(sentence: str) -> list[str]:
     return spans
 
 
+CLAUSE_SPLIT = re.compile(r";|\band\b|,\s*(?=which|while|but|so)\b")
+DAYS = re.compile(r"(?<![\w,])(\d+)[- ]days?\b", re.I)
+STAR = re.compile(r"(\d)[- ]star", re.I)
+PRICE = re.compile(r"₹\s?(\d[\d,]*)")
+
+
+def _subjects(clause: str, live: list[dict]) -> list[dict]:
+    """The visible records a clause names by title. A title inside a longer named title does not count
+    ("Alibaug Weekender" inside "Mahabaleshwar & Alibaug Weekender")."""
+    low = clause.lower()
+    hits = [r for r in live if r.get("title") and str(r["title"]).lower() in low]
+    titles = [str(r["title"]).lower() for r in hits]
+    out = []
+    for r, t in zip(hits, titles):
+        longer = [u for u in titles if u != t and t in u]
+        # count it only if it also occurs outside every longer named title
+        rest = low
+        for u in longer:
+            rest = rest.replace(u, " ")
+        if not longer or t in rest:
+            out.append(r)
+    return out
+
+
+def typed_problems(sentence: str, recs: list[dict], live: list[dict] | None = None) -> list[str]:
+    """Facts with a type are checked against the right field, not just "the number is somewhere in the record":
+    a day count must be the record's days, an N-star price its N-star price, an N-star hotel its N-star hotel.
+    ("Cheapest" is not checked: which packages it ranges over depends on the question.) Each clause ("A costs X and B costs Y") is checked on
+    its own, against the record it names; naming one package while citing another is a problem."""
+    if not recs:
+        return []
+    live = live if live is not None else recs
+    out = []
+    body = CITE.sub(" ", sentence)
+    cited_ids = {str(r.get("id")) for r in recs}
+    for clause in CLAUSE_SPLIT.split(body):
+        subj = _subjects(clause, live)
+        for t in {str(r.get("title")).lower() for r in subj}:  # packages can share a title: citing one is enough
+            if not any(str(r.get("id")) in cited_ids for r in subj if str(r.get("title")).lower() == t):
+                out.append(f"names {t!r} but does not cite it")
+        about = [r for r in subj if str(r.get("id")) in cited_ids] or (recs if not subj else [])
+        for d in DAYS.findall(clause):
+            if not any(str(r.get("days")) == str(int(d)) for r in about):
+                out.append(f"day count {d} is not the record's days")
+        stars, prices = STAR.findall(clause), [norm_num(x) for x in PRICE.findall(clause)]
+        for k, pr in enumerate(prices):
+            st = stars[min(k, len(stars) - 1)] if stars else None
+            if st:
+                ok = any(str((r.get("tiers") or {}).get(st)) == pr for r in about)
+            else:
+                ok = any(str(v) == pr for r in about for v in (r.get("tiers") or {}).values())
+            if not ok:
+                out.append(f"price {pr} is not the record's price" + (f" for {st}-star" if st else ""))
+        if stars and re.search(r"\b(uses|stays? at|hotel)\b", clause, re.I):
+            low = clause.lower()
+            if not any((r.get("hotels") or {}).get(stars[0])
+                       and str((r.get("hotels") or {}).get(stars[0])).lower() in low for r in about):
+                out.append(f"hotel is not the record's {stars[0]}-star hotel")
+    return out
+
+
 def check_sentence(sentence: str, records: list[dict]) -> dict:
     by_id = {str(r.get("id")): r for r in records}
     live = {i: r for i, r in by_id.items() if not _is_draft(r)}
@@ -104,17 +165,62 @@ def check_sentence(sentence: str, records: list[dict]) -> dict:
     bad_names = [n for n in names if n.lower() not in all_text]
     if src and bad_names:
         problems.append(f"names not in cited records: {bad_names}")
+    if src:
+        problems += typed_problems(sentence, src, list(live.values()))
     any_text = " ".join(record_text(r) for r in live.values())
     any_nums = set().union(*[record_numbers(r) for r in live.values()]) if live else set()
     return {
         "sentence": sentence, "cited": cited, "nums": nums, "names": names, "problems": problems,
-        "unsupported": bool([n for n in nums if n not in any_nums] or [n for n in names if n.lower() not in any_text]),
+        "unsupported": bool([n for n in nums if n not in any_nums] or [n for n in names if n.lower() not in any_text]
+                            or typed_problems(sentence, list(live.values()), list(live.values()))),
         "draft": any("draft" in p for p in problems),
     }
 
 
-def enforce(answer: str, records: list[dict]) -> tuple[str, list[dict]]:
-    checks = [check_sentence(s, records) for s in split_sentences(answer)]
+def _with_citations(sentence: str, ids: list[str]) -> str:
+    body = CITE.sub("", sentence).rstrip()
+    body = re.sub(r"\s+([.,;:!?])", r"\1", body)
+    end = body[-1] if body and body[-1] in ".!?" else ""
+    body = body[:-1].rstrip() if end else body
+    return body + " " + "".join(f"[{i}]" for i in ids) + end
+
+
+def repair_citation(sentence: str, records: list[dict]) -> str | None:
+    """Re-cite a sentence whose facts are all in the records but that names the wrong record id.
+
+    The model often writes the right fact and copies a wrong id (the ids are 4 random digits). The facts
+    are not changed: the sentence is kept only if it passes every check (numbers, names, typed facts)
+    against exactly ONE visible record, or, for a comparison, exactly one pair of records that it both
+    names. A sentence with a wrong number, day count, price or hotel has no such record and stays deleted."""
+    live = [str(r.get("id")) for r in records if not _is_draft(r)]
+    base = check_sentence(sentence, records)
+    if base["draft"] or not (base["nums"] or base["names"]):
+        return None
+    for size in (1, 2):
+        if size == 1:
+            groups = [[a] for a in live]
+        else:  # a comparison: both records must be named in the sentence, each clause is checked on its own
+            low = sentence.lower()
+            named = [str(r.get("id")) for r in records if not _is_draft(r) and r.get("title")
+                     and str(r.get("title")).lower() in low]
+            groups = [[a, b] for i, a in enumerate(named) for b in named[i + 1:]]
+        ok = [g for g in groups if not check_sentence(_with_citations(sentence, g), records)["problems"]]
+        if len(ok) == 1:
+            return _with_citations(sentence, ok[0])
+        if len(ok) > 1:
+            return None  # ambiguous: do not guess
+    return None
+
+
+def enforce(answer: str, records: list[dict], repair: bool = True) -> tuple[str, list[dict]]:
+    checks = []
+    for s in split_sentences(answer):
+        c = check_sentence(s, records)
+        if c["problems"] and repair:
+            fixed = repair_citation(s, records)
+            if fixed is not None:
+                c = dict(check_sentence(fixed, records), repaired_from=s)
+        checks.append(c)
     kept = [c["sentence"] for c in checks if not c["problems"]]
     if not kept or all(not CITE.search(k) and NUM.search(CITE.sub(" ", k)) for k in kept):
         return UNSURE, checks
