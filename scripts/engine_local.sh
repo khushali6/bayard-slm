@@ -7,7 +7,7 @@
 set -euo pipefail
 M=${M:?model dir}; T=${T:?test.jsonl}; OUT=${OUT:?scratch dir}; CH=${CHATS:-300}; MN=${MAX_NEW:-8}
 mkdir -p docs/results "$OUT"
-COMMON=(--model-dir "$M" --test "$T" --device cpu --chats "$CH" --max-new "$MN" --crossover docs/results/crossover.json)
+COMMON=(--model-dir "$M" --test "$T" --device cpu --chats "$CH" --max-new "$MN" --short-replies --crossover docs/results/crossover.json)
 [ -f docs/results/crossover.json ] || python -m slm crossover --model-dir "$M" --device cpu --reps 3 --out docs/results/crossover.json
 for S in ours A B; do
   if [ ! -f "$OUT/load/$S/summary.json" ]; then

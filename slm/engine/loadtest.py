@@ -39,7 +39,8 @@ B = 16
 JOB_A_MAX_REPLY = 224  # longest JSON the Job A grammar can emit (4 deliver values, 2x4 places of 10 tokens, numbers)
 
 
-def build_workload(test_path: str, tok: Tok, n_chats: int, seed: int, max_tokens: int, reply_budget: int):
+def build_workload(test_path: str, tok: Tok, n_chats: int, seed: int, max_tokens: int, reply_budget: int,
+                   short_replies: bool = False):
     rng = random.Random(seed)
     exs = [json.loads(line) for line in open(test_path, encoding="utf-8")]
     sys_ids = system_ids(tok)
@@ -53,6 +54,9 @@ def build_workload(test_path: str, tok: Tok, n_chats: int, seed: int, max_tokens
             if ex["job"] == "B":
                 ex = dict(ex, records=ex["records"][:4])
                 turn = job_b_prompt(tok, ex["question"], ex["records"])[len(sys_ids):]
+                worst_reply = typical_reply = reply_budget
+            elif short_replies:  # every reply is at most --max-new greedy tokens, Job A too
+                turn = job_a_prompt(tok, [], ex["message"])[len(sys_ids):]
                 worst_reply = typical_reply = reply_budget
             else:
                 turn = job_a_prompt(tok, [], ex["message"])[len(sys_ids):]
@@ -118,6 +122,9 @@ def main(argv=None):
     ap.add_argument("--max-new", type=int, default=24)
     ap.add_argument("--crossover", default=None, help="crossover.json from `python -m slm crossover`")
     ap.add_argument("--prefetch", action="store_true", help="optional extra: read ROM while the customer types")
+    ap.add_argument("--short-replies", action="store_true",
+                    help="every reply is --max-new greedy tokens, Job A included (no JSON grammar): the engine's "
+                         "work per message is then prefill + a few tokens; used for the 300-chat runs on CPU")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="runs/load/ours")
@@ -126,7 +133,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     model, tok, dev, dtype = make_model(a)
-    events, need = build_workload(a.test, tok, a.chats, a.seed, a.max_tokens, reply_budget=a.max_new + 2)
+    events, need = build_workload(a.test, tok, a.chats, a.seed, a.max_tokens, reply_budget=a.max_new + 2,
+                                 short_replies=a.short_replies)
     sys_ids = system_ids(tok)
     n_shared = len(sys_ids) // B
     fast = max(int(a.fast_frac * need), n_shared + 2 * (a.max_tokens // B) + 2)
@@ -147,7 +155,8 @@ def main(argv=None):
     boot_s = time.perf_counter() - t_boot
     info = {"setup": a.setup, "chats": a.chats, "events": len(events), "need_blocks": need, "fast_blocks": fast,
             "ram_blocks": ram, "block_bytes": eng.block_bytes, "model": model.cfg.name, "device": str(dev),
-            "dtype": str(dtype), "crossover_tokens": cross, "prefetch": a.prefetch}
+            "dtype": str(dtype), "crossover_tokens": cross, "prefetch": a.prefetch, "max_new": a.max_new,
+            "short_replies": a.short_replies}
     print(f"[load] {json.dumps(info)}", flush=True)
 
     # conversation state: rebuilt from results.jsonl on --resume
@@ -184,7 +193,7 @@ def main(argv=None):
         s = eng.open(c, prompt, prev_len=len(conv[c]))
         logits = s.prefill()
         s.mark_first_token()
-        if e["job"] == "A":
+        if e["job"] == "A" and not a.short_replies:
             _, _, reply = ans.dec.decode(s.feed, logits, place_candidates(e["message"], []))  # as `slm run` does
         else:
             reply, _ = ans.greedy(s, logits, a.max_new)

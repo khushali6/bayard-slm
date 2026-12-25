@@ -53,7 +53,7 @@ it is right. Do not pass `--seed`: the brief wants the script to pick them on sc
 ### Command B: the engine under load, live (step 4)
 
 ```bash
-python -m slm loadtest --model-dir artifacts/final --chats 12 --max-new 8 --print-every 5 --out runs/demo_load
+python -m slm loadtest --model-dir artifacts/final --chats 12 --max-new 8 --short-replies --print-every 5 --out runs/demo_load
 ```
 
 Each `[load]` line shows how many blocks are in fast memory / RAM / ROM and how many moved between each pair of
@@ -63,7 +63,7 @@ on CPU. Afterwards, show the full 300-chat run in `docs/results/tables.md`.
 ### Command C: kill -9, a damaged ROM block, restart, same answers (steps 5 and 6)
 
 ```bash
-python -m slm.engine.crashtest --corrupt-one --model-dir artifacts/final --chats 8 --max-new 8 --print-every 100 --out runs/demo_crash
+python -m slm.engine.crashtest --corrupt-one --model-dir artifacts/final --chats 8 --max-new 8 --short-replies --print-every 100 --out runs/demo_crash
 ```
 
 What it does, in order (point at each line as it appears):
