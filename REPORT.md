@@ -522,7 +522,12 @@ These are real problems found while building and testing.
     questions: unchanged (the model already copied familiar names). Lesson: a dev set from the training
     catalogue is optimistic. The hidden set will use new packages, so the test numbers are the honest guide.
 17. **Budget.** Free compute means far fewer tokens than compute-optimal for 1B. I kept 1B because the
-   brief asks for 1B–7B. The sweep shows what more tokens would buy. `<RESULT: your reading>`
+   brief asks for 1B–7B. The sweep shows what more tokens would buy: by its fit, 10× the
+   compute (800M tokens, about 70 T4-hours) lowers the loss only by a factor 10^-0.0246 ≈ 0.945, from 3.87
+   to about 3.66. The fine-tuning results point the same way. The weak spots, "cheapest" phrasings and
+   unfamiliar package names, are about language coverage that more pre-training would help. The parts the
+   brief scores as hard rules (valid JSON, no invented facts, true citations, no drafts) already hold by
+   construction.
 
 ## Limits
 
