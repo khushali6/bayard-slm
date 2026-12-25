@@ -1,0 +1,14 @@
+{
+ "configs": {
+  "nockpt_mb1": {
+   "tok_s": 2631.0,
+   "skipped_steps": 0
+  }
+ },
+ "best": "nockpt_mb1",
+ "tokens_per_hour": 9471600.0,
+ "tokens_in_9h": 85244400.0,
+ "tokens_in_10h": 94716000.0,
+ "tokens_in_18h": 170488800.0,
+ "tokens_in_20h": 189432000.0
+}

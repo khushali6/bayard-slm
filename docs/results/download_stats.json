@@ -1,0 +1,22 @@
+{
+ "fineweb-edu": {
+  "docs": 509046,
+  "chars": 2419238711,
+  "seconds": 237
+ },
+ "wikipedia-en": {
+  "docs": 149424,
+  "chars": 672001551,
+  "seconds": 43
+ },
+ "indiccorp-v2-en": {
+  "docs": 59689,
+  "chars": 168000077,
+  "seconds": 21
+ },
+ "phinc": {
+  "docs": 13738,
+  "chars": 2083496,
+  "seconds": 2
+ }
+}

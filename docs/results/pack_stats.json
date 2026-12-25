@@ -1,0 +1,33 @@
+{
+ "fineweb-edu": {
+  "train_tokens": 537635654,
+  "val_tokens": 2842749,
+  "docs": 498738,
+  "repeats": 1
+ },
+ "wikipedia-en": {
+  "train_tokens": 160000304,
+  "val_tokens": 809102,
+  "docs": 136406,
+  "repeats": 1
+ },
+ "indiccorp-v2-en": {
+  "train_tokens": 39177003,
+  "val_tokens": 205207,
+  "docs": 58539,
+  "repeats": 1
+ },
+ "phinc": {
+  "train_tokens": 4000020,
+  "val_tokens": 2961,
+  "docs": 75267,
+  "repeats": 8
+ },
+ "synthetic-travel": {
+  "train_tokens": 20000098,
+  "val_tokens": 92924,
+  "docs": 82512,
+  "repeats": 1
+ },
+ "total_train_tokens": 760813079
+}

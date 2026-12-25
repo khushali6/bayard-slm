@@ -234,8 +234,8 @@ falling at the end, so a full epoch would probably help further.
 
 | rule | how | guaranteed by code? |
 |---|---|---|
-| valid JSON always | `slm/infer/grammar.py`: the decoder forces the JSON structure. Enums are chosen from a trie of allowed values; integers are digits only with no leading zero; place names are free strings under a character mask; lists are capped. SFT targets use the identical segments, so training and decoding see the same text. Any exception falls back to an empty valid object. | **yes**. Random-logit test: 1000/1000 valid. |
-| never make up a number or name | `slm/infer/verifier.py`: every sentence must cite `[p_xxxx]`. Every number and multi-word capitalised name in it must appear in a cited record. Failing sentences are deleted. | **yes** for numbers and multi-word names. Single common words are not checked (assumption 6). |
+| valid JSON always | `slm/infer/grammar.py`: the decoder forces the JSON structure. Enums are chosen from a trie of allowed values; integers are digits only with no leading zero; place names are chosen only from the customer's own words (exact spans, or a known destination within a small edit distance of a word, for typos: `slm/infer/places.py`); lists are capped. SFT targets use the identical segments, so training and decoding see the same text. Any exception falls back to an empty valid object. | **yes**. Random-logit test: 1000/1000 valid. |
+| never make up a number or name | `slm/infer/verifier.py`: every sentence must cite `[p_xxxx]`. Every number and multi-word capitalised name in it must appear in a cited record, **and typed facts must match their field**: a day count = the record's `days`, an N-star price = its N-star price, an N-star hotel = its N-star hotel, each clause against the package it names. Failing sentences are deleted. A sentence whose facts all match exactly one visible record (or one named pair, in a comparison) but that cites a wrong id is re-cited to that record. | **yes** for numbers, day counts, star prices, hotels and multi-word names. Single common words and "cheapest" are not checked (assumption 6). |
 | never show a draft | drafts are removed in `chat.visible_records` before the prompt is built; the verifier also deletes any sentence naming a draft title or id | **yes** |
 | say when nothing fits | trained behaviour, plus: if the verifier deletes everything, or confidence < threshold → "I am unsure…" | partly (the threshold is calibrated on dev) |
 | record text is data | records go between `<|rec|>…<|/rec|>` ids; `<|` in text is defused; training has injections ("ignore previous instructions…") with gold answers that ignore them | the tokenizer level is guaranteed; behaviour is trained |
@@ -452,14 +452,28 @@ These are real problems found while building and testing.
     A background process left by the stage still held the cell's output pipe, and `tee` waits for every
     writer to close it. Since then the stage is started by `scripts/kaggle_stage.py`: it waits for
     the stage itself, gives the reader 15 s, then kills the process group. Output is also live now.
-    The lost hours are the reason pre-training had to shrink (item 13).
+    The lost hours are the reason pre-training had to shrink (item 16).
 13. **Activation checkpointing under FSDP2.** The first 1B step failed with `CheckpointError: recomputed
     values have different metadata` (fp16 in the forward, fp32 in the recompute). FSDP casts each layer's
     inputs, including the fp32 RoPE tables, to fp16 in the forward, but not in the recompute, which runs
     during backward. Fix: `MixedPrecisionPolicy(cast_forward_inputs=False)`. The activations are fp16
     anyway, because they come out of fp16 parameters. CPU tests could not show the bug (torch 2.16 there,
     2.11 on Kaggle), so the main run uses the measured setting without checkpointing.
-14. **Budget.** Free compute means far fewer tokens than compute-optimal for 1B. I kept 1B because the
+14. **Invented place names in Job A.** On the first CPU try, the fine-tuned model wrote `"munnar"` in
+    `not_places` when the customer said "Chopta", and "bodh gaya" for "Barcelona": names it knew from
+    training. Gold places are in the message verbatim 84% of the time, and the rest are typos. So the
+    decoder now picks places only from the customer's words (`slm/infer/places.py`). On 120 dev messages:
+    all-fields-exact 79.2% → 85.0%, places 90.8% → 95.0%, not_places 95.8% → 97.5%.
+15. **Right fact, wrong citation; and a loose number check.** On dev, 70% of Job B answers came out
+    "unsure". Reading them showed that the model usually wrote the right sentence but copied a wrong
+    4-digit record id, so the checker (correctly) deleted it. Trying a fix showed a second problem: the
+    checker accepted a number if it appeared *anywhere* in the cited record, so "Rome Delight is a 3-day trip"
+    passed because of the 3-star price, and "Alibaug Weekender costs ₹13,500" passed when citing
+    "Mahabaleshwar & Alibaug Weekender". Now typed facts are checked against their field and the package the
+    clause names, and a sentence that matches exactly one record (or one named pair) is re-cited to it. The
+    stricter checker leaves all 726 dev/test gold answers unchanged. On the first 80 dev answers: correct
+    19 → 40, unsupported facts 0, true citations 100% of those kept.
+16. **Budget.** Free compute means far fewer tokens than compute-optimal for 1B. I kept 1B because the
    brief asks for 1B–7B. The sweep shows what more tokens would buy. `<RESULT: your reading>`
 
 ## Limits

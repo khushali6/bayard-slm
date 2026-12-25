@@ -98,7 +98,7 @@ def main(argv=None):
     ap.add_argument("--model-dir", default=None)
     ap.add_argument("--random", default="tiny")
     ap.add_argument("--tokenizer", default="artifacts/tokenizer.json")
-    ap.add_argument("--test", default="data/jobs/test.jsonl")
+    ap.add_argument("--test", default="data/eval/test.jsonl")
     ap.add_argument("--setup", choices=["ours", "A", "B"], default="ours")
     ap.add_argument("--chats", type=int, default=300)
     ap.add_argument("--fast-frac", type=float, default=0.10)

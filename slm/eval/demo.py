@@ -1,6 +1,6 @@
 """Demo video step 3: 5 examples picked at random *by this script*, answered live.
 
-    python -m slm demo --model-dir artifacts/final --test data/jobs/test.jsonl
+    python -m slm demo            # model in artifacts/final, test set data/eval/test.jsonl
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from .evaluate import FIELDS, b_correct, field_ok
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--model-dir", default="artifacts/final")
-    ap.add_argument("--test", default="data/jobs/test.jsonl")
+    ap.add_argument("--test", default="data/eval/test.jsonl")
     ap.add_argument("--n", type=int, default=5)
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--device", default="auto")

@@ -1,0 +1,58 @@
+{
+ "fineweb-edu": {
+  "in_docs": 509046,
+  "pii_email": 14754,
+  "pii_phone": 19934,
+  "pii_id_number": 376,
+  "kept_docs": 501238,
+  "kept_chars": 2376246494,
+  "drop_near_duplicate": 7151,
+  "drop_exact_duplicate": 621,
+  "drop_odd_word_length": 12,
+  "drop_boilerplate_or_code": 21,
+  "drop_few_letters": 3
+ },
+ "indiccorp-v2-en": {
+  "in_docs": 59689,
+  "pii_email": 207,
+  "pii_phone": 481,
+  "pii_id_number": 1,
+  "kept_docs": 58841,
+  "kept_chars": 165555634,
+  "drop_near_duplicate": 848
+ },
+ "phinc": {
+  "in_docs": 13738,
+  "pii_email": 2,
+  "pii_phone": 9,
+  "pii_id_number": 0,
+  "kept_docs": 13737,
+  "kept_chars": 2081776,
+  "drop_exact_duplicate": 1
+ },
+ "synthetic-travel": {
+  "in_docs": 120000,
+  "pii_email": 0,
+  "pii_phone": 0,
+  "pii_id_number": 0,
+  "kept_docs": 118955,
+  "kept_chars": 89342454,
+  "drop_exact_duplicate": 1027,
+  "drop_too_short": 18
+ },
+ "wikipedia-en": {
+  "in_docs": 149424,
+  "pii_email": 40,
+  "pii_phone": 172,
+  "pii_id_number": 124,
+  "kept_docs": 142031,
+  "kept_chars": 646502847,
+  "drop_near_duplicate": 3939,
+  "drop_repeated_lines": 493,
+  "drop_boilerplate_or_code": 72,
+  "drop_too_short": 2821,
+  "drop_few_letters": 46,
+  "drop_odd_word_length": 10,
+  "drop_exact_duplicate": 12
+ }
+}
