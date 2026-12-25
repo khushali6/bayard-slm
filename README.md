@@ -19,7 +19,7 @@ git clone https://github.com/khushali6/bayard-slm && cd bayard-slm
 pip install -r requirements.txt
 python scripts/download_model.py                     # weights + tokenizer -> artifacts/final (needs internet once)
 python -m slm run --input hidden.jsonl --out preds.jsonl   # offline from here on
-pytest                                               # 28 tests, CPU, offline, about 1 min
+pytest                                               # 29 tests, CPU, offline, about 1 min
 ```
 
 * **Model weights and tokenizer:** https://huggingface.co/khushali678/bayard-slm-1b (public; `base/` holds the
@@ -38,8 +38,8 @@ pytest                                               # 28 tests, CPU, offline, a
 | 3 small models (sweep) | Kaggle 2× T4 16 GB | 1.5 | `docs/results/sweep/sweep_kaggle.log` |
 | 1B pre-training | Kaggle 2× T4 16 GB, FSDP, fp16 | 7.1 (tokens: 79.95M) | `docs/figures/training_summary.json` |
 | fine-tuning | Kaggle 2× T4 | 1.4 (0.4 epoch, 796 steps) | same |
-| evaluation, engine load tests | Kaggle 1× T4 | `<FILL>` | `docs/results/` |
-| code, tests, CPU engine experiments | 4-core cloud CPU, no GPU | — | — |
+| evaluation (dev calibration, 1,000 test lines, Job A re-run, few-shot baseline), crossover, load tests ours/A/B, crash test | 4-core cloud CPU, no GPU (fp32) | about 12: evaluation 6.3, engine 3.8, plus 2 lost to out-of-memory runs (REPORT item 17) | `docs/results/` |
+| code, tests, small-model CPU experiments | 4-core cloud CPU, no GPU | — | — |
 
 Only free compute was used: Kaggle gives 30 GPU hours a week on 2× T4. That budget is why the 1B
 model sees a few hundred million tokens rather than the ~20 billion that would be compute-optimal.
@@ -67,7 +67,7 @@ REPORT.md (Part 2) explains the choice and what the sweep predicts from it.
    confidence is below a threshold chosen on the dev set (`calibration.json`).
 8. The engine treats the client's transcript as the source of truth: each message sends the full
    conversation token ids, and the engine reuses the longest cached prefix (as chat backends do).
-9. Load-test pauses run on a virtual clock (seconds to days), so the test takes minutes, not days.
+9. Load-test pauses run on a virtual clock (seconds to days), so the test takes under an hour, not days.
    Eviction order follows that clock.
 
 ## AI tools used

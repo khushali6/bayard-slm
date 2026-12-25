@@ -1,10 +1,10 @@
 # REPORT: Bayard SLM
 
-All numbers in this report are read from files written by the code; none are typed in.
-`docs/results/tables.md` is produced by `python scripts/make_tables.py` and holds every table.
-Lines marked **`<RESULT>`** are filled from those files after the GPU stages run (RUNBOOK step 8).
-`docs/results/cpu_smoke/` holds measurements already taken on a 4-core CPU with small models.
-They prove the machinery works; they are not the 1B results.
+All numbers in this report come from files written by the code (`docs/results/`); I copied them into the
+tables by hand. `docs/results/tables.md` is produced by `python scripts/make_tables.py` from the same files.
+Training ran on Kaggle's free 2× T4. Evaluation, load tests and the crash test of the 1B model ran on a
+4-core cloud CPU with no GPU, because the free GPU hours were spent. `docs/results/cpu_smoke/` holds earlier
+runs with small models that checked the machinery before the 1B model existed.
 
 ---
 

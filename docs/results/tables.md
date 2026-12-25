@@ -49,3 +49,113 @@ Rejected after the licence check:
  }
 }
 ```
+
+### finetuned
+
+n = 600 Job A, 400 Job B (95% CI in brackets)
+
+| metric | target | all test | held-out phrasing only |
+|---|---|---|---|
+| Job A valid JSON | 100% | 100.0% [99.4, 100.0] | 100.0% [98.5, 100.0] |
+| Job A field: places | >= 85% | 92.0% [89.6, 93.9] | 85.8% [81.0, 89.6] |
+| Job A field: not_places | >= 85% | 95.3% [93.3, 96.8] | 90.9% [86.8, 93.9] |
+| Job A field: days | >= 85% | 98.7% [97.4, 99.3] | 99.2% [97.2, 99.8] |
+| Job A field: party | >= 85% | 97.3% [95.7, 98.4] | 96.1% [92.9, 97.8] |
+| Job A field: budget_max | >= 85% | 98.5% [97.2, 99.2] | 97.2% [94.4, 98.7] |
+| Job A field: tier | >= 85% | 99.3% [98.3, 99.7] | 98.4% [96.0, 99.4] |
+| Job A deliver exactly right | >= 80% | 87.2% [84.3, 89.6] | 77.6% [72.0, 82.3] |
+| Job A whole JSON exactly right | - | 75.2% [71.6, 78.5] | 57.1% [50.9, 63.0] |
+| Job B answers with a number/name not in records | <= 1% | 0.0% [0.0, 1.0] | 0.0% [0.0, 5.8] |
+| Job B citations that are true | >= 95% | 100.0% [100.0, 100.0] | 100.0% [100.0, 100.0] |
+| Job B answers showing a draft package | 0 | 0 | 0 |
+| Job B answer correct (gold facts + citation) | - | 38.2% [33.6, 43.1] | 37.1% [26.2, 49.5] |
+| Job B says unsure | - | 51.5% [46.6, 56.4] | 38.7% [27.6, 51.2] |
+| Job B correct when it does answer | - | 43.3% [36.5, 50.3] | 60.5% [44.7, 74.4] |
+
+ECE Job A: **0.098** (10 bins). Reliability: 0.1-0.2: n=3 conf=0.187 acc=0.0, 0.2-0.3: n=13 conf=0.263 acc=0.077, 0.3-0.4: n=19 conf=0.353 acc=0.211, 0.4-0.5: n=20 conf=0.456 acc=0.5, 0.5-0.6: n=40 conf=0.548 acc=0.5, 0.6-0.7: n=44 conf=0.642 acc=0.273, 0.7-0.8: n=34 conf=0.748 acc=0.618, 0.8-0.9: n=51 conf=0.855 acc=0.608, 0.9-1.0: n=376 conf=0.981 acc=0.936
+
+ECE Job B: **0.555** (10 bins). Reliability: 0.7-0.8: n=11 conf=0.747 acc=0.545, 0.8-0.9: n=34 conf=0.866 acc=0.471, 0.9-1.0: n=355 conf=0.95 acc=0.369
+
+
+### baseline_fewshot
+
+n = 180 Job A, 120 Job B (95% CI in brackets)
+
+| metric | target | all test | held-out phrasing only |
+|---|---|---|---|
+| Job A valid JSON | 100% | 100.0% [97.9, 100.0] | 100.0% [95.4, 100.0] |
+| Job A field: places | >= 85% | 17.2% [12.4, 23.4] | 6.3% [2.7, 14.0] |
+| Job A field: not_places | >= 85% | 52.2% [45.0, 59.4] | 38.0% [28.1, 49.0] |
+| Job A field: days | >= 85% | 2.2% [0.9, 5.6] | 2.5% [0.7, 8.8] |
+| Job A field: party | >= 85% | 52.2% [45.0, 59.4] | 40.5% [30.4, 51.5] |
+| Job A field: budget_max | >= 85% | 0.0% [0.0, 2.1] | 0.0% [0.0, 4.6] |
+| Job A field: tier | >= 85% | 10.0% [6.4, 15.3] | 13.9% [8.0, 23.2] |
+| Job A deliver exactly right | >= 80% | 0.0% [0.0, 2.1] | 0.0% [0.0, 4.6] |
+| Job A whole JSON exactly right | - | 0.0% [0.0, 2.1] | 0.0% [0.0, 4.6] |
+| Job B answers with a number/name not in records | <= 1% | 0.0% [0.0, 3.1] | 0.0% [0.0, 18.4] |
+| Job B citations that are true | >= 95% | 100.0% [100.0, 100.0] | 100.0% [100.0, 100.0] |
+| Job B answers showing a draft package | 0 | 0 | 0 |
+| Job B answer correct (gold facts + citation) | - | 10.0% [5.8, 16.7] | 0.0% [0.0, 18.4] |
+| Job B says unsure | - | 86.7% [79.4, 91.6] | 94.1% [73.0, 99.0] |
+| Job B correct when it does answer | - | 0.0% [0.0, 19.4] | 0.0% [0.0, 79.3] |
+
+ECE Job A: **0.003** (10 bins). Reliability: 0.0-0.1: n=180 conf=0.003 acc=0.0
+
+ECE Job B: **0.640** (10 bins). Reliability: 0.1-0.2: n=2 conf=0.167 acc=0.0, 0.2-0.3: n=2 conf=0.273 acc=0.0, 0.3-0.4: n=3 conf=0.378 acc=0.0, 0.4-0.5: n=1 conf=0.45 acc=0.0, 0.5-0.6: n=9 conf=0.553 acc=0.333, 0.6-0.7: n=18 conf=0.657 acc=0.111, 0.7-0.8: n=44 conf=0.745 acc=0.023, 0.8-0.9: n=12 conf=0.868 acc=0.167, 0.9-1.0: n=29 conf=0.91 acc=0.138
+
+
+## ROM vs recompute (cpu, torch.float32, model 1b)
+
+| tokens | blocks | recompute ms | ROM cold ms | ROM warm ms |
+|---|---|---|---|---|
+| 16 | 1 | 375.7 | 5.4 | 4.1 |
+| 32 | 2 | 621.8 | 10.0 | 6.3 |
+| 64 | 4 | 854.6 | 18.6 | 12.0 |
+| 128 | 8 | 1169.3 | 36.0 | 24.8 |
+| 256 | 16 | 1931.9 | 75.6 | 50.7 |
+| 512 | 32 | 3650.7 | 146.5 | 104.1 |
+| 1024 | 64 | 7911.5 | 315.5 | 198.4 |
+| 2048 | 128 | 20964.6 | 609.7 | 384.4 |
+
+Crossover (cold ROM read faster than recompute) from **16 tokens**.
+
+## Load test: 300 chats, fast memory 10% and RAM 25% of need
+
+| | ours (fast+RAM+ROM) | A: no cache between messages | B: cache dropped when full |
+|---|---|---|---|
+| TTFT p50 (ms) | 683.3 [653.2, 711.2] | 3404.3 [3075.5, 3588.1] | 603.1 [573.9, 633.0] |
+| TTFT p95 (ms) | 4868.0 [4578.2, 4996.1] | 6590.3 [6212.4, 6963.3] | 4940.0 [4817.4, 5103.1] |
+| tokens / s | 2.6 | 1.7 | 2.6 |
+| prefill tokens computed | 147,874 | 319,355 | 147,874 |
+| blocks recomputed | 0 | 0 | 2,014 |
+| fast -> RAM | 12,621 | 0 | 12,621 |
+| RAM -> fast | 1,947 | 0 | 1,947 |
+| RAM -> ROM | 7,438 | 0 | 0 |
+| ROM -> fast | 2,014 | 0 | 0 |
+| RAM -> dropped | 0 | 0 | 7,438 |
+| ROM written (MB) | 10121.6 | 0.0 | 0.0 |
+| ROM read (MB) | 2904.2 | 0.0 | 0.0 |
+| hit rate fast / RAM / ROM / miss | 65% / 17% / 18% / 0% | 9% / 0% / 0% / 91% | 65% / 17% / 0% / 18% |
+
+Model 1b on cpu (torch.float32); {'recovered_blocks': 0, 'recovery_rejected_files': 0, 'rom_write_skipped_clean': 419} messages; need 12,986 blocks of 1.44 MB; fast cap 1,298, RAM cap 3,246.
+
+## Crash test (kill -9 halfway)
+
+```json
+{
+ "messages": 432,
+ "done_before_kill": 216,
+ "done_after_restart": 216,
+ "identical_replies": 432,
+ "identical_after_restart": 216,
+ "token_mismatch_rate": 0.0,
+ "recovered_blocks_from_rom": 386,
+ "rom_to_fast_after_restart": 778,
+ "recomputed_blocks_after_restart": 1,
+ "damaged_block": "rom/blocks/c061/000010.kv",
+ "rom_rejected_after_restart": {
+  "recovery_rejected_files": 0,
+  "rom_rejected: checksum mismatch": 1
+ }
+}
+```
