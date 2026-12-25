@@ -1,0 +1,11 @@
+{
+ "what": "unplanned restart of the machine during the 300-chat load test (1B, bf16, CPU); resumed with --resume",
+ "messages_done_before": 881,
+ "recovered_blocks": 5082,
+ "recovered_chats": 211,
+ "rejected_blocks": 0,
+ "ttft_p50_s_before": 0.33,
+ "ttft_p50_s_after_first_138": 1.73,
+ "ttft_mean_s_after_first_138": 8.81,
+ "reading": "fast memory and RAM do not survive a restart: the 89 chats with nothing in ROM, and the newest blocks of the others, were recomputed when their customers came back; ROM blocks were reused (773 ROM reads in the first 100 messages, 0 rejected)"
+}

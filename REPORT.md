@@ -424,6 +424,12 @@ CPU smoke (`docs/results/cpu_smoke/crash_test_tiny.json`):
 
 `<RESULT: docs/results/crash_test.json on the 1B model>`
 
+**An unplanned crash on the real model.** The machine restarted during the first 300-chat run, after 881 of
+1,329 messages (`docs/results/unplanned_restart.json`). `--resume` recovered **5,082 blocks of 211 chats from
+ROM, 0 rejected**, and went on. Time to first token went from a 0.33 s median before to 1.73 s for the next 138
+messages: fast memory and RAM do not survive a restart, so the 89 chats with nothing in ROM, and the newest
+blocks of the others, had to be recomputed. The load-test numbers above come from a clean rerun.
+
 ### Confidence intervals
 
 * Rates (valid JSON, field accuracy, drafts) use Wilson 95% intervals.
