@@ -503,7 +503,7 @@ These are real problems found while building and testing.
     A background process left by the stage still held the cell's output pipe, and `tee` waits for every
     writer to close it. Since then the stage is started by `scripts/kaggle_stage.py`: it waits for
     the stage itself, gives the reader 15 s, then kills the process group. Output is also live now.
-    The lost hours are the reason pre-training had to shrink (item 17).
+    The lost hours are the reason pre-training had to shrink (item 18).
 13. **Activation checkpointing under FSDP2.** The first 1B step failed with `CheckpointError: recomputed
     values have different metadata` (fp16 in the forward, fp32 in the recompute). FSDP casts each layer's
     inputs, including the fp32 RoPE tables, to fp16 in the forward, but not in the recompute, which runs
@@ -538,7 +538,15 @@ These are real problems found while building and testing.
     records. On 40 test questions: correct 12 → 19, kept by the checker 13 → 21, still 0 unsupported. On 40 dev
     questions: unchanged (the model already copied familiar names). Lesson: a dev set from the training
     catalogue is optimistic. The hidden set will use new packages, so the test numbers are the honest guide.
-17. **Budget.** Free compute means far fewer tokens than compute-optimal for 1B. I kept 1B because the
+17. **Memory grew without limit under load.** The first 300-chat load test on the 1B model was killed by the
+    OS for lack of memory, twice (fp32, then bf16), although fast memory and RAM were capped. The ROM writer
+    thread fell behind: it competes with 4 compute threads for the CPU, and an 80-chat run queued 1,157
+    blocks. Every queued block was also held twice, so blocks waiting for the disk were uncounted memory. Fix:
+    the write queue holds at most 64 blocks, after which the engine waits for the disk. The writer posts
+    finished writes instead of taking the engine lock, so a full queue cannot deadlock, and blocks are not
+    copied again. glibc is also told to return freed block memory. After the fix, the 80-chat run stayed at
+    4.5–4.7 GB (before: past 5.4 GB and growing). Lesson: a cache cap must count data in flight too.
+18. **Budget.** Free compute means far fewer tokens than compute-optimal for 1B. I kept 1B because the
    brief asks for 1B–7B. The sweep shows what more tokens would buy: by its fit, 10× the
    compute (800M tokens, about 70 T4-hours) lowers the loss only by a factor 10^-0.0246 ≈ 0.945, from 3.87
    to about 3.66. The fine-tuning results point the same way. The weak spots, "cheapest" phrasings and
