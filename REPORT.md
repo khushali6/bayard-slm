@@ -407,7 +407,33 @@ CPU smoke run (tiny random model, `docs/results/cpu_smoke/load_ours_tiny.json`):
 
 This shows all three tiers in use under pressure.
 
-`<RESULT: docs/results/tables.md → "Load test", ours vs A vs B on the 1B model: TTFT p50/p95 with CI, tok/s, hit rates, moves, ROM bytes>`
+**On the 1B model** (`docs/results/load_{ours,A,B}.json`; 4 CPU cores, fp32, no GPU). The run has 300 chats
+and 981 messages, each chat capped at 1,024 tokens. Without that cap, fp32 model + pools do not fit in 16 GB,
+and this CPU has no bf16 hardware. Need is 12,986 blocks; fast memory is capped at 1,298 (10%) and RAM at
+3,246 (25%). Every reply is 8 greedy tokens, so the time is mostly prefill. 95% bootstrap intervals in brackets.
+
+| | ours (3 tiers) | A (no cache) | B (no ROM; dropped blocks recomputed) |
+|---|---|---|---|
+| TTFT p50 | **683 ms** [653, 711] | 3,404 ms [3,075, 3,588] | 603 ms [574, 633] |
+| TTFT p95 | 4,868 ms [4,578, 4,996] | 6,590 ms [6,212, 6,963] | 4,940 ms [4,817, 5,103] |
+| prefill tokens | 147,874 | 319,355 | 147,874 + 31,069 recomputed |
+| block hits | fast 65%, RAM 17%, ROM 18%, miss 0.4% | miss 91% | fast 65%, RAM 17%, miss 18% |
+| moves | 12,621 fast→RAM, 7,438 RAM→ROM, 2,014 ROM→fast | — | 7,438 dropped, 2,014 recomputed |
+| ROM | 10.1 GB written, 2.9 GB read, write queue ≤ 56 | — | — |
+| wall time | 51 min | 78 min | 51 min |
+| replies identical to the other setups | **981 / 981** | 981 / 981 | 981 / 981 |
+
+**Reading.**
+* Keeping the cache matters: against A, ours is 5× faster at the median and prefills 54% fewer tokens.
+* Against B, ours is **not faster on this machine**. The medians differ by 80 ms in B's favour, the p95s are
+  the same, and so is the wall time. Per message, ours was faster by more than 0.5 s on 86 messages (median
+  4.7 → 3.1 s): chats read back from ROM instead of recomputed. It was slower by more than 0.5 s on 87
+  (median 2.8 → 4.0 s). The ROM writer thread (10 GB of writes, checksummed) competes with the 4 compute
+  threads, and the write queue sometimes makes the engine wait.
+* On a GPU, compute leaves the CPU free for the writer, but recompute is also ~100× faster, so the gain from
+  ROM shifts to long chats (crossover). ROM's clear win is that it survives a restart: see the crash test and
+  the unplanned crash below. With another week I would write ROM lazily (only blocks about to be dropped,
+  in idle time) and give the writer its own core.
 
 ### Crash test (`slm/engine/crashtest.py`)
 
