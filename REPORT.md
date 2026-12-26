@@ -558,7 +558,9 @@ These are real problems found while building and testing.
     candidates now skip chat words (the training generator's template words plus a hand list), spans that
     begin or end with one, run-ons past a known place, and typos of a matched place: 26 → 4 candidates per
     message, with no gold place lost on test, dev or 3,751 train messages. The test numbers above are from the
-    re-run of the 600 Job A lines with this fix.
+    re-run of the 600 Job A lines with this fix. Checking the demo afterwards showed two more: "pax" was taken
+    as a place, and "osaka aur orchha" as one place. Party words and joiners ("aur", "and", "vs") are now
+    excluded too, again with no gold place lost. `preds/test.jsonl` predates this last change.
 15. **Right fact, wrong citation; and a loose number check.** On dev, 70% of Job B answers came out
     "unsure". Reading them showed that the model usually wrote the right sentence but copied a wrong
     4-digit record id, so the checker (correctly) deleted it. Trying a fix showed a second problem: the

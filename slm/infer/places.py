@@ -35,7 +35,11 @@ HAND_CHAT_WORDS = """exclude excluding except skip without nahi nai mat chhod ch
 dekhna chahiye kam se ke ki ko mein aur max min under within upto below andar din dino day days night nights raat
 star stars family friends couple wife husband kid going thinking compare cheap cheaper cost rs lakh only also too
 from of at on by if other than then pe par hum mai main mera meri tour tours holidays vacation weekend honeymoon
-stay hotels and or vs to the in with for near not no but hai pls please trip trips package packages pkg""".split()
+stay hotels and or vs to the in with for near not no but hai pls please trip trips package packages pkg
+pax person persons people adult adults kid kids child children log""".split()
+
+# words that join two places ("osaka aur orchha"): never inside one place name
+JOINERS = frozenset("and aur or ya vs versus plus se ke".split())
 
 
 @lru_cache(maxsize=1)
@@ -103,7 +107,7 @@ def candidates(message: str, history: list[str] | None = None) -> list[str]:
     # exact spans: unknown places
     for s in sorted(spans):
         w = s.split()
-        if s in known or w[0] in chat or w[-1] in chat:
+        if s in known or w[0] in chat or w[-1] in chat or any(x in JOINERS for x in w):
             continue
         if len(w) > 1 and any(s.startswith(k + " ") for k in known):  # runs on past a known place
             continue

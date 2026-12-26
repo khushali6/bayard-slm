@@ -52,9 +52,12 @@ def main(argv=None):
     while p.poll() is None and count_lines(crash / "results.jsonl") < int(a.kill_at * total):
         time.sleep(0.05)
     n_before = count_lines(crash / "results.jsonl")
-    os.kill(p.pid, signal.SIGKILL)
+    if hasattr(signal, "SIGKILL"):
+        os.kill(p.pid, signal.SIGKILL)  # kill -9: no cleanup, no flush, no atexit
+    else:
+        p.kill()  # Windows: TerminateProcess, the same hard kill
     p.wait()
-    print(f"== KILLED (SIGKILL, pid {p.pid}) with {n_before} messages done; ROM files on disk: "
+    print(f"== KILLED ({'SIGKILL' if hasattr(signal, 'SIGKILL') else 'TerminateProcess'}, pid {p.pid}) with {n_before} messages done; ROM files on disk: "
           f"{sum(1 for _ in (crash / 'rom' / 'blocks').rglob('*.kv'))}", flush=True)
     damaged = None
     if a.corrupt_one:

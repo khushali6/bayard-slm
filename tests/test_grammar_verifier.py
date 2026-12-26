@@ -119,6 +119,7 @@ def test_place_candidates_copy_or_close_known_name():
     assert "thekkady skip" not in candidates("Kasol, Thekkady skip shillong")  # no run-on past a known place
     assert candidates("dallhousie pkg 60k max hai") == ["dalhousie"]  # a typo of a known place is not a new place
     assert "ho chi minh city" in candidates("ho chi minh city side pls")  # up to 4 words
+    assert candidates("trip to osaka aur orchha, 3 pax") == ["orchha", "osaka"]  # no "pax", no "osaka aur orchha"
     assert "munnar" not in c and "goa" not in c  # nothing that is not in the customer's words
     assert not any(ch.isdigit() for s in c for ch in s)
 
