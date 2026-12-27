@@ -113,6 +113,8 @@ class Answerer:
             depth += 1
 
     def job_b(self, chat_id: str, question: str, records: list[dict]) -> tuple[str, float, str]:
+        if not visible_records(records):  # nothing published to answer from: say so, without the model
+            return UNSURE, 1.0, ""
         prompt = job_b_prompt(self.tok, question, records)
         with self.engine.open(chat_id, prompt) as s:
             logits = s.prefill()

@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -39,10 +40,39 @@ def build(model_dir: str, device: str = "auto", rom_dir: str | None = None, fast
     return eng, tok, Answerer(eng, tok, load_calibration(model_dir)), tmp
 
 
+def parse_line(line: str) -> dict:
+    """One input line -> dict. A broken line never stops the run: its id and job are recovered if possible,
+    and it still gets a valid, honest prediction (empty JSON or "unsure")."""
+    try:
+        ex = json.loads(line)
+        if isinstance(ex, dict):
+            return ex
+    except ValueError:
+        pass
+    print(f"[run] unreadable input line, answering it safely: {line[:80]!r}", file=sys.stderr)
+    out: dict = {"_broken": True}
+    for key in ("id", "job"):
+        m = re.search(rf'"{key}"\s*:\s*"([^"]*)"', line)
+        if m:
+            out[key] = m.group(1)
+    return out
+
+
+def job_of(ex: dict) -> str:
+    """'A' or 'B'; an unknown or missing job is inferred from the fields present."""
+    job = ex.get("job")
+    if job in ("A", "B"):
+        return job
+    return "B" if ("records" in ex or "question" in ex) else "A"
+
+
 def predict_line(ans: Answerer, ex: dict, with_debug: bool = False) -> dict:
     eid = ex.get("id")
+    job = job_of(ex)
     try:
-        if ex.get("job") == "A":
+        if ex.get("_broken"):
+            raise ValueError("unreadable input line")
+        if job == "A":
             obj, conf = ans.job_a(f"run-{eid}", ex.get("history") or [], ex.get("message", ""))
             out = {"id": eid, "json": obj}
         else:
@@ -54,7 +84,7 @@ def predict_line(ans: Answerer, ex: dict, with_debug: bool = False) -> dict:
             out["conf"] = conf
     except Exception as e:  # never lose a line: fall back to a valid, honest output
         print(f"[run] {eid}: {type(e).__name__}: {e}", file=sys.stderr)
-        out = {"id": eid, "json": dict(EMPTY_JSON)} if ex.get("job") == "A" else {"id": eid, "answer": UNSURE}
+        out = {"id": eid, "json": dict(EMPTY_JSON)} if job == "A" else {"id": eid, "answer": UNSURE}
         if with_debug:
             out["conf"] = 0.0
     return out
@@ -89,8 +119,8 @@ def main(argv=None):
         for line in fin:
             if not line.strip():
                 continue
-            ex = json.loads(line)
-            if ex.get("id") in done:
+            ex = parse_line(line)
+            if ex.get("id") is not None and ex.get("id") in done:
                 continue
             fout.write(json.dumps(predict_line(ans, ex, a.debug), ensure_ascii=False) + "\n")
             fout.flush()  # every line is on disk at once: a killed run resumes with --resume

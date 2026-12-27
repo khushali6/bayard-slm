@@ -212,6 +212,18 @@ def repair_citation(sentence: str, records: list[dict]) -> str | None:
     return None
 
 
+# A sentence without a citation states no fact from a record, so it may only be an honest refusal
+# ("No package here fits within your budget.", "Please check with our team."). Anything else uncited, such as
+# stray JSON or a general claim, is dropped. No gold answer in dev or test loses a sentence to this rule.
+REFUSAL = re.compile(r"\b(no package|unsure|not sure|check with our team|do(es)? not|don't|doesn't|none of|"
+                     r"not (list|include|mention|available|support)|cannot|can't)\b", re.I)
+CODE_CHARS = re.compile(r"[{}<>\[\]|\\]")
+
+
+def uncited_ok(sentence: str) -> bool:
+    return bool(REFUSAL.search(sentence)) and not CODE_CHARS.search(sentence)
+
+
 def enforce(answer: str, records: list[dict], repair: bool = True) -> tuple[str, list[dict]]:
     checks = []
     for s in split_sentences(answer):
@@ -221,6 +233,9 @@ def enforce(answer: str, records: list[dict], repair: bool = True) -> tuple[str,
             if fixed is not None:
                 c = dict(check_sentence(fixed, records), repaired_from=s)
         checks.append(c)
+    for c in checks:
+        if not c["problems"] and not c["cited"] and not uncited_ok(c["sentence"]):
+            c["problems"] = c["problems"] + ["uncited sentence that is not a refusal"]
     kept = [c["sentence"] for c in checks if not c["problems"]]
     if not kept or all(not CITE.search(k) and NUM.search(CITE.sub(" ", k)) for k in kept):
         return UNSURE, checks

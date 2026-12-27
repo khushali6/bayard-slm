@@ -145,3 +145,18 @@ def test_fewshot_baseline_runs_and_resumes(tok, jobs, tmp_path):
             assert valid_json(p["json"])
             ok = set(candidates(rows[p["id"]]["message"], rows[p["id"]].get("history") or []))
             assert set(p["json"]["places"]) <= ok and set(p["json"]["not_places"]) <= ok
+
+
+def test_run_never_loses_a_line(tmp_path):
+    """Broken JSON, empty lines, unknown jobs and empty records still get a valid, honest prediction."""
+    from slm.infer.run import job_of, parse_line
+    from slm.infer.verifier import UNSURE, enforce
+
+    assert parse_line('{"id": "x1", "job": "A", "message": "broken')["id"] == "x1"
+    assert job_of(parse_line('{"id": "x1", "job": "A", "message": "broken')) == "A"
+    assert job_of(parse_line('[1, 2]')) == "A" and parse_line("[1, 2]")["_broken"]
+    assert job_of({"job": "C", "question": "?", "records": []}) == "B"
+    recs = [{"id": "p_1", "title": "Goa Escape", "status": "published", "days": 3, "tiers": {"3": 100}}]
+    assert enforce('{"deliver": ["list_trips"]}', recs)[0] == UNSURE  # stray JSON is never an answer
+    assert enforce("Goa is lovely.", recs)[0] == UNSURE  # an uncited claim is not kept
+    assert enforce("No package here fits within your budget.", recs)[0].startswith("No package")  # a refusal is
