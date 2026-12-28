@@ -19,7 +19,7 @@ git clone https://github.com/khushali6/bayard-slm && cd bayard-slm
 pip install -r requirements.txt
 python scripts/download_model.py                     # weights + tokenizer -> artifacts/final (needs internet once)
 python -m slm run --input hidden.jsonl --out preds.jsonl   # offline from here on
-pytest                                               # 29 tests, CPU, offline, about 1 min
+pytest                                               # 30 tests, CPU, offline, about 1 min
 ```
 
 * **Model weights and tokenizer:** https://huggingface.co/khushali678/bayard-slm-1b (public; `base/` holds the
